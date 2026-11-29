@@ -1,3 +1,5 @@
-# AnyWeb — what changed in 0.2.33
+# AnyWeb — what changed in 0.2.34
 
-The two IRCC Permanent Residence Portal tasks introduced in 0.2.32 (starting a new PR application, and filling an existing one through a newly generated program) are withdrawn. Filling an existing PR application works exactly as before, and nothing is ever submitted for you.
+PR Portal fills now ask for lists such as family, background, and travel in one go.
+Questions use the website's wording and list the allowed choices where known.
+The guide now says which application belongs to which portal.

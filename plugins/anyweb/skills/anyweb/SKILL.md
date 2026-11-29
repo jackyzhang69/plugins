@@ -1,8 +1,10 @@
 ---
 name: anyweb
 description: >-
-  READ THIS FIRST for AnyWeb. Fill a supported Express Entry profile in
-  visible Chrome on this computer, stopping before submit. Take the user's
+  READ THIS FIRST for AnyWeb. Fill Express Entry profiles or applications in
+  the IRCC secure account; PR applications, PR cards, or travel documents on
+  the Permanent Residence Portal; or BC PNP online registration. Use visible
+  Chrome on this computer and stop before submission. Take the user's
   information files first, compile one complete fact pack, then run. Do not
   quiz field by field. Save or forget a website
   login for reuse here. Connect or log in with the shared Portal token, check
@@ -14,6 +16,8 @@ when_to_use: |-
   Load on plugin start. Trigger phrases:
   "create or continue my Express Entry profile",
   "fill my EE profile up to the final review step",
+  "continue my PR application on the PR Portal", "renew my PR card",
+  "apply for a PR travel document", "register on BC PNP",
   "fill from these applicant files", "here are the information files",
   "continue this supported website draft on my computer",
   "check or resume my AnyWeb task", "check my AnyWeb repair",
@@ -27,17 +31,17 @@ when_to_use: |-
 
 # AnyWeb — host agent contract
 
-Load this on plugin start and whenever the user asks about filling a
-supported Express Entry profile, saved login, website repair, connect,
-pair session, or Tell Jacky.
+Load this on plugin start and whenever the user asks about filling one of
+the applications below, saved login, website repair, connect, pair session,
+or Tell Jacky.
 
 ## Talk to the human
 
 Use plain language. Report the state and what it means, not raw JSON or flags.
 Never claim that AnyWeb can execute arbitrary website work in this release.
 Never claim an application was submitted, complete, or ready to file.
-For the supported Express Entry task, say clearly that AnyWeb stops before the
-final Continue/submission boundary and never submits the profile. On the first
+For a fill, state the stopping point in the task table and say that AnyWeb
+never submits the application or registration for the user. On the first
 session after install, read [references/get-started.md](references/get-started.md)
 before your first user-visible reply. After a version update, read
 [references/whats-new.md](references/whats-new.md) and resume the prior intent
@@ -66,6 +70,24 @@ page and you ask for the new code. Do not start another login. The human
 does not type into the website; the executor logs in, answers saved security
 questions, and fills.
 
+## Which portal
+
+| Applicant's task | Portal | `site` | `task` |
+|---|---|---|---|
+| Express Entry pool profile | IRCC secure account (GCKey) | `ircc-ee-profile` | `fill-to-pre-submit` |
+| Express Entry PR application after an invitation | IRCC secure account (GCKey) | `ircc-apr` | `first-reversible-page` |
+| PR application outside Express Entry, PR card, or travel document | Permanent Residence Portal (separate login) | `ircc-pr-portal` | `fill-to-pre-submit`, `prc-fill-to-pre-submit`, or `prtd-fill-to-pre-submit` |
+| BC PNP online registration | BC PNP Online (no sign-in) | `bcpnp-register` | `fill-to-pre-register` |
+
+If the user only says “PR application,” ask which of the two IRCC portals
+holds it before starting. See [the full task table](references/tasks.md#which-portal-handles-which-application)
+for sign-in and stopping points.
+
+[What's new](references/whats-new.md) starts with the version this text belongs
+to. If `commands --json` reports a different version, this copy is old: read
+`SKILL.md` and `references/` again from the package folder of the binary that
+answered before starting a task.
+
 ## When the user asks "what can you do?"
 
 Do not answer from memory of an older release. The command list below only says
@@ -76,15 +98,15 @@ into product language:
 "$ANYWEB_BIN" commands --json
 ```
 
-Lead with the supported Express Entry fill from the user's files. Repair-claim
-checks and pair session are secondary. If the user is not connected, run
-[connect](references/connect.md) first.
+Lead with the relevant task from the table and that it fills from the user's
+files. Repair-claim checks and pair session are secondary. If the user is not
+connected, run [connect](references/connect.md) first.
 
 ## Agent router — intents
 
 | User intent | Host does | Human may be asked |
 |---|---|---|
-| "what can AnyWeb do" | Live `"$ANYWEB_BIN" commands --json`; translate to the supported Express Entry fill first | Connect once if not logged in ([connect](references/connect.md)) |
+| "what can AnyWeb do" | Live `"$ANYWEB_BIN" commands --json`; explain the available fills and their stopping points | Connect once if not logged in ([connect](references/connect.md)) |
 | continue this supported website draft / create or continue my Express Entry profile / fill from these applicant files / here are the information files / check or resume my AnyWeb task | [local tasks](references/tasks.md): schema → one fact pack → preflight → Chrome only after it passes | Information files first; missing facts or email codes to this assistant; website password preferably as a local file (chat paste is warned, not blocked); verification-app or CAPTCHA in the window; irreversible confirm only when the product stops for a person |
 | continue my PR application on the PR Portal / fill IMM 0008, 5406, 5669, 5562 on the portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="fill-to-pre-submit"`; portal case number is a fact; portal login saved with `hosted-account set --site ircc-pr-portal` | The portal case number if the files do not have it; never creates a new application |
 | apply for or renew a PR card on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prc-fill-to-pre-submit"`; uses the same saved portal login; `dashboard.action` is `"new_prc"` or `"view"` (with `prc.case_id`); urgent processing not supported | Client's given and family name; `prc.case_id` when continuing; explicit confirmation before creating a new application (`"new_prc"`) |

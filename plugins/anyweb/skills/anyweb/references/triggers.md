@@ -4,6 +4,10 @@ The AnyWeb router must continue to match these distinct intents:
 
 - create or continue my Express Entry profile
 - fill my EE profile up to the final review step
+- continue my PR application on the PR Portal
+- renew my PR card
+- apply for a PR travel document
+- register on BC PNP
 - fill from these applicant files
 - here are the information files
 - continue this supported website draft on my computer

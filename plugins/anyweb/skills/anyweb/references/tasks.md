@@ -1,5 +1,18 @@
 # Local tasks
 
+## Which portal handles which application
+
+| Application | Portal and address | Sign-in | `site` | `task` | What it does |
+|---|---|---|---|---|---|
+| Express Entry profile (enter or update the pool profile) | IRCC secure account, opened from `canada.ca` | GCKey; save once with `hosted-account set --site ircc-ee-profile --role default` | `ircc-ee-profile` | `fill-to-pre-submit` | Creates or continues the profile; stops before the final Continue |
+| Express Entry application for permanent residence, after an invitation (e-APR) | IRCC secure account, same GCKey sign-in | GCKey | `ircc-apr` | `first-reversible-page` | Opens the application and fills its first page only |
+| PR application outside Express Entry: IMM 0008, 5406, 5669, 5562 | Permanent Residence Portal, `prson-srpel.apps.cic.gc.ca` (representative portal) | The portal's own username and password, not GCKey; `hosted-account set --site ircc-pr-portal --role default` | `ircc-pr-portal` | `fill-to-pre-submit` | Continues an existing application; never creates one |
+| PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
+| Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
+| BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
+
+A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
+
 Use this playbook only for a task listed by the live `commands --json` surface
 and supported by the product service. Website browsing, login, and filling
 stay on this computer in a visible, separate Chrome profile. AnyWeb never
@@ -16,14 +29,25 @@ security questions, clicks, and filling are executor work.
    other applicant records). If those files are not in the conversation yet,
    ask for the files. Do not start Chrome to go fishing.
 2. Start the task to receive its `needs`. Compile one `local_inputs` object
-   keyed by the returned `fact_ref` values. Use only values the files support.
-   Dates may be `YYYY-MM-DD` or `{year,month,day}`. Education and work history
-   may be arrays of objects: each object is keyed by the member `fact_ref`
-   values listed under that field's `row_collection` in `compile_schema`, one
-   key per member and no other keys. Do not invent answers or copy placeholder keys.
+   keyed by the returned `fact_ref` values. `needs` tells you what must be
+   answered or corrected now. You may also include a top-level scalar listed
+   in `compile_schema` but not in `needs`, if the files clearly give the
+   answer for that exact question and person. Leave it out if absent,
+   ambiguous, or conditional on an answer you don't know; don't guess, ask
+   the user about it, or send `null` for it. Use only values the files support.
+   Dates may be `YYYY-MM-DD` or `{year,month,day}`. A field whose `value_shape`
+   is `row_collection` takes an array of row objects. Use only the member
+   `fact_ref` keys listed under its `row_collection` in `compile_schema`, one
+   key per member and no other keys. A member with its own `row_collection`
+   takes an array of those row objects inside the current row (for example,
+   children inside one person's family row). Answer yes/no and choice questions
+   for each row's person, not once for everyone. Use `[]` when the person has no
+   rows to report. Do not invent answers or copy placeholder keys.
    A label marked `(spouse form)` asks about the spouse or partner; an unmarked
    label asks about the principal applicant.
-3. Start the task again with that object. The product preflights without opening Chrome.
+3. Start again with the cumulative `local_inputs` object and a new
+   `request_ref` whenever that pack changes. Reuse a `request_ref` only when
+   retrying the exact same request. The product preflights without opening Chrome.
    Treat preflight outcomes in product language: wrong/incomplete pack → fix pack
    or ask once for missing facts; business end state → explain and stop (not a
    successful fill); graph insufficient → stop this fill (repair is a separate
@@ -118,8 +142,9 @@ never creates a new application. The portal case number is a required fact in
 portal username and password are not facts: store them once with
 `hosted-account set --site ircc-pr-portal --role default` and never put them in
 the fact pack. The executor signs in, fills IMM 0008, IMM 5406, IMM 5669 and
-IMM 5562 with Save and continue, and stops before submission. Verified so far
-for one family shape only: a principal applicant with one accompanying
+IMM 5562 with Save and continue, and stops before submission. The dependants
+list holds only family members other than the principal applicant. Verified so
+far for one family shape only: a principal applicant with one accompanying
 common-law partner. Before it opens the application, the product checks on
 the dashboard that the row for that case number shows the applicant's family
 and given name; on any mismatch, a missing row, or missing names it stops
@@ -154,7 +179,7 @@ without opening Chrome:
   "request": {
     "request_ref": "a caller-generated stable id",
     "site": "ircc-apr | ircc-ee-profile | bcpnp-register | ircc-pr-portal",
-    "task": "first-reversible-page | fill-to-pre-submit | fill-to-pre-register",
+    "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register",
     "register_submit": false,
     "after_fill": "complete"
   },
@@ -164,7 +189,7 @@ without opening Chrome:
 }
 ```
 
-`site` and `task` are accepted only in the pairs above.
+`site` and `task` are accepted only in the pairs of the table at the top.
 `register_submit` (boolean, default false) and `after_fill`
 (`complete`, `review`, or `submit`) are optional. `local_inputs` holds at
 most 512 entries; each value is a string, number, boolean, date
@@ -189,8 +214,10 @@ Task JSON that the host should read is `result` with
 extra questions and do not wait to ask only the first item.
 
 When `status` is `human_required` and `runtime_active` is false, Chrome is
-not open. The product is still compiling. Fill every `needs` item from the
-files and resume. Do not tell the human to open or click the website.
+not open. The product is still compiling. Fill the `needs` from the files
+and include any clearly supported extra scalar slots as in [Compile first,
+then run](#compile-first-then-run). Do not tell the human to open or click
+the website.
 
 When `status` is `human_required` and `needs` has one or more items with
 `fact_ref`:
@@ -218,6 +245,10 @@ When `status` is `human_required` and `needs` has one or more items with
    a city by province, lists `keyed_accepted_values` by key value), and a
    `host_self_correct` need for a row cell names the row (`row_index`, from 0)
    and the member, with the accepted values for that row.
+   If the need's `fact_ref` names a nested list, `row_index` is within that
+   list: check that index in every parent row's copy of the list. If
+   `member_ref` names the nested list instead, `row_index` identifies the
+   parent row.
 4. Send every collected `fact_ref` through MCP `task_resume` as
    `fact_ref → secret_ref` file paths. Do not paste secrets into the tool
    call or chat.
@@ -238,7 +269,15 @@ to get past it.
 Do not put field values, passwords, answers, tokens, cookies, or page text in
 argv, environment variables, logs, feedback, or chat summaries. Use redirected
 `--input-stdin` only for typed data the user has explicitly entrusted to the
-current local agent; never repeat those values in output.
+current local agent; never repeat those values in output. For a direct
+`task resume --input-stdin`, stdin is the bare object keyed by `fact_ref`,
+not a `local_inputs` or `inputs` wrapper:
+
+```json
+{
+  "input:<64-hex from the live requirements response>": "value from the files"
+}
+```
 
 Ordinary Sign In, Continue, I Accept, login, and form filling are executor
 work after a complete compile. Do not ask the human to click those, and do
@@ -259,9 +298,8 @@ MCP `task_resume` for that `task_ref`. Do not start a second CLI process to
 restart the wait.
 
 `local_inputs` and resume stdin may include dates as `YYYY-MM-DD` or
-`{year,month,day}`, and repeating education or work history as arrays of
-objects. Do not flatten those by hand and do not interview one field at a
-time.
+`{year,month,day}`, and repeating data as arrays of row objects. Do not flatten
+nested lists or interview one field at a time.
 
 The supported host loop is MCP (`task_status` / `step_status` /
 `task_resume` / `credential_cache_*`). The one-liner is
