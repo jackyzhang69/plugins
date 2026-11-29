@@ -1,27 +1,30 @@
 {
   "schema_version": 1,
-  "version": "0.2.34",
-  "source_sha": "03d1a1fa1db066055cd91a9dc8b48a9c4b352822",
+  "version": "0.2.35",
+  "source_sha": "9fc7f41e041b2963cb86cbdb5a62de0a5438f880",
   "product": "anyweb",
   "binary": {
     "name": "anyweb",
-    "version": "0.2.34",
+    "version": "0.2.35",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anyweb",
-        "sha256": "1dbea7bb0047b2c2ef598e4894ffcd1086575d196c54b940c8d54574f2d1c647",
+        "asset": "anyweb",
+        "sha256": "6607189de7b88bb4a25eb37f13ddbe2e0699640def56f72c101148038680a4ee",
         "size": 4500560,
         "signing": "owner_waived_adhoc_only"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anyweb.exe",
-        "sha256": "64636d74c4cccebe7c107b1efe0c0f341e3fdfb9ee44fa0179d18a92e19caaa0",
+        "asset": "anyweb.exe",
+        "sha256": "bb999267fad9bc4b2234b2f35fe7ceb09afb980482c0d61eb1f7696ba0c40b2e",
         "size": 6096384,
         "signing": "owner_waived_authenticode"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anyweb",
-        "sha256": "9b9bae61f02d09d5f9ffe87fdcbd4b69e68c338df6a285e0c1cbcff4d4609732",
+        "asset": "anyweb-linux-x64",
+        "sha256": "70f3cbd9cb2fbd330e8b0042724584b348008a815384e1a8fd8852334e1ef119",
         "size": 5602952,
         "signing": "unsigned"
       }
@@ -36,33 +39,33 @@
       "marketplace": "claimed",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anyweb-v0.2.34",
-      "source_commit": "03d1a1fa1db066055cd91a9dc8b48a9c4b352822",
+      "tag": "anyweb-v0.2.35",
+      "source_commit": "9fc7f41e041b2963cb86cbdb5a62de0a5438f880",
       "notarization": "waived_not_notarized"
     }
   },
   "runtime": {
     "name": "anyweb-runtime",
-    "version": "0.2.34",
+    "version": "0.2.35",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "runtime/darwin-arm64/anyweb-runtime",
         "asset": "anyweb-runtime",
-        "sha256": "f6b0ba54151ba5d31ad3f3b220f464a3475325f9652ef021e88a451d25c1c7b3",
+        "sha256": "98d3d66adab026fca93bc3363dd63f9e7880e865e6f1339a575231077828b9f5",
         "size": 93763488,
         "signing": "owner_waived_adhoc_only"
       },
       "win32-x64": {
         "entrypoint": "runtime/win32-x64/anyweb-runtime.exe",
         "asset": "anyweb-runtime.exe",
-        "sha256": "940e7487cf055a610082782b127b15022b1807ffc9f79a425431ecd8e73cfa4d",
+        "sha256": "88379b50c45bfbc38c2c18af8f418ad4c0bc2f04e7da931aefd66ad61a1075b7",
         "size": 120390656,
         "signing": "owner_waived_authenticode"
       },
       "linux-x64": {
         "entrypoint": "runtime/linux-x64/anyweb-runtime",
         "asset": "anyweb-runtime-linux-x64",
-        "sha256": "0d30105381e06314eb047a0b0e0a96af65a4fadd7575563f7b820910fecbefe3",
+        "sha256": "117d9b498300bd85cdc4eee303d6834400aafcc35b197a4039de578e8ed79d59",
         "size": 114239664,
         "signing": "unsigned"
       }
@@ -77,17 +80,20 @@
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anyweb",
-      "sha256": "1dbea7bb0047b2c2ef598e4894ffcd1086575d196c54b940c8d54574f2d1c647",
+      "asset": "anyweb",
+      "sha256": "6607189de7b88bb4a25eb37f13ddbe2e0699640def56f72c101148038680a4ee",
       "size": 4500560
     },
     "win32-x64": {
       "path": "bin/win32-x64/anyweb.exe",
-      "sha256": "64636d74c4cccebe7c107b1efe0c0f341e3fdfb9ee44fa0179d18a92e19caaa0",
+      "asset": "anyweb.exe",
+      "sha256": "bb999267fad9bc4b2234b2f35fe7ceb09afb980482c0d61eb1f7696ba0c40b2e",
       "size": 6096384
     },
     "linux-x64": {
       "path": "bin/linux-x64/anyweb",
-      "sha256": "9b9bae61f02d09d5f9ffe87fdcbd4b69e68c338df6a285e0c1cbcff4d4609732",
+      "asset": "anyweb-linux-x64",
+      "sha256": "70f3cbd9cb2fbd330e8b0042724584b348008a815384e1a8fd8852334e1ef119",
       "size": 5602952
     }
   },
@@ -100,5 +106,25 @@
   "configHome": "~/.jackyzhang.app/anyweb/",
   "tokenHome": "~/.jackyzhang.app/token",
   "tokenFile": "user.json",
-  "defaultBaseUrl": "https://account.jackyzhang.app"
+  "defaultBaseUrl": "https://account.jackyzhang.app",
+  "bootstrap": {
+    "schema": "jz.plugin.bootstrap.v1",
+    "stubs": {
+      "darwin-arm64": {
+        "path": "bin/darwin-arm64/anyweb",
+        "sha256": "2a1aff498116ee00df6dfc8232299c701e04f7f693f1adff9ecee9ebe8616288",
+        "size": 1302640
+      },
+      "win32-x64": {
+        "path": "bin/win32-x64/anyweb.exe",
+        "sha256": "a324fb8d71167d93f85ddf89ae35661ae58750b02142e9533373098fffa080be",
+        "size": 1477120
+      },
+      "linux-x64": {
+        "path": "bin/linux-x64/anyweb",
+        "sha256": "f588abc9a41ba9396d9d28d04fb1794bf9f27844885b455345e3f64f699e111c",
+        "size": 1744400
+      }
+    }
+  }
 }

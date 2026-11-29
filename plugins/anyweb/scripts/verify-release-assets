@@ -14,31 +14,65 @@ specs = {
     "win32-x64": "bin/win32-x64/anyweb.exe",
     "linux-x64": "bin/linux-x64/anyweb",
 }
+cli_assets = {
+    "darwin-arm64": "anyweb",
+    "win32-x64": "anyweb.exe",
+    "linux-x64": "anyweb-linux-x64",
+}
 runtime_specs = {
     "darwin-arm64": ("runtime/darwin-arm64/anyweb-runtime", "anyweb-runtime"),
     "win32-x64": ("runtime/win32-x64/anyweb-runtime.exe", "anyweb-runtime.exe"),
     "linux-x64": ("runtime/linux-x64/anyweb-runtime", "anyweb-runtime-linux-x64"),
 }
-try:
-    actuals = {}
-    for platform, relative in specs.items():
-        binary = root / relative
-        digest = root / f"{relative}.sha256"
-        if not binary.is_file() or not digest.is_file():
-            raise ValueError(f"missing release asset for {platform}")
-        expected = digest.read_text(encoding="ascii").strip()
-        if re.fullmatch(r"[0-9A-Fa-f]{64}", expected) is None:
-            raise ValueError(f"invalid checksum for {platform}")
-        actual = hashlib.sha256(binary.read_bytes()).hexdigest()
-        if expected.lower() != actual:
-            raise ValueError(f"checksum mismatch for {platform}")
-        actuals[platform] = actual
 
+
+def sha_of(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+try:
     value = json.loads((root / "runtime-manifest.json").read_text(encoding="utf-8"))
+    # A slim package (the marketplace form) ships only the bootstrap stubs under
+    # bin/; the manifest pins the real CLI as a release asset. A staged package
+    # still carries the CLI itself and the sidecar checksums.
+    slim = isinstance(value.get("bootstrap"), dict)
+    actuals = {}
+    if slim:
+        stubs = value["bootstrap"].get("stubs", {})
+        if set(stubs) != set(specs):
+            raise ValueError("bootstrap stub set mismatch")
+        for platform, relative in specs.items():
+            stub = root / relative
+            entry = stubs[platform]
+            if not stub.is_file() or stub.is_symlink():
+                raise ValueError(f"missing bootstrap stub for {platform}")
+            if (
+                entry.get("path") != relative
+                or entry.get("sha256") != sha_of(stub)
+                or entry.get("size") != stub.stat().st_size
+            ):
+                raise ValueError(f"bootstrap stub mismatch for {platform}")
+            extra = [p.name for p in stub.parent.iterdir() if p != stub]
+            if extra:
+                raise ValueError(f"unexpected files beside the {platform} stub")
+    else:
+        for platform, relative in specs.items():
+            binary = root / relative
+            digest = root / f"{relative}.sha256"
+            if not binary.is_file() or not digest.is_file():
+                raise ValueError(f"missing release asset for {platform}")
+            expected = digest.read_text(encoding="ascii").strip()
+            if re.fullmatch(r"[0-9A-Fa-f]{64}", expected) is None:
+                raise ValueError(f"invalid checksum for {platform}")
+            actual = sha_of(binary)
+            if expected.lower() != actual:
+                raise ValueError(f"checksum mismatch for {platform}")
+            actuals[platform] = actual
+
     if (
         value.get("schema_version") != 1
         or value.get("product") != "anyweb"
-        or value.get("version") != "0.2.34"
+        or value.get("version") != "0.2.35"
         or value.get("allowedPlatforms") != ["darwin-arm64", "win32-x64", "linux-x64"]
     ):
         raise ValueError("manifest product or version mismatch")
@@ -46,32 +80,45 @@ try:
     platforms = binary.get("platforms", {})
     public_platforms = value.get("platforms", {})
     if (
-        binary.get("version") != "0.2.34"
+        binary.get("version") != "0.2.35"
         or set(platforms) != set(specs)
         or set(public_platforms) != set(specs)
         or set(value.get("allowedPlatforms", [])) != set(specs)
     ):
         raise ValueError("manifest binary identity mismatch")
     for platform, relative in specs.items():
+        pinned = platforms[platform]
+        public = public_platforms[platform]
         if (
-            platforms[platform].get("entrypoint") != relative
-            or platforms[platform].get("sha256") != actuals[platform]
-            or public_platforms[platform].get("path") != relative
-            or public_platforms[platform].get("sha256") != actuals[platform]
+            pinned.get("entrypoint") != relative
+            or public.get("path") != relative
+            or pinned.get("sha256") != public.get("sha256")
+            or pinned.get("size") != public.get("size")
         ):
+            raise ValueError(f"manifest asset mismatch for {platform}")
+        if slim:
+            if (
+                pinned.get("asset") != cli_assets[platform]
+                or public.get("asset") != cli_assets[platform]
+                or re.fullmatch(r"[0-9a-f]{64}", str(public.get("sha256", ""))) is None
+                or not isinstance(public.get("size"), int)
+                or public.get("size", 0) <= 0
+            ):
+                raise ValueError(f"manifest CLI pin mismatch for {platform}")
+        elif pinned.get("sha256") != actuals[platform]:
             raise ValueError(f"manifest asset mismatch for {platform}")
     runtime = value.get("runtime", {})
     runtime_platforms = runtime.get("platforms", {})
     release = binary.get("release", {})
     if (
-        runtime.get("version") != "0.2.34"
+        runtime.get("version") != "0.2.35"
         or runtime.get("verifyChecksum") is not True
         or set(runtime_platforms) != set(runtime_specs)
         or runtime.get("resolutionOrder") != ["package", "release-cache"]
         or runtime.get("fallbackBehavior") != "install-required"
         or release.get("host") != "github-releases"
         or release.get("repo") != "jackyzhang69/plugins"
-        or release.get("tag") != "anyweb-v0.2.34"
+        or release.get("tag") != "anyweb-v0.2.35"
         or release.get("source_commit") != value.get("source_sha")
     ):
         raise ValueError("manifest runtime identity mismatch")
@@ -91,7 +138,7 @@ try:
             continue
         if not asset.is_file() or not digest.is_file():
             raise ValueError(f"partial runtime asset for {platform}")
-        actual = hashlib.sha256(asset.read_bytes()).hexdigest()
+        actual = sha_of(asset)
         expected = digest.read_text(encoding="ascii").strip().lower()
         if expected != actual:
             raise ValueError(f"runtime checksum mismatch for {platform}")

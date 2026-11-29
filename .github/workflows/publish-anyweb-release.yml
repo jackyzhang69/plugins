@@ -83,9 +83,18 @@ jobs:
                   raise SystemExit(f"handoff payload disagrees with tagged manifest: {name}")
               if (handoff / f"{name}.sha256").read_text() != digest + "\n":
                   raise SystemExit(f"handoff checksum sidecar disagrees: {name}")
-          for name, rel_path in (("anyweb", "bin/darwin-arm64/anyweb"), ("anyweb.exe", "bin/win32-x64/anyweb.exe"), ("anyweb-linux-x64", "bin/linux-x64/anyweb")):
-              if (plugin / rel_path).read_bytes() != (handoff / name).read_bytes():
-                  raise SystemExit(f"tagged launcher differs from handoff: {name}")
+          # The tagged tree carries only the bootstrap stubs recorded in its own
+          # manifest; the real CLI is the handed-off asset the manifest pins.
+          stubs = m["bootstrap"]["stubs"]
+          for name, platform, rel_path in (("anyweb", "darwin-arm64", "bin/darwin-arm64/anyweb"), ("anyweb.exe", "win32-x64", "bin/win32-x64/anyweb.exe"), ("anyweb-linux-x64", "linux-x64", "bin/linux-x64/anyweb")):
+              if m["platforms"][platform].get("asset") != name:
+                  raise SystemExit(f"tagged manifest names another asset for {platform}")
+              stub = (plugin / rel_path).read_bytes()
+              record = stubs[platform]
+              if record["path"] != rel_path or hashlib.sha256(stub).hexdigest() != record["sha256"] or len(stub) != record["size"]:
+                  raise SystemExit(f"tagged bootstrap stub disagrees with its manifest record: {platform}")
+              if stub == (handoff / name).read_bytes():
+                  raise SystemExit(f"tagged tree carries the CLI instead of the bootstrap stub: {platform}")
           # Freeze the manifest-bound digests now; later checks compare the
           # release API against these, never against a re-read of the handoff.
           expected = {}

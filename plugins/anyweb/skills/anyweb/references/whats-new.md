@@ -1,5 +1,9 @@
-# AnyWeb — what changed in 0.2.34
+# AnyWeb — what changed in 0.2.35
 
-PR Portal fills now ask for lists such as family, background, and travel in one go.
-Questions use the website's wording and list the allowed choices where known.
-The guide now says which application belongs to which portal.
+Installing the plugin no longer downloads every program through the marketplace.
+The AnyWeb program for your computer is fetched and verified the first time you run it.
+
+PR Portal: the destination city now comes from the province's own list. A city
+the portal does not offer is refused before the browser opens, and the list is
+shown. If the portal's live list ever differs, the message says whether no
+option matched or which options matched.
