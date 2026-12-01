@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "version": "0.2.35",
-  "source_sha": "9fc7f41e041b2963cb86cbdb5a62de0a5438f880",
+  "version": "0.2.36",
+  "source_sha": "910c0005baf2b59240e325bec28e36e2f2cdb9e0",
   "product": "anyweb",
   "binary": {
     "name": "anyweb",
-    "version": "0.2.35",
+    "version": "0.2.36",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anyweb",
         "asset": "anyweb",
-        "sha256": "6607189de7b88bb4a25eb37f13ddbe2e0699640def56f72c101148038680a4ee",
+        "sha256": "66c304478be8b42951f3464588351c547b71b1642b76a4be0ca8cfb282d05b7b",
         "size": 4500560,
         "signing": "owner_waived_adhoc_only"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anyweb.exe",
         "asset": "anyweb.exe",
-        "sha256": "bb999267fad9bc4b2234b2f35fe7ceb09afb980482c0d61eb1f7696ba0c40b2e",
-        "size": 6096384,
+        "sha256": "38361941a1d39e2ba1656caf0690fb553f07b450a185161982eba3f1376bc05c",
+        "size": 6099968,
         "signing": "owner_waived_authenticode"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anyweb",
         "asset": "anyweb-linux-x64",
-        "sha256": "70f3cbd9cb2fbd330e8b0042724584b348008a815384e1a8fd8852334e1ef119",
-        "size": 5602952,
+        "sha256": "120d38fcc0561005bdf17f91c7bf1174235c76d242b6285240cab92f8675a592",
+        "size": 5604888,
         "signing": "unsigned"
       }
     },
@@ -39,34 +39,34 @@
       "marketplace": "claimed",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anyweb-v0.2.35",
-      "source_commit": "9fc7f41e041b2963cb86cbdb5a62de0a5438f880",
+      "tag": "anyweb-v0.2.36",
+      "source_commit": "910c0005baf2b59240e325bec28e36e2f2cdb9e0",
       "notarization": "waived_not_notarized"
     }
   },
   "runtime": {
     "name": "anyweb-runtime",
-    "version": "0.2.35",
+    "version": "0.2.36",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "runtime/darwin-arm64/anyweb-runtime",
         "asset": "anyweb-runtime",
-        "sha256": "98d3d66adab026fca93bc3363dd63f9e7880e865e6f1339a575231077828b9f5",
-        "size": 93763488,
+        "sha256": "cab58b80a7e1bc0809fb1b00d9308f7b419f1a2518ea7774700fd4e7aec70d11",
+        "size": 93779904,
         "signing": "owner_waived_adhoc_only"
       },
       "win32-x64": {
         "entrypoint": "runtime/win32-x64/anyweb-runtime.exe",
         "asset": "anyweb-runtime.exe",
-        "sha256": "88379b50c45bfbc38c2c18af8f418ad4c0bc2f04e7da931aefd66ad61a1075b7",
-        "size": 120390656,
+        "sha256": "f3349a978fb50717fb8a76ff015f4a46f1eb168a9cea2cd2f2fc92b1aa90dff8",
+        "size": 120410624,
         "signing": "owner_waived_authenticode"
       },
       "linux-x64": {
         "entrypoint": "runtime/linux-x64/anyweb-runtime",
         "asset": "anyweb-runtime-linux-x64",
-        "sha256": "117d9b498300bd85cdc4eee303d6834400aafcc35b197a4039de578e8ed79d59",
-        "size": 114239664,
+        "sha256": "324f69ca18cd088ac9329aae488d1ea36b5ffdfd4c691872804cdc2f32fe045e",
+        "size": 114260144,
         "signing": "unsigned"
       }
     },
@@ -81,20 +81,20 @@
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anyweb",
       "asset": "anyweb",
-      "sha256": "6607189de7b88bb4a25eb37f13ddbe2e0699640def56f72c101148038680a4ee",
+      "sha256": "66c304478be8b42951f3464588351c547b71b1642b76a4be0ca8cfb282d05b7b",
       "size": 4500560
     },
     "win32-x64": {
       "path": "bin/win32-x64/anyweb.exe",
       "asset": "anyweb.exe",
-      "sha256": "bb999267fad9bc4b2234b2f35fe7ceb09afb980482c0d61eb1f7696ba0c40b2e",
-      "size": 6096384
+      "sha256": "38361941a1d39e2ba1656caf0690fb553f07b450a185161982eba3f1376bc05c",
+      "size": 6099968
     },
     "linux-x64": {
       "path": "bin/linux-x64/anyweb",
       "asset": "anyweb-linux-x64",
-      "sha256": "70f3cbd9cb2fbd330e8b0042724584b348008a815384e1a8fd8852334e1ef119",
-      "size": 5602952
+      "sha256": "120d38fcc0561005bdf17f91c7bf1174235c76d242b6285240cab92f8675a592",
+      "size": 5604888
     }
   },
   "allowedPlatforms": [

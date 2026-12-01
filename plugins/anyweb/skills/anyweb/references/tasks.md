@@ -7,6 +7,7 @@
 | Express Entry profile (enter or update the pool profile) | IRCC secure account, opened from `canada.ca` | GCKey; save once with `hosted-account set --site ircc-ee-profile --role default` | `ircc-ee-profile` | `fill-to-pre-submit` | Creates or continues the profile; stops before the final Continue |
 | Express Entry application for permanent residence, after an invitation (e-APR) | IRCC secure account, same GCKey sign-in | GCKey | `ircc-apr` | `first-reversible-page` | Opens the application and fills its first page only |
 | PR application outside Express Entry: IMM 0008, 5406, 5669, 5562 | Permanent Residence Portal, `prson-srpel.apps.cic.gc.ca` (representative portal) | The portal's own username and password, not GCKey; `hosted-account set --site ircc-pr-portal --role default` | `ircc-pr-portal` | `fill-to-pre-submit` | Continues an existing application; never creates one |
+| New PR application on the representative's dashboard (General programs and spouse or common-law sponsorship) | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `create-application` | Creates the application and the principal applicant's profile with dependants; stops on the new application's page |
 | PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
@@ -143,12 +144,28 @@ portal username and password are not facts: store them once with
 `hosted-account set --site ircc-pr-portal --role default` and never put them in
 the fact pack. The executor signs in, fills IMM 0008, IMM 5406, IMM 5669 and
 IMM 5562 with Save and continue, and stops before submission. The dependants
-list holds only family members other than the principal applicant. Verified so
-far for one family shape only: a principal applicant with one accompanying
-common-law partner. Before it opens the application, the product checks on
+list holds only family members other than the principal applicant. Verified
+with these family shapes: a principal applicant with one accompanying
+common-law partner; and a principal applicant whose spouse does not accompany,
+with an adult and a minor child who do. Before it opens the application, the product checks on
 the dashboard that the row for that case number shows the applicant's family
 and given name; on any mismatch, a missing row, or missing names it stops
 without writing. The applicant's names are therefore required facts.
+
+To create that application first, use `task="create-application"` on the same
+site and login. It starts from the dashboard, creates a new application with the
+title, program, category and (for Family) the sub-category, fills the principal
+applicant's profile (language, names, date of birth, mailing address) and saves
+each spouse, partner or dependant entry, then stops on the new application's
+page. A new application cannot be undone by the product, so start it only after
+the user explicitly confirms, and never twice for one client. The product's
+reply does not carry the new application's number: ask the user to read it
+from the end of the address in the Chrome window, and give it to
+`fill-to-pre-submit` as the case number. If a create task fails or stops
+partway, do not start it again: first ask the user to look at the dashboard,
+because the application may already exist. Not supported: the Refugee and
+Other programs, and a residential address different from the mailing address
+(the product stops before opening Chrome).
 
 For a PR card renewal (`task="prc-fill-to-pre-submit"`) or Permanent Resident
 Travel Document (`task="prtd-fill-to-pre-submit"`) on `site="ircc-pr-portal"`,
@@ -179,9 +196,10 @@ without opening Chrome:
   "request": {
     "request_ref": "a caller-generated stable id",
     "site": "ircc-apr | ircc-ee-profile | bcpnp-register | ircc-pr-portal",
-    "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register",
+    "task": "first-reversible-page | fill-to-pre-submit | create-application | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register",
     "register_submit": false,
-    "after_fill": "complete"
+    "after_fill": "complete",
+    "role": "default"
   },
   "local_inputs": {
     "input:<64-hex from the live requirements response>": "value from the files"
@@ -191,7 +209,9 @@ without opening Chrome:
 
 `site` and `task` are accepted only in the pairs of the table at the top.
 `register_submit` (boolean, default false) and `after_fill`
-(`complete`, `review`, or `submit`) are optional. `local_inputs` holds at
+(`complete`, `review`, or `submit`) are optional. `role` (optional, default
+`default`) names which saved login to sign in with: the same `--role` the login
+was saved under with `hosted-account set`. `local_inputs` holds at
 most 512 entries; each value is a string, number, boolean, date
 (`YYYY-MM-DD` or `{year,month,day}`), or an array/object of those up to six
 levels deep.

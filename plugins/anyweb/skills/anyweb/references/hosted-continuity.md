@@ -34,6 +34,9 @@ site and role. After explicit approval run:
 
 For the ordinary user filling their own Express Entry profile, the site is
 `ircc-ee-profile` and the role is `default`. Do not invent another role.
+When one account works for several representatives on `ircc-pr-portal`, save
+each representative's login under its own role (a short stable id for that
+representative) and pass the same `"role"` in the `task start` request.
 The credentials file must contain only `username` and `password`. Do not keep
 or delete the user's file; its lifecycle remains the user's decision. Use
 `hosted-account status --site ircc-ee-profile --role default --json` for
@@ -64,6 +67,11 @@ Those tools only accept a `secret_ref` file path and never print a stored
 password or answer. Host needs use `obtain=user_materials_first` or
 `obtain=host_self_correct` — never `obtain=ask`.
 
-When a task fails with `login_failure.code` of `bad_credentials`, tell the
-human the saved login was rejected and ask them to re-save with
-`hosted-account set` before retrying. Do not auto-retry the same password.
+When a task fails with `login_failure.code` of `bad_credentials` (the notice
+also has `login_rejected: true`), tell the human the saved login was rejected
+and ask them to re-save with `hosted-account set` before retrying. Do not
+auto-retry the same password.
+
+A `human_required` notice with `review: true` is not a question: the form is
+filled and the page stays open for the human to check and submit. Send nothing
+back; the task ends when they close the page.

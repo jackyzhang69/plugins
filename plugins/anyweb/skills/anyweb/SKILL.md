@@ -16,7 +16,7 @@ when_to_use: |-
   Load on plugin start. Trigger phrases:
   "create or continue my Express Entry profile",
   "fill my EE profile up to the final review step",
-  "continue my PR application on the PR Portal", "renew my PR card",
+  "continue my PR application on the PR Portal", "create a new PR application on the portal", "renew my PR card",
   "apply for a PR travel document", "register on BC PNP",
   "fill from these applicant files", "here are the information files",
   "continue this supported website draft on my computer",
@@ -76,7 +76,7 @@ questions, and fills.
 |---|---|---|---|
 | Express Entry pool profile | IRCC secure account (GCKey) | `ircc-ee-profile` | `fill-to-pre-submit` |
 | Express Entry PR application after an invitation | IRCC secure account (GCKey) | `ircc-apr` | `first-reversible-page` |
-| PR application outside Express Entry, PR card, or travel document | Permanent Residence Portal (separate login) | `ircc-pr-portal` | `fill-to-pre-submit`, `prc-fill-to-pre-submit`, or `prtd-fill-to-pre-submit` |
+| PR application outside Express Entry (create or continue), PR card, or travel document | Permanent Residence Portal (separate login) | `ircc-pr-portal` | `fill-to-pre-submit`, `create-application`, `prc-fill-to-pre-submit`, or `prtd-fill-to-pre-submit` |
 | BC PNP online registration | BC PNP Online (no sign-in) | `bcpnp-register` | `fill-to-pre-register` |
 
 If the user only says “PR application,” ask which of the two IRCC portals
@@ -109,6 +109,7 @@ connected, run [connect](references/connect.md) first.
 | "what can AnyWeb do" | Live `"$ANYWEB_BIN" commands --json`; explain the available fills and their stopping points | Connect once if not logged in ([connect](references/connect.md)) |
 | continue this supported website draft / create or continue my Express Entry profile / fill from these applicant files / here are the information files / check or resume my AnyWeb task | [local tasks](references/tasks.md): schema → one fact pack → preflight → Chrome only after it passes | Information files first; missing facts or email codes to this assistant; website password preferably as a local file (chat paste is warned, not blocked); verification-app or CAPTCHA in the window; irreversible confirm only when the product stops for a person |
 | continue my PR application on the PR Portal / fill IMM 0008, 5406, 5669, 5562 on the portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="fill-to-pre-submit"`; portal case number is a fact; portal login saved with `hosted-account set --site ircc-pr-portal` | The portal case number if the files do not have it; never creates a new application |
+| create a new PR application on the PR Portal (General programs, spouse or common-law sponsorship) | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="create-application"`; same saved portal login; stops on the new application's page | Title, program, category, applicant's profile and dependants from the files; explicit confirmation before creating, never twice for one client |
 | apply for or renew a PR card on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prc-fill-to-pre-submit"`; uses the same saved portal login; `dashboard.action` is `"new_prc"` or `"view"` (with `prc.case_id`); urgent processing not supported | Client's given and family name; `prc.case_id` when continuing; explicit confirmation before creating a new application (`"new_prc"`) |
 | apply for a Permanent Resident Travel Document on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prtd-fill-to-pre-submit"`; uses the same saved portal login; `dashboard.action` is `"new_prc"` or `"view"` (with `prc.case_id`); urgent processing not supported | Client's given and family name; `prc.case_id` when continuing; explicit confirmation before creating a new application (`"new_prc"`) |
 | save my website login / forget my website login / answer this saved security question | [saved login](references/hosted-continuity.md) | Confirm before storing or replacing a saved login; security answers only when the product requests them |
