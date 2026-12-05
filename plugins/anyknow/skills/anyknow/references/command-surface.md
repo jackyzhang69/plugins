@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anyknow command reference
 
-Generated from `anyknow commands --json` (version `0.1.22`). Every public command is listed.
+Generated from `anyknow commands --json` (version `0.1.23`). Every public command is listed.
 
 ## `anyknow commands`
 
@@ -13,11 +13,14 @@ Print the public command surface (names, flags, one-line meanings) as JSON; read
 
 ## `anyknow login`
 
-Connect this machine to the shared user login by reading one token from stdin; writes the shared login slot and returns a readiness result
+Connect this machine to the shared user login via protected stdin; writes the shared login slot and returns a readiness result
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--token-stdin` | flag | no |  | Required: read the token from protected stdin, never from arguments |
+| `--token-stdin` | flag | no |  | Read the token from protected stdin, never from arguments |
+| `--credentials-stdin` | flag | no |  | Read account sign-in credentials from protected stdin, never from arguments |
+| `--register` | flag | no |  | Register a new account using sign-in credentials read from protected stdin |
+| `--confirm-stdin` | flag | no |  | Confirm an email address using a confirmation link or token read from protected stdin |
 
 ## `anyknow logout`
 

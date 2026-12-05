@@ -4,7 +4,7 @@ First check `anyknow status`. If the shared user slot is already connected, do n
 When local login and configuration exist, status checks current authorization and service storage online.
 A missing login/configuration, rejected authorization or unavailable service is not an empty knowledge library.
 
-When a token is needed, prefer a file containing it and pipe the file to `anyknow login --token-stdin`. A chat paste is allowed after warning that a file is safer; pipe it without echoing it back. Never place a token in argv, logs, screenshots, JSON output, or skill text, and never send the human to a terminal.
+When sign-in is needed, prefer account sign-in via `anyknow login --credentials-stdin` (piping email and password on stdin), `anyknow login --register` (to create a new account from stdin credentials, followed by `anyknow login --confirm-stdin` if email confirmation is required), or a file containing a token piped to `anyknow login --token-stdin`. A chat paste is allowed after warning that a file is safer; pipe it without echoing it back. Never place a token, password, or confirmation link in argv, logs, screenshots, JSON output, or skill text, and never send the human to a terminal.
 
 The CLI checks the shared Jacky Zhang login before writing the canonical shared `token/user.json`. It does not create a separate AnyKnow token file.
 
@@ -15,7 +15,7 @@ operation, browse, topics, export, commit-import, feedback, record-reuse, pair) 
 typed readiness envelope `jz.plugin.envelope.v1` instead of a bare error when no credential is
 present. Treat that envelope as the continuation contract: satisfy the declared need (reuse a
 governed credential if it exists; otherwise obtain the sign-in input), run `anyknow login
---token-stdin`, then re-invoke the envelope's exact `continue_args`. Path-valued arguments in
+--credentials-stdin` or `anyknow login --token-stdin` (or `--register` / `--confirm-stdin`), then re-invoke the envelope's exact `continue_args`. Path-valued arguments in
 `continue_args` appear as `-`; supply the same content on stdin for that argument, because the
 contract forbids filesystem paths on argv. A verb's own local validation still runs first, so a
 changed preview fails as `preview_changed` before any readiness question. Do not ask the human to

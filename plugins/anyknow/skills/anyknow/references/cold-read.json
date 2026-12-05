@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anyknow",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "capabilities": [
     {
       "goal": "Check login, configuration, and service readiness.",
@@ -11,12 +11,15 @@
       "flags": []
     },
     {
-      "goal": "Connect the shared Jacky Zhang login using a token supplied on standard input.",
+      "goal": "Connect the shared Jacky Zhang login using a token or credentials supplied on standard input.",
       "command": [
         "login"
       ],
       "flags": [
-        "--token-stdin"
+        "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin"
       ]
     },
     {

@@ -1,8 +1,7 @@
-# What's new in AnyKnow 0.1.22
+# What's new in AnyKnow 0.1.23
 
-AnyKnow now checks once a day whether a newer version exists and prints a short notice when one does.
-The notice never blocks a request, and you tell the person about it once after finishing their task.
-After an update, the plugin cleans up by itself and leaves exactly one installed copy, with no backup of the old one.
-A new repair step does the same cleanup on demand and keeps the login, settings and saved knowledge untouched.
-Every command now carries a plain one-line description, so the command list explains itself.
+You can now sign in with your email and password directly inside the chat.
+New users can also create an account and confirm their email without leaving the conversation.
+Existing Portal tokens and shared single-sign-in across plugins continue to work as before.
+Your credentials stay protected and are never shown in logs or replies.
 Saving, searching, exporting and support sessions behave as before.

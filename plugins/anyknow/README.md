@@ -1,7 +1,7 @@
 <!-- generated-by: render_public_plugin_docs.py ; do not edit -->
 # anyknow
 
-Version `0.1.22`.
+Version `0.1.23`.
 
 Private knowledge preparation, confirmed storage, search, browsing, export, feedback, and support pairing.
 
