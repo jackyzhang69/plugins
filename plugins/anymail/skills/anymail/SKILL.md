@@ -105,7 +105,7 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `version` — print the installed AnyMail version.
 - `commands` — print the live command surface and capability list.
 - `doctor` — report install, runtime and running-client state; `doctor --repair-install` installs the verified package containing the running binary (see "Install status and repair" in [open-account](references/open-account.md)).
-- `login --token-stdin --force` — save the shared Portal credential, read from stdin; `--force` replaces an existing one.
+- `login` — connect the shared Portal credential from stdin into `token/user.json` via `--token-stdin`, `--credentials-stdin`, `--register`, or `--confirm-stdin`; `--force` replaces an existing one (see [tell-jacky](references/tell-jacky.md)). Optional: `--token-stdin`, `--credentials-stdin`, `--register`, `--confirm-stdin`, `--force`.
 - `logout` — clear the saved Portal credential.
 - `whoami` — show the masked Portal identity for this product.
 

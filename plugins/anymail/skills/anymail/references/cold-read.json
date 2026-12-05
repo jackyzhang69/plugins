@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymail",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "capabilities": [
     {
       "goal": "Print the installed AnyMail version.",
@@ -32,12 +32,15 @@
       ]
     },
     {
-      "goal": "Save the shared Portal credential from stdin, optionally replacing an existing credential.",
+      "goal": "Connect the shared Portal credential from stdin (token, email/passphrase, registration, or email confirmation), optionally replacing an existing credential.",
       "command": [
         "login"
       ],
       "flags": [
         "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin",
         "--force",
         "--json"
       ]

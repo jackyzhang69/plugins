@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymail command reference
 
-Generated from `anymail commands --json` (version `0.1.15`). Every public command is listed.
+Generated from `anymail commands --json` (version `0.1.16`). Every public command is listed.
 
 ## `anymail version`
 
@@ -30,11 +30,14 @@ Inspect local platform and install state as JSON
 
 ## `anymail login`
 
-Persist the shared Portal jz_ from stdin into token/user.json
+Connect the shared Portal credential from stdin into token/user.json
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--token-stdin` | flag | no |  | Read the credential from stdin. Never accepted on argv |
+| `--token-stdin` | flag | no |  | Read a token from stdin. Never accepted on argv |
+| `--credentials-stdin` | flag | no |  | Read account email and passphrase lines from stdin. Never accepted on argv |
+| `--register` | flag | no |  | Register a new Portal account with stdin credentials |
+| `--confirm-stdin` | flag | no |  | Confirm email registration using a link or code from stdin |
 | `--force` | flag | no |  | Overwrite an existing valid user.json |
 | `--json` | flag | no |  | Select the machine-readable output contract |
 

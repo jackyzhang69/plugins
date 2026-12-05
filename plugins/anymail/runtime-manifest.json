@@ -1,27 +1,27 @@
 {
   "schema_version": "3",
-  "version": "0.1.15",
-  "source_sha": "198ab5e2d3bea6d7c0c9a406de318c23500fee17",
+  "version": "0.1.16",
+  "source_sha": "a082c61aced7001704a20c297e3941ff848e4275",
   "platforms": {
     "darwin-arm64": {
       "entrypoint": "bin/darwin-arm64/anymail",
       "checksum": "bin/darwin-arm64/anymail.sha256",
-      "sha256": "3963aa6e64c99a1f35688298b58f3f069f3f49165704358d166900007781a923",
-      "size_bytes": 12132016,
+      "sha256": "f572bed22a7b048e16d85ddac440cf3d53291644e1bbdb23aa1ab0ff42891b1d",
+      "size_bytes": 12355520,
       "signing": "unsigned"
     },
     "win32-x64": {
       "entrypoint": "bin/win32-x64/anymail.exe",
       "checksum": "bin/win32-x64/anymail.exe.sha256",
-      "sha256": "2fcca2a467249142359b2952a51b530dfe2c8183c7221439cdab5793b055b53c",
-      "size_bytes": 14322176,
+      "sha256": "45e82f6fc7a51023429555951c6fe856b82cfc59b0fd4577fd424d57d85d8ce9",
+      "size_bytes": 14552064,
       "signing": "unsigned"
     },
     "linux-x64": {
       "entrypoint": "bin/linux-x64/anymail",
       "checksum": "bin/linux-x64/anymail.sha256",
-      "sha256": "f12b9f4ad9cbcb4f2e60a5d78928110526b36db3e312bcbc72b8471325af1226",
-      "size_bytes": 10980520,
+      "sha256": "e41f177d1095eb68a5ae6b7f739b155a00518ef239055ae58322d7081f1dbe81",
+      "size_bytes": 11186360,
       "signing": "unsigned"
     }
   },
