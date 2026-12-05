@@ -1,3 +1,3 @@
-# What's new in AnyDoc 0.3.19
+# What's new in AnyDoc 0.3.20
 
-When you pack by a saved model, AnyDoc now shows the whole model before you say yes: how many kinds of documents the model has, how many this batch will produce, and which ones are left out and why — including ones you already have material for. Holding a document back "for now" is kept as a deferral for this batch, never as "not needed". After a pack is checked and delivered, AnyDoc clears its working leftovers (page previews, OCR text, review images and old drafts) and keeps your originals, the finished pack, the final plan and your approval. Your case files and facts remain on this computer.
+You can now sign in or register an account directly inside your agent using your email and password, including confirming your email when creating a new account. Existing Portal tokens and shared single-sign-in across Jacky plugins continue to work as before.

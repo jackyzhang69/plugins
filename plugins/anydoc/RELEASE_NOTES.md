@@ -1,3 +1,9 @@
+# AnyDoc 0.3.20
+
+- Direct email/password login and account registration are now supported right
+  inside the agent, including email confirmation, alongside existing Portal
+  tokens and shared single-sign-in across Jacky plugins.
+
 # AnyDoc 0.3.19
 
 - Packing by a saved model now shows the whole model before approval: the plan

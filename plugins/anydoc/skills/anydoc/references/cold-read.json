@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anydoc",
-  "version": "0.3.19",
+  "version": "0.3.20",
   "capabilities": [
     {
       "goal": "Discover the live command surface and its options.",
@@ -140,12 +140,15 @@
       ]
     },
     {
-      "goal": "Save a Portal token supplied through standard input.",
+      "goal": "Connect using a Portal token or email and password supplied through standard input.",
       "command": [
         "login"
       ],
       "flags": [
         "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin",
         "--force",
         "--json"
       ]

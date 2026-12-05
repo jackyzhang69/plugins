@@ -64,7 +64,7 @@ Do not answer from a frozen command list. Run the live client and translate
 | "what can AnyDoc do" | Live `"$ANYDOC_BIN" commands --json`; translate inspect/plan/assemble capabilities | Connect when resolving or saving a private model ([connect](references/connect.md)) |
 | pack this folder / assemble the upload package / inspect this client directory / rename and merge these PDFs / build the IRCC document folder | [assemble](references/assemble.md): inspect → plan → approve → assemble → verify → clean. For a saved model, show the whole model's coverage before the yes | Document list or confirmed private model; explicit yes on the packing list; facts for ambiguous subjects |
 | change the saved packing rules / update the assembly model | [models](references/models.md): host edits scratch, validates, replaces after a yes | Confirm the new rules in plain language |
-| connect to anydoc / log in / save my portal token | [connect](references/connect.md): pipe Portal token via stdin | Token file path or one-time paste (never argv) |
+| connect to anydoc / log in / register account / save my portal token | [connect](references/connect.md): pipe email+password (or Portal token) via stdin; register + confirm if new | `.txt` file with email+password or `jz_` token (or direct chat input, never argv) |
 | tell Jacky / report bug / feature / tip | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft before send |
 | connect with Jacky / pair session / join code from Jacky | [pair-session](references/pair-session.md) | Confirm once that Jacky's assistant may look at this machine's AnyDoc inspect and assemble status |
 
@@ -98,7 +98,7 @@ always JSON. For every argument of every command, ask the live CLI with
 - `verify --input <folder> --plan <file> --receipt <file>` — mechanically check the written outputs against the plan.
 - `resume --input <folder>` — finish an interrupted assemble from its journal.
 - `clean --input <folder>` — delete page previews, host scratch, staging and journal files only; run it once after verify passes.
-- `login --token-stdin` — save the Portal token read from stdin; `--force` replaces an existing valid one.
+- `login --token-stdin` / `login --credentials-stdin` / `login --register --credentials-stdin` / `login --confirm-stdin` — connect using a Portal token or email+password read from stdin (create account + confirm email if needed); `--force` replaces an existing valid one.
 - `logout` — clear the local login. `whoami` — check the login and show a masked identity.
 - `guides list [--pathway-id <id> --stage <stage> --channel <channel>]` — bundled conventions, or scoped public guide revisions.
 - `guides show [--id <id>] [--pathway-id <id> --stage <stage>]` — one bundled convention or the current public revision.

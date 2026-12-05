@@ -25,28 +25,49 @@ If `credential.configured` is true, stop. Do not ask for another token. `login` 
 
 `doctor` / `inspect` and an explicitly approved `manual_plan` work without connect. Resolving, saving, replacing, exporting, or forgetting the user's private assembly model uses accountd and therefore requires connect. Never collect a second token.
 
-## Token delivery (host agent — mandatory)
+## Credential delivery (host agent — mandatory)
 
 Same contract as every official plugin (LOCKED 2026-08-24). The host agent performs connect **for** the human. Never tell them to open a terminal and run login themselves.
 
 Accept input in this order:
 
-1. **File containing the token (preferred).** Read the path in the agent tool channel. Pipe stdin only:
+1. **Already connected.** If `"$ANYDOC_BIN" doctor --json` shows `credential.configured: true`, continue without asking again.
+2. **Have account email and password, no token yet (recommended `.txt` file).** Ask for a local `.txt` file containing their email on line 1 and password on line 2 (or `email:` / `password:` lines). Pipe it directly **without reading the password into model context**:
+
+```bash
+"$ANYDOC_BIN" login --credentials-stdin --json < "$CRED_FILE"
+```
+
+After connection succeeds, remind the user to delete that temporary `.txt` file (never delete user files automatically).
+
+3. **No account yet.** Ask for the email and password they want to use (same `.txt` file preferred; direct chat input allowed with one safety reminder). Run:
+
+```bash
+"$ANYDOC_BIN" login --register --credentials-stdin --json < "$CRED_FILE"
+```
+
+If it returns `email_confirmation_required`, ask the user in plain language to click the confirmation link in their email (or paste the link here) and tell you when done:
+- If they clicked the link in their browser, run `"$ANYDOC_BIN" login --credentials-stdin --json < "$CRED_FILE"` to finish connecting.
+- If they pasted the confirmation link, pipe only the link to `"$ANYDOC_BIN" login --confirm-stdin --json`, then run `"$ANYDOC_BIN" login --credentials-stdin --json < "$CRED_FILE"`.
+
+If the email was already registered, `--register` automatically signs in with the supplied password.
+
+4. **Already have a Portal `jz_` token.** Read the token file path in the agent tool channel and pipe stdin only:
 
 ```bash
 printf %s "$(cat -- "$TOKEN_FILE")" | "$ANYDOC_BIN" login --token-stdin --json
 ```
 
-2. **Plaintext token in chat (allowed, discouraged).** Warn once that a file path is better. Feed stdin. Do not echo the token back.
-
-3. **No token yet.** Ask for a file path or a paste. Still do not ask them to run terminal commands.
+5. **Plaintext credentials or token in chat (allowed, never refused).** Warn once that a local `.txt` file is safer next time, then immediately pipe via stdin (`printf '%s\n%s\n' ... | "$ANYDOC_BIN" login ...`). Never echo the password or token back.
+6. **No file, credentials, or token yet.** Ask for a `.txt` file path (or direct input) with email and password, or an existing `jz_` token. Still do not ask them to run terminal commands.
 
 Hard rules:
 
-- `--token <value>` / argv secrets are **forbidden**.
-- Never put a real `jz_` in skill text, logs, screenshots, or JSON the human sees.
+- `--token <value>` / `--password <value>` / argv secrets are **forbidden**.
+- Never put a real `jz_` or password in skill text, logs, screenshots, or JSON the human sees.
 - After a successful connect, other official plugins must not re-prompt when `user.json` is present.
+- A failed verification does not write `user.json`.
 
 ## Talk to the human
 
-Plain language: “需要先登录一次免费账号” / “这台机器已经登录过，不用再贴令牌”. Do not paste full CLI JSON.
+Plain language: “需要先登录一次免费账号（提供邮箱和密码即可，建议写在本地 txt 文件里发给我，如果没有账号我也可以直接帮你注册）” / “这台机器已经登录过，不用再登录”. After connecting from a `.txt` file, remind them to delete the temporary file. Do not paste full CLI JSON.

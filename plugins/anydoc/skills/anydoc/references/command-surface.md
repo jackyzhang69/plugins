@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anydoc command reference
 
-Generated from `anydoc commands --json` (version `0.3.19`). Every public command is listed.
+Generated from `anydoc commands --json` (version `0.3.20`). Every public command is listed.
 
 ## `anydoc doctor`
 
@@ -118,11 +118,14 @@ Remove derived cache, host scratch, staging and journal files only; inspection, 
 
 ## `anydoc login`
 
-Save the shared Portal token read from stdin into the local login slot (`token/user.json`) so saved models and Tell Jacky work; the token is never accepted on the command line or printed
+Save the shared Portal token read from stdin into the local login slot (`token/user.json`) so saved models and Tell Jacky work; credentials are never accepted on the command line or printed
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--token-stdin` | flag | no |  | Read the credential from stdin. Never accepted on argv |
+| `--token-stdin` | flag | no |  | Read a Portal token from stdin. Never accepted on argv |
+| `--credentials-stdin` | flag | no |  | Read Portal account email and sign-in credentials (or a Portal token) from stdin to save `token/user.json` |
+| `--register` | flag | no |  | Create a new Portal account with credentials from stdin (requires --credentials-stdin) |
+| `--confirm-stdin` | flag | no |  | Read an email confirmation link or code (and optional account credentials) from stdin |
 | `--force` | flag | no |  | Overwrite an existing valid login instead of keeping it |
 | `--json` | flag | no |  | Accepted and ignored: stdout is always JSON |
 
