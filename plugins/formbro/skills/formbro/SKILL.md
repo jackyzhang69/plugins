@@ -66,22 +66,21 @@ The host agent performs connect **for** the human. **Never** tell the human to o
 
 Accept input in this order:
 
-1. **File containing the token (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt`) or an attached/readable file whose contents are a single `jz_…` value (optional surrounding whitespace/newline only):
-   - Read the file in the agent tool channel.
-   - Pipe the token to the product CLI via stdin only: `login --token-stdin` (or the product's equivalent).
-   - Do **not** put the token on argv, in chat echo, in logs, or in screenshots.
+1. **File containing a Portal token or email + sign-in credentials (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt` or `~/Desktop/credentials.txt`) containing a single `jz_…` value OR two lines (email + sign-in credentials):
+   - Pipe the file to `login --token-stdin` or `login --credentials-stdin` (add `--register` to create a new Portal account, `--confirm-stdin` to redeem a pasted email confirmation link, or `--force` to replace an existing login).
+   - Do **not** put the token or credentials on argv, in chat echo, in logs, or in screenshots.
    - Confirm success with masked doctor/whoami only.
 
-2. **Plaintext token in chat (allowed, discouraged).** If the human pastes a raw `jz_…` into the conversation:
+2. **Plaintext token or credentials in chat (allowed, discouraged).** If the human pastes a raw `jz_…` or credentials into the conversation:
    - **Warn once** in plain language: prefer a local file path next time so the secret is not retained in chat history; do **not** refuse.
-   - Proceed immediately: feed that value to `login --token-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
-   - Do not repeat the raw token back in the reply.
+   - Proceed immediately: feed that value to `login --token-stdin` or `login --credentials-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
+   - Do not repeat the raw token or credentials back in the reply.
 
-3. **No token yet.** Ask the human to send either a **file path** (best) or paste the token. Still do not ask them to run terminal commands.
+3. **No token or account yet.** Ask the human to send a **file path** (best) with either a Portal token or their email + sign-in credentials (or paste them). Still do not ask them to run terminal commands.
 
 Hard rules:
 
-- `--token <value>` / argv secrets remain **forbidden** for the CLI.
+- `--token <value>` / `--password <value>` / argv secrets remain **forbidden** for the CLI.
 - Agent may read a user-supplied path and stdin-feed the CLI; that is the supported file path.
 - After any successful connect, other plugins must not re-prompt when `user.json` is present.
 

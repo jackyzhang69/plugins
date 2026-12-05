@@ -1,6 +1,3 @@
-# What's new in 1.9.15
+# What's new in 1.9.16
 
-This release republishes the 1.9.14 improvements with corrected marketplace tagging: `plugin-v1.9.15` points to the exact `release(formbro): 1.9.15` commit.
-
-- Use `formbro import apply-json --allow-incomplete` to save a case before all the client's information is available. The result lists what is still missing.
-- New-case imports reject values still written in Chinese, Japanese, or Korean until they are translated into English. Native-name fields and the case name are exempt.
+You can now sign in to FormBro directly with your email and password right inside the agent. If you do not have an account yet, you can also register a new Portal account and confirm your email without leaving the conversation. Existing Portal tokens and shared single-sign-in across all Jacky plugins continue to work as before. Once you connect in one plugin, the others stay signed in automatically.

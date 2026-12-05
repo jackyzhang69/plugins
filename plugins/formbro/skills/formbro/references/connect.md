@@ -17,28 +17,36 @@ Same contract as every official plugin. The host agent performs connect **for** 
 
 Accept input in this order:
 
-1. **File containing the token (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt`) or an attached/readable file whose contents are a single `jz_…` value (optional surrounding whitespace/newline only):
-   - Read the file in the agent tool channel.
-   - Pipe the token to the product CLI via stdin only:
+1. **File containing a Portal token or email + sign-in credentials (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt` or `~/Desktop/credentials.txt`) containing a single `jz_…` token OR two lines (`email` on line 1, sign-in phrase on line 2):
+   - Pipe the file directly via shell redirection without echoing secrets into chat or argv:
 
 ```bash
-printf %s "$(cat -- "$TOKEN_FILE")" | "$FORMBRO_BIN" login --token-stdin
+"$FORMBRO_BIN" login --token-stdin < "$TOKEN_FILE"
+# or, for email + sign-in credentials:
+"$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"
 ```
 
-   - Do **not** put the token on argv, in chat echo, in logs, or in screenshots.
+   - Do **not** put the token or credentials on argv, in chat echo, in logs, or in screenshots.
    - Confirm success with masked doctor/whoami only.
 
-2. **Plaintext token in chat (allowed, discouraged).** If the human pastes a raw `jz_…` into the conversation:
-   - **Warn once** in plain language: prefer a local file path next time so the secret is not retained in chat history; do **not** refuse.
-   - Proceed immediately: feed that value to `login --token-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
-   - Do not repeat the raw token back in the reply.
+2. **New Portal account (`--register --credentials-stdin`).** If the human does not have a Portal account yet and provides a credentials file (or email + chosen sign-in credentials):
+   - Run `"$FORMBRO_BIN" login --register --credentials-stdin < "$CRED_FILE"`.
+   - If the command returns `needs_human` (`email_confirmation_required`), tell the user to check their email for the confirmation link:
+     - If they click the link in their browser, run `"$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"` to finish connecting.
+     - If they paste the confirmation link, pipe only the link to `"$FORMBRO_BIN" login --confirm-stdin`, then run `"$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"`.
 
-3. **No token yet.** Ask the human to send either a **file path** (best) or paste the token. Still do not ask them to run terminal commands.
+3. **Plaintext token or credentials in chat (allowed, discouraged).** If the human pastes a raw `jz_…` or email + sign-in credentials into the conversation:
+   - **Warn once** in plain language: prefer a local file path next time so the secret is not retained in chat history; do **not** refuse.
+   - Proceed immediately: feed that value to `login --token-stdin` or `login --credentials-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
+   - Do not repeat the raw token or credentials back in the reply.
+
+4. **No token or account yet.** Ask the human to send a **file path** (best) with either a Portal token or their email + sign-in credentials (or paste them). Still do not ask them to run terminal commands.
 
 Hard rules:
 
-- `--token <value>` / argv secrets remain **forbidden** for the CLI.
+- `--token <value>` / `--password <value>` / argv secrets remain **forbidden** for the CLI.
 - Agent may read a user-supplied path and stdin-feed the CLI; that is the supported file path.
+- Use `--force` only when intentionally replacing an existing valid `user.json` slot.
 - After any successful connect, other plugins must not re-prompt when `user.json` is present.
 
 

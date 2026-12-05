@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # formbro command reference
 
-Generated from `formbro commands --json` (version `1.9.15`). Every public command is listed.
+Generated from `formbro commands --json` (version `1.9.16`). Every public command is listed.
 
 ## Global options
 
@@ -16,6 +16,10 @@ Save the FormBro API token read from stdin so later commands are signed in; retu
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--token-stdin` | flag | no |  | Read exactly one token line from stdin (terminal input is hidden); never pass the token as an argument |
+| `--credentials-stdin` | flag | no |  | Read Portal account email and sign-in credentials (or a Portal token) from stdin |
+| `--register` | flag | no |  | Create a new Portal account with credentials from stdin (requires --credentials-stdin) |
+| `--confirm-stdin` | flag | no |  | Read an email confirmation link or code (and optional account credentials) from stdin |
+| `--force` | flag | no |  | Overwrite an existing valid login instead of keeping it |
 | `--base-url` | option | no |  | Backend URL to save with the token; defaults to the production backend |
 
 ## `formbro health`
