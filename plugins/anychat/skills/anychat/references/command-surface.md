@@ -1,15 +1,18 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anychat command reference
 
-Generated from `anychat commands --json` (version `0.1.108`). Every public command is listed.
+Generated from `anychat commands --json` (version `0.1.109`). Every public command is listed.
 
 ## `anychat login`
 
-Save Portal token (one-time)
+Connect your Portal account (one-time)
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--token-stdin` | flag | no |  | Read token from stdin (non-echoing when a TTY; primary agent path) |
+| `--token-stdin` | flag | no |  | Read Portal token from stdin (non-echoing when a TTY; primary agent path) |
+| `--credentials-stdin` | flag | no |  | Read email and credentials from stdin (non-interactive sign-in) |
+| `--register` | flag | no |  | Register a new Portal account using email and credentials from stdin |
+| `--confirm-stdin` | flag | no |  | Read email confirmation link or verification code from stdin |
 | `--accept-personal-use` | flag | no |  | Accept personal-use terms |
 
 ## `anychat logout`

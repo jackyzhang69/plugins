@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anychat",
-  "version": "0.1.108",
+  "version": "0.1.109",
   "capabilities": [
     {
       "goal": "Sign in, sign out, check the current account, and inspect or repair local setup readiness.",
@@ -10,6 +10,9 @@
       ],
       "flags": [
         "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin",
         "--accept-personal-use"
       ]
     },

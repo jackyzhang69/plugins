@@ -15,18 +15,31 @@
 1. Run `"$ANYCHAT_BIN" whoami --json`. If connected and entitled, silently
    continue the original request.
 2. Otherwise first reuse a governed shared credential already available to the
-   host agent. If none is available, ask only for either a readable local file
-   containing the Portal token (preferred) or a pasted token. Do not ask the
-   human to run anything, search for a path, or repeat a credential the host
-   can already access.
-3. Read the value through the agent tool channel and pipe it to:
+   host agent. If none is available, ask for either a readable local file
+   containing the Portal token, a pasted token, or the user's Portal email and
+   password (or offer to register a new free account). Do not ask the human to
+   run anything, search for a path, or repeat a credential the host can already
+   access.
+3. Read the value through the agent tool channel and pipe it to one of:
 
 ```bash
 "$ANYCHAT_BIN" login --token-stdin --accept-personal-use
+"$ANYCHAT_BIN" login --credentials-stdin --accept-personal-use
+"$ANYCHAT_BIN" login --register --accept-personal-use
 ```
 
-4. The value goes over stdin only. Never put it on argv, repeat it in chat,
-   print it, log it, screenshot it, or include it in feedback.
+   For `--credentials-stdin` or `--register`, pass email and password on stdin
+   (two lines or JSON). If registration asks for email confirmation, ask the
+   user for the confirmation link or verification code, pipe it to:
+
+```bash
+"$ANYCHAT_BIN" login --confirm-stdin
+```
+
+   and then re-run `"$ANYCHAT_BIN" login --credentials-stdin --accept-personal-use`.
+
+4. Secrets go over stdin only. Never put them on argv, repeat them in chat,
+   print them, log them, screenshot them, or include them in feedback.
 5. Confirm connection using masked product output, then resume the user's
    original request. Do not require the human to ask for setup separately.
 

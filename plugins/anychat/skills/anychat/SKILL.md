@@ -124,7 +124,7 @@ first.
 
 One line per command with its key flags and stdin format; every command is listed here, so this list is the full surface.
 
-- `login` saves the Portal token (`--token-stdin` reads the raw token as one line on stdin; `--accept-personal-use`); `logout` removes it; `whoami` shows who is signed in.
+- `login` connects your Portal account (`--token-stdin` reads a Portal token as one line on stdin; `--credentials-stdin` reads email and password on stdin; `--register` registers a new Portal account from stdin; `--confirm-stdin` redeems an email confirmation link or code on stdin; `--accept-personal-use`); `logout` removes it; `whoami` shows who is signed in.
 - `doctor` reports readiness and next steps (`--json`); `doctor --repair-setup` fixes stale setup state; `doctor --repair-install` makes the package this binary belongs to the only installed copy; `status` is the short setup summary.
 - `update` installs the official newer package after the human agrees (`--json`).
 - `provision` is the single setup flow (`--json`, `--resign-consent`, `--restore-app`, `--supply-stdin` reads one JSON object of typed host-agent facts on stdin, `--complete-remaining`); `resume` continues the original request after setup (`--token-stdin` reads the opaque `resume_token` as one line on stdin).

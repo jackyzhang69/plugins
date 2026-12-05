@@ -1,3 +1,5 @@
-# AnyChat — what changed in 0.1.108
+# AnyChat — what changed in 0.1.109
 
-- AnyChat no longer keeps a list of computers; signing in with the shared token works on any computer.
+- You can now sign in directly with your Portal email and password inside the agent.
+- You can also register and confirm a new free Portal account without leaving the conversation.
+- Existing Portal tokens and shared single-sign-in across official plugins continue to work as before.
