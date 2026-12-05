@@ -171,14 +171,25 @@ For a PR card renewal (`task="prc-fill-to-pre-submit"`) or Permanent Resident
 Travel Document (`task="prtd-fill-to-pre-submit"`) on `site="ircc-pr-portal"`,
 the stored portal login is the same one used for PR General
 (`hosted-account set --site ircc-pr-portal --role default`). Set
-`dashboard.action` to `"new_prc"` to create a new application — creating a new
-application can never be deleted, so use `"new_prc"` only after the user
-explicitly confirms, and never twice for one client — or `"view"` to continue an
-existing application, with `prc.case_id` set to the number at the end of that
-application's address in the portal. The client's given and family name are
-required, and the product checks them against the dashboard row before it opens
-an existing application. Urgent processing is not supported because it requires
-an upload, and the product does not report the new application's number.
+`dashboard.action` to `"new_prc"` to create a new application — a PR card or
+travel document application can never be deleted, so use `"new_prc"` only after
+the user explicitly confirms, and never twice for one client; the portal also
+refuses, without any message, a new application for a client email that already
+has one, and the run then fails before anything is saved — or `"view"` to
+continue an existing application, with `prc.case_id` set to the number at the
+end of that application's address in the portal. The client's given and family
+name are required, and the product checks them against the dashboard row before
+it opens an existing application. With `prc.urgent` true the product sets the
+application's Urgent answer to Yes; the date of travel, the reason and the proof
+are saved by the portal only with the urgent document upload, so tell the user
+to enter them with the upload in the application's Urgency Request. A lost,
+stolen or damaged card is not filled: after page 5 the portal requires section 6
+of IMM 5444, which only the client's own solemn declaration can save, so answer
+`prc.prtd_card_issue.needs_details` true only for that situation and the product
+then stops before opening Chrome; tell the user plainly that AnyWeb does not fill
+this case and that section 6 and the declaration are theirs to complete in the
+portal. People the client accompanied abroad (5.6) are
+filled. The product does not report the new application's number.
 
 Put every bound fact in `local_inputs` before start. Keys must be the
 schema `fact_ref` values. Do not copy an empty object. If files are missing

@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anyweb command reference
 
-Generated from `anyweb commands --json` (version `0.2.36`). Every public command is listed.
+Generated from `anyweb commands --json` (version `0.2.37`). Every public command is listed.
 
 ## `anyweb doctor`
 
@@ -14,11 +14,14 @@ Check this computer's AnyWeb setup and print the saved-credential and install st
 
 ## `anyweb login`
 
-Save the shared Portal token piped on stdin after the service accepts it; prints whether this computer is signed in
+Sign in, register, confirm email, or save the shared Portal token piped on stdin; prints whether this computer is signed in
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--token-stdin` | flag | no |  | Read the token from standard input; a token is never accepted as an argument |
+| `--credentials-stdin` | flag | no |  | Read email and password JSON or lines from standard input |
+| `--register` | flag | no |  | Register a new account with email and password from standard input |
+| `--confirm-stdin` | flag | no |  | Redeem an email confirmation link or token from standard input |
 | `--force` | flag | no |  | Replace a token that is already saved |
 | `--json` | flag | no |  | Accepted for scripts; output is always JSON |
 
