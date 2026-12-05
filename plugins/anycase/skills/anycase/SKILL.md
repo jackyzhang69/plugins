@@ -96,7 +96,7 @@ Capability detail (not for first-session orientation):
 This list is the complete command surface of this version; `"$ANYCASE_BIN" commands --json` prints the same list and confirms it. Entries omit the `anycase` prefix: run an entry as `"$ANYCASE_BIN" <entry>`, and the command is the words before its first argument or flag. In an entry, `[--flag ...]` in brackets is optional and anything not in brackets is required; `<value>` is a value to fill in, and `"<query>"` is the search text. A flag is named by its long form; a short alias in parentheses, such as `(-l)`, is the same flag, not a separate one. Every command also accepts the optional `[--json]` (output raw JSON). Only coverage, program lists, document lists and scoring grids change between releases; read those live from the CLI.
 
 Account and install:
-- `login [--token-stdin]`: save the platform token read from stdin (the token text, never an argument); always pass `--token-stdin`; see [connect](references/connect.md).
+- `login [--token-stdin] [--credentials-stdin] [--register] [--confirm-stdin]`: connect the shared platform account from stdin (token, email and password credentials, new-account registration, or email confirmation link/code — never pass secrets as arguments); see [connect](references/connect.md).
 - `logout`: remove the saved local credential.
 - `whoami`: show masked sign-in status.
 - `doctor [--repair-install]`: check install, sign-in and backend; with `--repair-install` it instead makes the package this binary runs from the only installed copy (see Updates).

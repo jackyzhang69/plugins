@@ -1,3 +1,9 @@
+# What's new in 1.3.3
+
+You can now sign in with your email and password or register a new account directly through your assistant.
+If your new account needs email confirmation, your assistant can complete that step for you as well.
+Portal tokens still work as before, and signing in once continues to be shared across all official tools on your computer.
+
 # What's new in 1.3.2
 
 AnyCase now checks quietly, at most once a day, whether a newer version is available and tells you once; it never interrupts your work.

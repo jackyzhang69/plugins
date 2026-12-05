@@ -1,11 +1,11 @@
 # Connect AnyCase
 
-## Shared platform token
+## Shared platform account
 
 - Canonical durable user credential: `~/.jackyzhang.app/token/user.json` (`jz_` only; `credential_kind=user`, `slot=user`).
-- **One Portal user token for the whole platform.** FormBro, AnyChat, AnyPDF, AnyWeb, EasyBooks, AnyDoc, and AnyCase share this file. If it already exists from any official plugin, do **not** ask the human to log in again and do **not** say AnyCase needs a different Portal token.
-- AnyCase is **exchange mode**: the CLI calls `POST /v1/token/exchange` with `aud=anycase` and keeps a short-lived JWT in memory. Raw `jz_` is not a product bearer.
-- Never print or log the raw token. Confirm with `anycase doctor --json` or a masked `anycase whoami --json`.
+- **One Portal account for the whole platform.** FormBro, AnyChat, AnyPDF, AnyWeb, EasyBooks, AnyDoc, and AnyCase share this file. If it already exists from any official plugin, do **not** ask the human to log in again and do **not** say AnyCase needs a different Portal token.
+- AnyCase exchanges the saved credential for a short-lived product session in memory; raw durable tokens are never used as product bearers.
+- Never print or log raw credentials. Confirm with `anycase doctor --json` or a masked `anycase whoami --json`.
 - Do not create a product-local durable token file. Runtime stays under `~/.jackyzhang.app/anycase/`.
 
 ## Already connected
@@ -16,11 +16,35 @@ Run:
 anycase whoami --json
 ```
 
-If authenticated, stop. Do not ask for another token.
+If authenticated, stop. Do not ask for another token or password.
 
-## Token delivery (host agent — mandatory)
+## Connect flows (host agent — mandatory)
 
 The host agent performs connect **for** the human. Never tell them to open a terminal and run login themselves.
+
+### Option A: Account sign-in or registration (stdin only)
+
+- **Existing account:** pipe email and password (two lines or JSON) on stdin:
+
+```bash
+printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --json
+```
+
+- **New account registration:**
+
+```bash
+printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --register --json
+```
+
+- **Email confirmation:** if registration returns `needs_email_confirmation`, ask the human for the confirmation link or code from their email and pipe it on stdin:
+
+```bash
+printf '%s\n' "$CONFIRM_LINK_OR_CODE" | anycase login --confirm-stdin --json
+```
+
+Then run `anycase login --credentials-stdin --json` to complete sign-in and save the durable credential.
+
+### Option B: Direct platform token (stdin only)
 
 Accept input in this order:
 
@@ -32,12 +56,12 @@ printf %s "$(cat -- "$TOKEN_FILE")" | anycase login --token-stdin --json
 
 2. **Plaintext token in chat (allowed, discouraged).** Warn once that a file path is better. Feed stdin. Do not echo the token back.
 
-3. **No token yet.** Ask for a file path or a paste. Still do not ask them to run terminal commands.
+3. **No token yet.** Use Option A (account sign-in or registration) or ask for a file path / paste. Still do not ask them to run terminal commands.
 
 Hard rules:
 
-- `--token <value>` / argv secrets are **forbidden**.
-- Never put a real `jz_` in skill text, logs, screenshots, or JSON the human sees.
+- `--token <value>`, `--password <value>`, and any argv secrets are **forbidden**.
+- Never put a real `jz_` token or password in skill text, logs, screenshots, or JSON the human sees.
 - After a successful connect, other official plugins must not re-prompt when `user.json` is present.
 
 After login, confirm with masked output:

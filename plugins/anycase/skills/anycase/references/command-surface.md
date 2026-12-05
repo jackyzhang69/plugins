@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.2`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.3`). Every public command is listed.
 
 ## Global options
 
@@ -11,11 +11,14 @@ Generated from `anycase commands --json` (version `1.3.2`). Every public command
 
 ## `anycase login`
 
-Log in securely by reading Jacky Platform token from stdin
+Log in or connect an account via stdin
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--token-stdin` | flag | no |  | Read token from stdin without echoing |
+| `--credentials-stdin` | flag | no |  | Read account credentials from stdin without echoing |
+| `--register` | flag | no |  | Register a new account using credentials read from stdin |
+| `--confirm-stdin` | flag | no |  | Confirm email registration using a link or code read from stdin |
 
 ## `anycase logout`
 
