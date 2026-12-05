@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anypdf command reference
 
-Generated from `anypdf commands --json` (version `0.7.38`). Every public command is listed.
+Generated from `anypdf commands --json` (version `0.7.39`). Every public command is listed.
 
 ## Global options
 
@@ -11,13 +11,16 @@ Generated from `anypdf commands --json` (version `0.7.38`). Every public command
 
 ## `anypdf login`
 
-Save your access key on this machine after proving it works; returns who you are signed in as and changes only the saved key.
+Sign in, register, confirm email, or save your access key on this machine; returns status or who you are signed in as.
 
-The key must be piped on stdin; it is never accepted as an argument, and a key that was not verified against the service is not saved.
+Secrets (access keys or email+password) must be piped on stdin; they are never accepted as arguments, and an unverified access key is not saved.
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--token-stdin` | flag | no |  | Read the access key from standard input. |
+| `--credentials-stdin` | flag | no |  | Read email and password JSON or lines from standard input. |
+| `--register` | flag | no |  | Register a new account with email and password from standard input. |
+| `--confirm-stdin` | flag | no |  | Redeem an email confirmation link or token from standard input. |
 
 ## `anypdf whoami`
 

@@ -78,7 +78,7 @@ $ANYPDF forms catalog --json
 | User intent | Host does | Human may be asked |
 |---|---|---|
 | "what can AnyPDF do / which forms" | Live `$ANYPDF forms catalog --json` + `$ANYPDF doctor --json`; translate to product language | Connect once if not logged in ([connect](references/connect.md)) |
-| Connect / login | [connect](references/connect.md): pipe Portal token via stdin | Token file path or one-time paste (never argv) |
+| Connect / login | [connect](references/connect.md): pipe Portal token (`--token-stdin`), email+password (`--credentials-stdin` / `--register`), or confirmation (`--confirm-stdin`) via stdin | Token file path, email+password, or one-time paste (never argv) |
 | Fill a registered PDF | [fill](references/fill.md): resolve form, gather facts, submit fill job | Facts for fields; confirm before irreversible steps |
 | Sign a filled IMM5476 / export a signed scanned PDF | [fill](references/fill.md#sign-a-completed-imm5476): use the user's succeeded fill and supplied signature images | Explicit signer/image/date review and approval before signing |
 | Ask to add a missing form (text only / Tell Jacky) | [tell-jacky](references/tell-jacky.md): confirmed product feedback; no PDF bytes | Confirm the exact draft before send |
@@ -112,7 +112,7 @@ Run each entry below as `$ANYPDF <command words and flags>` (see
 command words and their key flags. Every command prints JSON except `read`.
 Ask the live client for every argument of every command: `"$ANYPDF" commands --json`.
 
-- `login --token-stdin` saves the access key piped on stdin, after proving it works.
+- `login --token-stdin` saves the access key piped on stdin, after proving it works; `--credentials-stdin`, `--register`, and `--confirm-stdin` sign in, register, or confirm an account via stdin.
 - `whoami` shows which account this machine is signed in as.
 - `logout` removes the saved access key from this machine.
 - `doctor` checks, offline, that this machine is set up; `doctor --repair-install` installs this package as the only copy.

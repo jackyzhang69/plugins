@@ -61,26 +61,39 @@ before filling.
 - AnyPDF exchanges the durable `jz_` credential for a short-lived `aud=anypdf` JWT held only in memory. The raw credential is never sent to the AnyPDF API.
 - Retired product credentials such as `ap_live_`, `ap_admin_`, or `fb_` are not valid Portal credentials.
 
-## Token delivery (host agent — mandatory)
+## Account and token delivery (host agent — mandatory)
 
 The host agent performs connect **for** the human. Never tell them to open a terminal and run login themselves.
 
 Accept input in this order:
 
-1. **File containing the token (preferred).** Read the path in the agent tool channel. Pipe stdin only:
+1. **File containing the token or credentials (preferred).** Read the path in the agent tool channel. Pipe stdin only:
 
 ```bash
 printf %s "$(cat -- "$TOKEN_FILE")" | "$ANYPDF" login --token-stdin --json
 ```
 
-2. **Plaintext token in chat (allowed, discouraged).** Warn once that a file path is better. Feed stdin. Do not echo the token back.
+2. **Email + password sign-in (`--credentials-stdin`) or registration (`--register`).** Pipe JSON (`{"email":"...","password":"..."}`) or two lines (`email` then `password`) on stdin:
 
-3. **No token yet.** Ask for a file path or a paste. Still do not ask them to run terminal commands.
+```bash
+"$ANYPDF" login --credentials-stdin --json < "$CREDENTIALS_FILE"
+"$ANYPDF" login --register --json < "$CREDENTIALS_FILE"
+```
+
+If registration asks for email confirmation, ask the human for the confirmation link or code and redeem it via stdin:
+
+```bash
+printf %s "$CONFIRM_LINK_OR_CODE" | "$ANYPDF" login --confirm-stdin --json
+```
+
+3. **Plaintext token in chat (allowed, discouraged).** Warn once that a file path is better. Feed stdin. Do not echo the token back.
+
+4. **No token or account yet.** Ask for a token file path, email + password, or offer to register. Still do not ask them to run terminal commands.
 
 Hard rules:
 
-- `--token <value>` / argv secrets are **forbidden**.
-- Never put a real `jz_` in skill text, logs, screenshots, or JSON the human sees.
+- `--token <value>`, `--password <value>`, and all argv secrets are **forbidden**.
+- Never put a real `jz_` token or password in skill text, logs, screenshots, or JSON the human sees.
 - After a successful connect, other official plugins must not re-prompt when `user.json` is present.
 - A failed verification does not write `user.json`.
 
@@ -93,6 +106,8 @@ After connection, confirm with masked output from:
 ## Error meaning
 
 - `token_invalid` means stdin did not contain one complete `jz_` credential. Never echo the submitted value.
+- `invalid_credentials` means the email or password is incorrect, or the account email is not yet confirmed. Never echo the password.
+- `token_not_revealable` means an active user token slot already exists on the server and cannot be revealed automatically; ask the human to revoke it in the Portal and reconnect.
 - `auth_failed` means accountd or AnyPDF refused the credential. Check that the existing Portal **user** slot is active; do not change the person's role to work around it.
 - `identity_invalid` means the installed AnyPDF client and service disagree about the `whoami` response. Do not ask the human to create another token. Update AnyPDF and report the product defect.
 

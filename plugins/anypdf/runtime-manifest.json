@@ -3,26 +3,26 @@
     "darwin-arm64": {
       "checksum": "bin/darwin-arm64/anypdf.sha256",
       "entrypoint": "bin/darwin-arm64/anypdf",
-      "package_manifest_sha256": "57cba022d01a483c4f59f911ded5671908db305b3350ac50fc69ba29c175306f",
-      "sha256": "070156b32e20a497d11b4ecaa49ff41dd3205b4b8e469c7d874340c8d00756dd",
-      "size_bytes": 11144480
+      "package_manifest_sha256": "5455b53b9c0884caf5d0ec17807875aebc0b24f2b4054d316d3e3e1d6ab7b849",
+      "sha256": "555c96eb4fd3990d1ada8016a3f1a3a9cc59f5edb7d6a8e03ad2bd4dbcb31ddf",
+      "size_bytes": 11265152
     },
     "linux-x64": {
       "checksum": "bin/linux-x64/anypdf.sha256",
       "entrypoint": "bin/linux-x64/anypdf",
-      "package_manifest_sha256": "88342ac3ff4023c43710ad1fa0db6e9b8275e597b095d6f2d34bbadc01e798e8",
-      "sha256": "5dca0a58585a8d51e14a2b13e3a900fe62749ed5ff81d9f1982c3225c962ec42",
-      "size_bytes": 12865016
+      "package_manifest_sha256": "09bb1f68fbf71f619d48879d51625493059e417ae66c136fedef2c9607f703cd",
+      "sha256": "170046ac7306b363f8d86aabb2ec2a912cbab8bac24943ad7e97159655e12594",
+      "size_bytes": 13007880
     },
     "win32-x64": {
       "checksum": "bin/win32-x64/anypdf.exe.sha256",
       "entrypoint": "bin/win32-x64/anypdf.exe",
-      "package_manifest_sha256": "fc8037d986fbeea4caba1bd38265c589d572cda1bfa5ac3cd3ca43718da2bd3d",
-      "sha256": "3d3177b9bd83d811c29cc98b5f472c27acdbbcea65b7539d84d2b4a1229502a5",
-      "size_bytes": 13485568
+      "package_manifest_sha256": "e1374d496d60291f5fe55bfbd0a0c74a147cbb69586939c83467f70414184554",
+      "sha256": "56eee5e35df314f95935c1431dbbbcbc50bd223d011add73f17cc7f1c1f92495",
+      "size_bytes": 13655552
     }
   },
   "schema_version": "3",
-  "source_sha": "b70d98a037e4874505962d6735123d03b3eadd2a",
-  "version": "0.7.38"
+  "source_sha": "5d5352a7460ee5e256f0fe4b936d0887ecb938fd",
+  "version": "0.7.39"
 }

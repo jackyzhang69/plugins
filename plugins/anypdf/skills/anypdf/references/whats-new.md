@@ -1,3 +1,3 @@
-# AnyPDF — what changed in 0.7.38
+# AnyPDF — what changed in 0.7.39
 
-A fill now always gives you one thing: the interactive filled PDF. Open it in Adobe Acrobat or Adobe Reader. The extra static viewing copy is gone; asking for one could fail the whole fill, so AnyPDF no longer offers it. On an older version, a fill that asked for the static copy now succeeds; download the normal filled PDF. Filling, signing and intake otherwise work exactly as before.
+You can now sign in with your account email and password or create a new account directly inside your agent, without creating an access key on the website first. Existing access keys continue to work as before, and connecting once shares the same sign-in across official plugins on this machine. Filling, signing, and intake otherwise work the same as before.

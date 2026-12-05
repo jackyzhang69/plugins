@@ -18,7 +18,7 @@ One skill tree per product under `plugins/<plugin_id>/skills/`. The native CLI i
 | [`anyknow`](./plugins/anyknow) | 0.1.23 | macOS (`arm64`), Windows (`x64`), Linux (`x64`) | Private knowledge preparation, confirmed storage, search, browsing, export, feedback, and support pairing. |
 | [`anymail`](./plugins/anymail) | 0.1.16 | macOS (`arm64`), Windows (`x64`), Linux (`x64`) | Agent-native Gmail and Microsoft mail client. Load the anymail router; ask the live CLI, never invent providers or secrets. |
 | [`anywrite`](./plugins/anywrite) | 0.1.11 | macOS (`arm64`), Windows (`x64`), Linux (`x64`) | Teach the assistant how you write a kind of document, keep confirmed writing methods, and write new documents in your style. |
-| [`anypdf`](./plugins/anypdf) | 0.7.38 | macOS (`arm64`), Windows (`x64`), Linux (`x64`) | Secure agent-native PDF form filling, one-shot intake, and Tell-Jacky feedback. Load the anypdf router and confirm current support with `anypdf forms catalog`, including IMM0008; never promise support from a frozen form list. New-template intake accepts only the issuing authority's official blank PDF; `new_source` does not mean published or fill-ready. Do not guess unconfirmed facts or submit an application to an issuer on the user's behalf. IRCC PDFs still requiring Acrobat Validate are not ready for upload. |
+| [`anypdf`](./plugins/anypdf) | 0.7.39 | macOS (`arm64`), Windows (`x64`), Linux (`x64`) | Secure agent-native PDF form filling, one-shot intake, and Tell-Jacky feedback. Load the anypdf router and confirm current support with `anypdf forms catalog`, including IMM0008; never promise support from a frozen form list. New-template intake accepts only the issuing authority's official blank PDF; `new_source` does not mean published or fill-ready. Do not guess unconfirmed facts or submit an application to an issuer on the user's behalf. IRCC PDFs still requiring Acrobat Validate are not ready for upload. |
 
 ## Installation
 
@@ -75,10 +75,10 @@ Each plugin under `plugins/<plugin_id>/` contains:
 
 ## Hard rules (user-facing)
 
-- **One Portal sign-in.** Create a durable user token at [jackyzhang.app/account/tokens](https://jackyzhang.app/account/tokens). The host agent connects for you; the token is piped on stdin (`login --token-stdin`), never placed on the command line.
+- **One Portal sign-in.** Connect directly inside your agent using your account email and password (sign in to an existing account or register a new one — a local text file is recommended so the agent pipes it via `login --credentials-stdin` or `login --register` without keeping the password in chat), or reuse an existing durable user token from [jackyzhang.app/account/tokens](https://jackyzhang.app/account/tokens) via `login --token-stdin`. Credentials and tokens are always piped on stdin, never placed on the command line.
 - **Shared credential slot.** Successful connect writes mode-`0600` `~/.jackyzhang.app/token/user.json` (Windows: `%USERPROFILE%\.jackyzhang.app\token\user.json`). Other official plugins reuse that slot.
 - **Local native CLI.** Skills drive the bundled binary. Documents and site sessions that the product keeps local stay on this machine except for the official product backends the skill names.
-- **No secrets in chat artifacts.** Do not paste tokens into skill text, logs, screenshots, or argv.
+- **No secrets in chat artifacts.** Do not place passwords or tokens into skill text, logs, screenshots, or argv.
 
 ## License
 
