@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anywrite",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "capabilities": [
     {
       "goal": "Check whether AnyWrite is ready to use, including sign-in, service availability, and saved format.",
@@ -14,12 +14,15 @@
       ]
     },
     {
-      "goal": "Connect the shared Jacky Zhang login using a token piped through standard input.",
+      "goal": "Connect the shared Jacky Zhang login using a token, account credentials, registration, or confirmation link piped through standard input.",
       "command": [
         "login"
       ],
       "flags": [
         "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin",
         "--json"
       ]
     },

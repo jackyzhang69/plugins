@@ -51,7 +51,7 @@ Hard rules for every flow:
 Every command prints one JSON result; the lines below say what each command is for. A command's name is the words after the binary, so `anywrite definitions save` is the command `definitions save`. Every command also accepts `--json`, which changes nothing.
 
 - `anywrite doctor`: read-only readiness check (login, service, pending writes).
-- `anywrite login --token-stdin`: connect the shared Jacky Zhang login from a token piped on stdin.
+- `anywrite login --token-stdin`: connect the shared Jacky Zhang login from a token piped on stdin (or use `--credentials-stdin` for account email/password sign-in, `--register` to create an account, or `--confirm-stdin` to redeem an email confirmation link).
 - `anywrite logout`: disconnect the shared login (only when the user asks).
 - `anywrite whoami`: show the connected account with a masked subject.
 - `anywrite definitions search --scope-file <path-or-> --query <text> --include-archived --limit <1-10> --cursor <c>`: find saved writing methods; every flag is optional and the scope file is JSON facets or `-` for stdin.
@@ -67,7 +67,7 @@ Every command prints one JSON result; the lines below say what each command is f
 - `anywrite doctor --repair-install`: make this package the only installed copy; used after an update.
 - `anywrite commands --json`: print the command surface of this build.
 
-This package is version 0.1.10. Use the readiness check to learn whether the current account can reach the service.
+This package is version 0.1.11. Use the readiness check to learn whether the current account can reach the service.
 
 ## Updates
 

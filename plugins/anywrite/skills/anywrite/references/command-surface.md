@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anywrite command reference
 
-Generated from `anywrite commands --json` (version `0.1.10`). Every public command is listed.
+Generated from `anywrite commands --json` (version `0.1.11`). Every public command is listed.
 
 ## Global options
 
@@ -31,11 +31,14 @@ No arguments.
 
 ## `anywrite login`
 
-Connect this machine to the shared user login by reading one token from stdin; writes the shared login slot and returns a readiness result
+Connect this machine to the shared user login by reading sign-in input from stdin; writes the shared login slot and returns a readiness result
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--token-stdin` | flag | no |  | Required: read the token from protected stdin, never from arguments |
+| `--token-stdin` | flag | no |  | Read one Portal token from protected stdin, never from arguments |
+| `--credentials-stdin` | flag | no |  | Read Portal account sign-in credentials from protected stdin, never from arguments |
+| `--register` | flag | no |  | Register a new Portal account using credentials read from protected stdin |
+| `--confirm-stdin` | flag | no |  | Redeem an email confirmation link or code (and optional sign-in credentials) from protected stdin |
 
 ## `anywrite logout`
 

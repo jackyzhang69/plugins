@@ -2,15 +2,15 @@
 
 ## Sign-in
 
-First check `anywrite doctor --json`. It reads only: whether the shared sign-in is present, whether the service answers, whether access is allowed, and whether the saved format matches. If the shared sign-in is already connected, do not ask for another token.
+First check `anywrite doctor --json`. It reads only: whether the shared sign-in is present, whether the service answers, whether access is allowed, and whether the saved format matches. If the shared sign-in is already connected, do not ask for another sign-in.
 
-When a token is needed, prefer a file that holds it and pipe the file to `anywrite login --token-stdin`. A chat paste is allowed after warning that a file is safer; pipe it without echoing it back. Never put a token in arguments, logs, screenshots, output, or text you show. Never send the human to a terminal.
+When sign-in is needed, prefer a file that holds the token or credentials and pipe it to `anywrite login --token-stdin` (for a Portal token) or `anywrite login --credentials-stdin` (for email and password on two lines, key-value lines, or JSON). To create a new Portal account, pipe email and password to `anywrite login --register`; if email confirmation is required, ask the person to click the confirmation link or share it, and redeem it with `anywrite login --confirm-stdin`. A chat paste is allowed after warning that a file is safer; pipe it without echoing it back. Never put tokens, passwords, or confirmation links in arguments, logs, screenshots, output, or text you show. Never send the human to a terminal.
 
 The check happens before anything is stored: the shared Jacky Zhang sign-in is saved only after the service accepts it for AnyWrite. AnyWrite does not create its own token file. `anywrite whoami` shows which account is connected (masked). Use `anywrite logout` only when the user asks to disconnect: it removes the shared sign-in that the other Jacky Zhang plugins use too.
 
 ## Readiness result
 
-A command that needs the service returns a typed readiness result when nobody is signed in, instead of a bare error. Tell the person the `say_to_user` text in ordinary words, wait until they say it is done, then run the exact `continue_args` again. Do not retry before that. Treat it as the continuation: satisfy the stated need (reuse a governed credential if one exists; otherwise obtain the sign-in), run `anywrite login --token-stdin`, then run the exact `continue_args` again. File paths in `continue_args` appear as `-`; supply the same content on standard input. Do not ask the human to repeat their request and do not invent flags. `commands`, `doctor`, `definitions validate`, `login` and `logout` never wait for sign-in.
+A command that needs the service returns a typed readiness result when nobody is signed in, instead of a bare error. Tell the person the `say_to_user` text in ordinary words, wait until they say it is done, then run the exact `continue_args` again. Do not retry before that. Treat it as the continuation: satisfy the stated need (reuse a governed credential if one exists; otherwise obtain the sign-in via `anywrite login --token-stdin`, `anywrite login --credentials-stdin`, `anywrite login --register`, or `anywrite login --confirm-stdin`), then run the exact `continue_args` again. File paths in `continue_args` appear as `-`; supply the same content on standard input. Do not ask the human to repeat their request and do not invent flags. `commands`, `doctor`, `definitions validate`, `login` and `logout` never wait for sign-in.
 
 ## What the error codes mean for the user
 
