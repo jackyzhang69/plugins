@@ -11,36 +11,39 @@
 - Do not create product-local durable token files. Plugin runtime stays under `~/.jackyzhang.app/<plugin_id>/` only.
 
 
-## Token delivery to the host agent (connect) — LOCKED 2026-08-24
+## Credential delivery to the host agent (connect)
 
-Same contract as every official plugin. The host agent performs connect **for** the human. **Never** tell the human to open a terminal and run login commands themselves. This block is the whole connect path; later steps must not replace it with a human-typed terminal prompt.
+Same contract as every official plugin. The host agent performs connect **for** the human. **Never** tell the human to open a terminal and run login commands themselves, and **never** tell them to go to the website first just to create a token.
 
 Accept input in this order:
 
-1. **File containing a Portal token or email + sign-in credentials (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt` or `~/Desktop/credentials.txt`) containing a single `jz_…` token OR two lines (`email` on line 1, sign-in phrase on line 2):
+1. **Local `.txt` file with email and password (recommended).** Ask the human to put their Portal email on line 1 and password on line 2 of a local `.txt` file (for example `~/Desktop/credentials.txt`), then share the file path:
    - Pipe the file directly via shell redirection without echoing secrets into chat or argv:
 
 ```bash
-"$FORMBRO_BIN" login --token-stdin < "$TOKEN_FILE"
-# or, for email + sign-in credentials:
 "$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"
 ```
 
-   - Do **not** put the token or credentials on argv, in chat echo, in logs, or in screenshots.
+   - Remind the user to delete that temporary `.txt` file after connecting (**never** delete user files automatically).
+   - Do **not** put passwords or tokens on argv, in chat echo, in logs, or in screenshots.
    - Confirm success with masked doctor/whoami only.
 
-2. **New Portal account (`--register --credentials-stdin`).** If the human does not have a Portal account yet and provides a credentials file (or email + chosen sign-in credentials):
+2. **New Portal account (`--register --credentials-stdin`).** If the human does not have a Portal account yet and provides a credentials `.txt` file (or email + chosen password):
    - Run `"$FORMBRO_BIN" login --register --credentials-stdin < "$CRED_FILE"`.
    - If the command returns `needs_human` (`email_confirmation_required`), tell the user to check their email for the confirmation link:
      - If they click the link in their browser, run `"$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"` to finish connecting.
      - If they paste the confirmation link, pipe only the link to `"$FORMBRO_BIN" login --confirm-stdin`, then run `"$FORMBRO_BIN" login --credentials-stdin < "$CRED_FILE"`.
 
-3. **Plaintext token or credentials in chat (allowed, discouraged).** If the human pastes a raw `jz_…` or email + sign-in credentials into the conversation:
-   - **Warn once** in plain language: prefer a local file path next time so the secret is not retained in chat history; do **not** refuse.
-   - Proceed immediately: feed that value to `login --token-stdin` or `login --credentials-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
-   - Do not repeat the raw token or credentials back in the reply.
+3. **Portal `jz_` token (`--token-stdin`).** If the human already has a Portal `jz_` token (file path preferred, e.g. `~/Desktop/jacky-token.txt`), pipe it via stdin:
 
-4. **No token or account yet.** Ask the human to send a **file path** (best) with either a Portal token or their email + sign-in credentials (or paste them). Still do not ask them to run terminal commands.
+```bash
+"$FORMBRO_BIN" login --token-stdin < "$TOKEN_FILE"
+```
+
+4. **Direct plaintext credentials or token in chat (allowed, never refused).** If the human pastes email+password or a raw `jz_…` token directly into the conversation:
+   - **Warn once** in plain language that a local `.txt` file is safer next time so secrets are not retained in chat history; **never** refuse.
+   - Proceed immediately: feed that value to `login --credentials-stdin` (or `--register` / `--token-stdin`) via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo` secrets in a way that lands in shell history if avoidable).
+   - Never echo the password or raw token back in the reply.
 
 Hard rules:
 
@@ -66,13 +69,13 @@ If `~/.formbro/config.json` exists from a previous session AND `formbro whoami` 
 
 ## What this does (first-time path)
 
-Persists the user's FormBro API token through the bundled `formbro` CLI so that every subsequent skill (read / write / webform / export) can call the FormBro backend without ever seeing the raw token again. Follow **Token delivery** above: file path preferred, chat paste allowed with one warning, never a human-typed terminal prompt. `FORMBRO_API_TOKEN` remains an explicit automation override.
+Persists the user's FormBro credential through the bundled `formbro` CLI so that every subsequent skill (read / write / webform / export) can call the FormBro backend without ever seeing the raw secret again. Follow **Credential delivery** above: a local `.txt` file with email and password piped on stdin is recommended (or `--register` for a new account, or `--token-stdin` for an existing Portal `jz_` token); direct chat paste is allowed and never refused (warn once); never a human-typed terminal prompt. `FORMBRO_API_TOKEN` remains an explicit automation override.
 
 ## How it works
 
-1. If they do not yet have a Portal token, send them to https://jackyzhang.app/account/tokens to create one (`jz_`). Then follow **Token delivery** — ask for a file path (preferred) or a paste. Never ask them to type it in a terminal.
+1. Follow **Credential delivery** above — ask for a local `.txt` file containing email (line 1) and password (line 2) for `--credentials-stdin` (or `--credentials-stdin --register` plus `--confirm-stdin` to create a new Portal account), or an optional Portal `jz_` token via `--token-stdin`. Remind the user to delete any temporary `.txt` file after connecting (never delete user files automatically). Direct plaintext credentials or tokens pasted in chat are allowed and never refused (warn once, pipe via stdin, never echo back). Never tell the user to open a terminal or go to the website first just to create a token.
 
-   Note: new tokens default to **read** scope. Most FormBro skills need **write** scope too
+   Note: if the user chooses to connect with a Portal `jz_` token, new tokens default to **read** scope. Most FormBro skills need **write** scope too
    (mutations, imports, and `tell-jacky` feedback submission all fail with a 403 on a read-only
    token). The CLI cannot mint or upgrade a token itself — if the user hits a write-scope 403
    later, send them back to the account Portal at https://jackyzhang.app/account/tokens to edit the token in place (no need to
@@ -114,10 +117,10 @@ Persists the user's FormBro API token through the bundled `formbro` CLI so that 
 
    This check is cheap (single local filesystem scan; no network IO because of `--no-fetch`) and saves the user from chasing already-fixed bugs across the rest of the session. Do not skip it.
 
-4. The host agent runs login. Follow **Token delivery** above. File preferred:
+4. The host agent runs login. Follow **Credential delivery** above. Recommended: email + password `.txt` file piped via `--credentials-stdin` (or `--register` / `--token-stdin`):
 
    ```sh
-   printf %s "$(cat -- "$TOKEN_FILE")" | <BUNDLED_FORMBRO> login --token-stdin
+   <BUNDLED_FORMBRO> login --credentials-stdin < "$CRED_FILE"
    ```
 
    Do not tell the user to run this in their own terminal. Do not use `--token`. Output is JSON: `{"status":"ok","path":"/Users/.../.formbro/config.json"}`. The CLI writes the token + default backend URL to that path. Non-interactive automation may use a governed stdin secret channel or `FORMBRO_API_TOKEN`.

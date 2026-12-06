@@ -60,23 +60,22 @@ Playbooks: [connect](references/connect.md), [read](references/read.md),
 - Never print or log the raw token. Prefer masked doctor/whoami output.
 - Do not create product-local durable token files.
 
-## Token delivery to the host agent (connect) — LOCKED 2026-08-14
+## Credential delivery (host agent — connect)
 
-The host agent performs connect **for** the human. **Never** tell the human to open a terminal and run login commands themselves.
+The host agent performs connect **for** the human. **Never** tell the human to open a terminal and run login commands themselves, and **never** tell them to go to the website first just to create a token.
 
 Accept input in this order:
 
-1. **File containing a Portal token or email + sign-in credentials (preferred).** If the human provides a filesystem path (e.g. `~/Desktop/jacky-token.txt` or `~/Desktop/credentials.txt`) containing a single `jz_…` value OR two lines (email + sign-in credentials):
-   - Pipe the file to `login --token-stdin` or `login --credentials-stdin` (add `--register` to create a new Portal account, `--confirm-stdin` to redeem a pasted email confirmation link, or `--force` to replace an existing login).
-   - Do **not** put the token or credentials on argv, in chat echo, in logs, or in screenshots.
+1. **Local `.txt` file with email and password, or Portal `jz_` token (recommended).** Ask the human to put their Portal email on line 1 and password on line 2 of a local `.txt` file (e.g. `~/Desktop/credentials.txt`) — or provide a file containing a `jz_…` token — and share the path:
+   - Pipe the file to `login --credentials-stdin` (add `--register` to create a new Portal account, `--confirm-stdin` to redeem a pasted email confirmation link, or `--force` to replace an existing login) or `login --token-stdin`.
+   - Remind the user to delete that temporary `.txt` file after connecting (**never** delete user files automatically).
+   - Do **not** put passwords or tokens on argv, in chat echo, in logs, or in screenshots.
    - Confirm success with masked doctor/whoami only.
 
-2. **Plaintext token or credentials in chat (allowed, discouraged).** If the human pastes a raw `jz_…` or credentials into the conversation:
-   - **Warn once** in plain language: prefer a local file path next time so the secret is not retained in chat history; do **not** refuse.
-   - Proceed immediately: feed that value to `login --token-stdin` or `login --credentials-stdin` via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo TOKEN |` in a way that lands in shell history if avoidable).
-   - Do not repeat the raw token or credentials back in the reply.
-
-3. **No token or account yet.** Ask the human to send a **file path** (best) with either a Portal token or their email + sign-in credentials (or paste them). Still do not ask them to run terminal commands.
+2. **Direct plaintext credentials or token in chat (allowed, never refused).** If the human pastes email+password or a raw `jz_…` token directly into the conversation:
+   - **Warn once** in plain language that a local `.txt` file is safer next time so secrets are not retained in chat history; **never** refuse.
+   - Proceed immediately: feed that value to `login --credentials-stdin` (or `--register` / `--token-stdin`) via a non-echoing agent-side pipe (temp file mode 0600 deleted after use is OK; never `echo` secrets in a way that lands in shell history if avoidable).
+   - Never echo the password or raw token back in the reply.
 
 Hard rules:
 
