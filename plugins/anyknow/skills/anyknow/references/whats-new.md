@@ -1,7 +1,4 @@
-# What's new in AnyKnow 0.1.23
+# What's new in AnyKnow 0.1.24
 
-You can now sign in with your email and password directly inside the chat.
-New users can also create an account and confirm their email without leaving the conversation.
-Existing Portal tokens and shared single-sign-in across plugins continue to work as before.
-Your credentials stay protected and are never shown in logs or replies.
-Saving, searching, exporting and support sessions behave as before.
+- Unauthenticated readiness guidance now points directly to email and password sign-in, account registration, or Portal token sign-in.
+- Connect documentation now recommends placing email and password in a temporary local text file piped to standard input, with a reminder to delete the file afterward, while continuing to accept direct chat credentials or tokens.

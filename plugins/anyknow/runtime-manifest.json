@@ -1,6 +1,6 @@
 {
-  "version": "0.1.23",
-  "source_sha": "0a47439fe15fad02d6285f685e58052c233b30c5",
+  "version": "0.1.24",
+  "source_sha": "deb769f3b151a69cb209f1cb2b6bd2c9253d683b",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anyknow",
     "win32": "${USERPROFILE}/.jackyzhang.app/anyknow"
@@ -8,17 +8,17 @@
   "platforms": {
     "darwin-arm64": {
       "entrypoint": "bin/darwin-arm64/anyknow",
-      "sha256": "f17236099ecad18583b867e933783e8555dfb256160cf0151c2f0ca0675196ff",
+      "sha256": "828b76d50eae104ad1b143056b0e7bd9fbc279189e0ebed0aaeb5f179a8fbb29",
       "size": 5411888
     },
     "win32-x64": {
       "entrypoint": "bin/win32-x64/anyknow.exe",
-      "sha256": "fed7a82dabed9076701e186be1eec0d21a3ace900ce420107feb981af704aef7",
+      "sha256": "4c0eb051f6ed283ce5391021ba5e40c6058bee88cc73b91086447a561b30c014",
       "size": 6656512
     },
     "linux-x64": {
       "entrypoint": "bin/linux-x64/anyknow",
-      "sha256": "b87f07ed1e77fd4e465dca28a6fd0c7ed75fa61395296ac364d57ba3dbc74fa9",
+      "sha256": "a00ee38d056ce2511cf90a3611dce47dea605995460eb403d8efd4f425fad232",
       "size": 12422248
     }
   }
