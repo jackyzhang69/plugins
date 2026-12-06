@@ -19,8 +19,9 @@ anymail feedback read --update-id <id> --json
 ```
 
 Account-based connect flow:
-- Sign in with an existing Portal account via `--credentials-stdin` (two lines on stdin: email, then passphrase).
-- Register a new Portal account via `--register` (same two lines on stdin). If the CLI returns `needs_email_confirmation: true`, ask the user to click the confirmation link in their email or paste the link, then redeem it with `--confirm-stdin` and retry `--credentials-stdin`.
+- Recommend putting email (line 1) and passphrase (line 2) in a local `.txt` file and piping it (`< "$CRED_FILE"`) into `--credentials-stdin` (or `--register` for a new Portal account) so the passphrase stays out of chat history. Remind the user to delete that temporary `.txt` file after connecting (never delete user files automatically).
+- Direct plaintext email+passphrase or a pasted `jz_` token in chat is allowed and never refused: warn once that a local `.txt` file is safer next time, pipe it via stdin, never echo it back, and continue immediately.
+- If `--register` returns `needs_email_confirmation: true`, ask the user to click the confirmation link in their email or paste the link, then redeem it with `--confirm-stdin` and retry `--credentials-stdin`.
 - Or pass a Portal `jz_` token directly with `--token-stdin`.
 - Pass `--force` to replace an already-configured credential.
 
