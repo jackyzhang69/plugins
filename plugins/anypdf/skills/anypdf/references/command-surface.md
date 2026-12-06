@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anypdf command reference
 
-Generated from `anypdf commands --json` (version `0.7.39`). Every public command is listed.
+Generated from `anypdf commands --json` (version `0.7.40`). Every public command is listed.
 
 ## Global options
 

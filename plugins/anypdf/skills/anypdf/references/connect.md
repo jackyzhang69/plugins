@@ -67,28 +67,25 @@ The host agent performs connect **for** the human. Never tell them to open a ter
 
 Accept input in this order:
 
-1. **File containing the token or credentials (preferred).** Read the path in the agent tool channel. Pipe stdin only:
+1. **Local `.txt` file containing email + password or token (recommended).** Ask the human to put their email on line 1 and password on line 2 of a local `.txt` file (or put their Portal token in a local `.txt` file) so credentials stay out of chat history. Pipe stdin only:
 
 ```bash
+"$ANYPDF" login --credentials-stdin --json < "$CRED_FILE"
+"$ANYPDF" login --register --json < "$CRED_FILE"
 printf %s "$(cat -- "$TOKEN_FILE")" | "$ANYPDF" login --token-stdin --json
 ```
 
-2. **Email + password sign-in (`--credentials-stdin`) or registration (`--register`).** Pipe JSON (`{"email":"...","password":"..."}`) or two lines (`email` then `password`) on stdin:
+After connecting succeeds, remind the user to delete that temporary `.txt` file themselves (never delete user files automatically).
 
-```bash
-"$ANYPDF" login --credentials-stdin --json < "$CREDENTIALS_FILE"
-"$ANYPDF" login --register --json < "$CREDENTIALS_FILE"
-```
-
-If registration asks for email confirmation, ask the human for the confirmation link or code and redeem it via stdin:
+2. **Registration email confirmation (`--confirm-stdin`).** If registration asks for email confirmation, ask the human for the confirmation link or code and redeem it via stdin:
 
 ```bash
 printf %s "$CONFIRM_LINK_OR_CODE" | "$ANYPDF" login --confirm-stdin --json
 ```
 
-3. **Plaintext token in chat (allowed, discouraged).** Warn once that a file path is better. Feed stdin. Do not echo the token back.
+3. **Direct plaintext email+password or token in chat (allowed, never refused).** If the human pastes email+password or a Portal token directly in chat, accept it and never refuse. Warn once that a local `.txt` file is safer next time, pipe it via stdin only, and never echo the password or token back.
 
-4. **No token or account yet.** Ask for a token file path, email + password, or offer to register. Still do not ask them to run terminal commands.
+4. **No token or account yet.** Ask for a `.txt` file with email + password (recommended), a token file path, direct email + password, or offer to register. Still do not ask them to run terminal commands.
 
 Hard rules:
 
@@ -113,7 +110,7 @@ After connection, confirm with masked output from:
 
 ## Talk to the human
 
-Say only whether AnyPDF connected and what the person can do next. If connection is needed, ask for a token **file** (preferred) or a paste — never a terminal command. Do not expose token contents, internal HTTP, or raw JSON. A successful `whoami` reports only the user id, product role, scopes, form access, and expiry.
+Say only whether AnyPDF connected and what the person can do next. If connection is needed, ask for email+password (a local `.txt` file with email on line 1 and password on line 2 is recommended) or a token file (or a direct paste in chat) — never a terminal command. Do not expose token contents, internal HTTP, or raw JSON. A successful `whoami` reports only the user id, product role, scopes, form access, and expiry.
 
 After a marketplace install, skill-folder attach, or package-tree update, run
 `"$PACKAGE_BIN" doctor --repair-install` when the package root exists, then

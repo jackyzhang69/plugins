@@ -1,3 +1,3 @@
-# AnyPDF — what changed in 0.7.39
+# AnyPDF — what changed in 0.7.40
 
-You can now sign in with your account email and password or create a new account directly inside your agent, without creating an access key on the website first. Existing access keys continue to work as before, and connecting once shares the same sign-in across official plugins on this machine. Filling, signing, and intake otherwise work the same as before.
+The sign-in guidance now recommends saving your email and password in a temporary local text file (and deleting it after connecting) to keep credentials out of chat history, while still accepting direct chat input when you prefer. Unauthenticated prompts also reflect email-and-password sign-in, registration, and Portal token options consistently.
