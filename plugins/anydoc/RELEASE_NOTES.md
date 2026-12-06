@@ -1,3 +1,8 @@
+# AnyDoc 0.3.21
+
+- Unauthenticated connect prompts now guide agents to use email/password sign-in
+  or registration as well as Portal tokens.
+
 # AnyDoc 0.3.20
 
 - Direct email/password login and account registration are now supported right

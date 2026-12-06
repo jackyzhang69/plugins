@@ -3,11 +3,11 @@
   "product": "anydoc",
   "binary": {
     "name": "anydoc",
-    "version": "0.3.20",
+    "version": "0.3.21",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anydoc",
-        "sha256": "c7fc4d519ed16e60a329305b9e47cf1d51b7b60032c5b53f5bbfacdde64ea231",
+        "sha256": "a608123d7009a1c59336222b2188ef98a4b6ab776e1e78d66e2a925afe109430",
         "pdfium": {
           "path": "bin/darwin-arm64/libpdfium.dylib",
           "sha256": "1bc45b15466b34cef96641ce25c77a876e70010c6b114f909dda2f5325fc5bd7",
@@ -17,7 +17,7 @@
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anydoc.exe",
-        "sha256": "b82daa8e9713b13ffd4dfaed349074de798295dd1c86d7d30c5a458430ea8c91",
+        "sha256": "a0b2f69a76c8c12d07a7b778421886f8b27fafe4c8142334203fcece4ee6b7d7",
         "pdfium": {
           "path": "bin/win32-x64/pdfium.dll",
           "sha256": "79d4676b656cfb1abcea88f9ade3b4b0826c5200382db5f4ec72a636c598c118",
@@ -27,7 +27,7 @@
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anydoc",
-        "sha256": "be8d32a3c5d2b8bb010ca272509cdfa645b140620928adffa3be4c8343f3e843",
+        "sha256": "f382dcafc274fc832ce4fe3b3fe4ddf8602d0e56624c2f42109faea08c258b13",
         "pdfium": {
           "path": "bin/linux-x64/libpdfium.so",
           "sha256": "f728930966f503652b92acc89b9374a2eeca00ce42e26dccd3e4b5c5161b2d64",
@@ -42,8 +42,8 @@
       "notarization": "not_done",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anydoc-v0.3.20",
-      "source_commit": "a7882638ee582a445b980e404f4cad7bcd93f481",
+      "tag": "anydoc-v0.3.21",
+      "source_commit": "eb2a7aef08e8b419fe5c320c38c93f84f2c82ffa",
       "macos_signing_waiver": "apple_notarization_unavailable_owner_waiver_2026-11-21",
       "windows_signing_waiver": "azure_trusted_signing_unavailable_owner_waiver_2026-10-24"
     },
@@ -82,5 +82,5 @@
     "packaged": true,
     "note": "Pinned Pdfium libraries are packaged per platform and verified by sha256."
   },
-  "source_sha": "a7882638ee582a445b980e404f4cad7bcd93f481"
+  "source_sha": "eb2a7aef08e8b419fe5c320c38c93f84f2c82ffa"
 }
