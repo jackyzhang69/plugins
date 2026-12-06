@@ -15,21 +15,27 @@
 1. Run `"$ANYCHAT_BIN" whoami --json`. If connected and entitled, silently
    continue the original request.
 2. Otherwise first reuse a governed shared credential already available to the
-   host agent. If none is available, ask for either a readable local file
-   containing the Portal token, a pasted token, or the user's Portal email and
-   password (or offer to register a new free account). Do not ask the human to
-   run anything, search for a path, or repeat a credential the host can already
-   access.
+   host agent. If none is available, recommend that the user put their Portal
+   email on line 1 and password on line 2 of a local `.txt` file (and pass it
+   via `< "$CRED_FILE"`) so the password stays out of chat history, or provide a
+   readable local file containing the Portal token, or register a new free
+   account. Direct plaintext email+password or a pasted token in chat is also
+   allowed and never refused: warn once that a local `.txt` file is safer next
+   time, pipe it via stdin, never echo it back, and continue immediately. Do
+   not ask the human to run anything, search for a path, or repeat a credential
+   the host can already access.
 3. Read the value through the agent tool channel and pipe it to one of:
 
 ```bash
+"$ANYCHAT_BIN" login --credentials-stdin --accept-personal-use < "$CRED_FILE"
+"$ANYCHAT_BIN" login --register --accept-personal-use < "$CRED_FILE"
 "$ANYCHAT_BIN" login --token-stdin --accept-personal-use
-"$ANYCHAT_BIN" login --credentials-stdin --accept-personal-use
-"$ANYCHAT_BIN" login --register --accept-personal-use
 ```
 
    For `--credentials-stdin` or `--register`, pass email and password on stdin
-   (two lines or JSON). If registration asks for email confirmation, ask the
+   (two lines or JSON). If the user used a temporary `.txt` credential file,
+   remind them to delete that `.txt` file after connecting (never delete user
+   files automatically). If registration asks for email confirmation, ask the
    user for the confirmation link or verification code, pipe it to:
 
 ```bash
@@ -43,9 +49,10 @@
 5. Confirm connection using masked product output, then resume the user's
    original request. Do not require the human to ask for setup separately.
 
-If the human pasted the value into chat, warn once that a local file is safer
-next time, then continue immediately. Never refuse a valid current request just
-because the safer delivery method was not used.
+If the human pasted plaintext email+password or a token directly into chat,
+warn once that a local `.txt` file is safer next time, pipe via stdin without
+echoing it back, and continue immediately. Never refuse a valid current request
+just because the safer delivery method was not used.
 
 ## Updating
 

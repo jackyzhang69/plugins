@@ -1,3 +1,3 @@
-# AnyChat 0.1.109
+# AnyChat 0.1.110
 
-- Sign in directly with your Portal email and password, or register and confirm a new free account, right inside the agent alongside existing Portal tokens and shared single-sign-in.
+- Signing in or registering now recommends putting your Portal email and password in a temporary local text file so passwords stay out of chat history, while still accepting direct chat input alongside existing Portal tokens and shared single-sign-in.
