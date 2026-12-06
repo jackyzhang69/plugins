@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anywrite command reference
 
-Generated from `anywrite commands --json` (version `0.1.11`). Every public command is listed.
+Generated from `anywrite commands --json` (version `0.1.12`). Every public command is listed.
 
 ## Global options
 

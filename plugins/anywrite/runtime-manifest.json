@@ -1,6 +1,6 @@
 {
-  "version": "0.1.11",
-  "source_sha": "c9045b5808190a9c5b8e2c8b84a37cae3cb61278",
+  "version": "0.1.12",
+  "source_sha": "3badec3bee20777efd3a735f4d7049ba0fec8805",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anywrite",
     "win32": "${USERPROFILE}/.jackyzhang.app/anywrite"
@@ -8,17 +8,17 @@
   "platforms": {
     "darwin-arm64": {
       "entrypoint": "bin/darwin-arm64/anywrite",
-      "sha256": "fa5119f783e915686a8f17be6bc8c70c518da4e1035e55cbdfb65d1cdbb1daf4",
+      "sha256": "d51caff345a8e331523fd233a89a32bfd82f6c9743dcf20cb55a3c91f669557c",
       "size": 4875520
     },
     "win32-x64": {
       "entrypoint": "bin/win32-x64/anywrite.exe",
-      "sha256": "b02d554ae257272d7c9445919e22be05e92fe73aaaf1ef0fcffec9737ac57009",
+      "sha256": "41f545ebd7824f1ae1d5cdd188c4cfdaac0470886d86f8c67edf1bc7d92ab78f",
       "size": 5936128
     },
     "linux-x64": {
       "entrypoint": "bin/linux-x64/anywrite",
-      "sha256": "b63116f4df76feaf39a4575ad31bc24fba25db43d4061ccbf292dd249668e6aa",
+      "sha256": "524655cccd4b09214f7f8b83f80903ad8837ea96c36b312dddabb93a8e598a72",
       "size": 6284416
     }
   }
