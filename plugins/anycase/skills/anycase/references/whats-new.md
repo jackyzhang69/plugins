@@ -1,3 +1,7 @@
+# What's new in 1.3.4
+
+When connecting your account, AnyCase now guides your assistant to recommend putting your email and password in a temporary local text file so your password stays out of chat history, while still accepting direct chat input if you prefer.
+
 # What's new in 1.3.3
 
 You can now sign in with your email and password or register a new account directly through your assistant.

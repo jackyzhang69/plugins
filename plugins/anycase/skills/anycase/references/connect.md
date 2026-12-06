@@ -24,17 +24,18 @@ The host agent performs connect **for** the human. Never tell them to open a ter
 
 ### Option A: Account sign-in or registration (stdin only)
 
-- **Existing account:** pipe email and password (two lines or JSON) on stdin:
+- **Recommended — local `.txt` file:** ask the human to put their email on line 1 and password on line 2 in a local `.txt` file (so the password stays out of chat history), then pipe it directly without reading the password into model context:
+  - **Existing account:**
+    ```bash
+    anycase login --credentials-stdin --json < "$CRED_FILE"
+    ```
+  - **New account registration:**
+    ```bash
+    anycase login --credentials-stdin --register --json < "$CRED_FILE"
+    ```
+  After connecting from a `.txt` file, remind the user to delete that temporary `.txt` file (never delete user files automatically).
 
-```bash
-printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --json
-```
-
-- **New account registration:**
-
-```bash
-printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --register --json
-```
+- **Direct plaintext email+password or token in chat (allowed, never refused):** warn once that a local `.txt` file is safer next time, then immediately pipe via stdin (`printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --json` or `--register`). Never echo the password or token back.
 
 - **Email confirmation:** if registration returns `needs_email_confirmation`, ask the human for the confirmation link or code from their email and pipe it on stdin:
 
@@ -42,7 +43,7 @@ printf '%s\n%s\n' "$EMAIL" "$PASSWORD" | anycase login --credentials-stdin --reg
 printf '%s\n' "$CONFIRM_LINK_OR_CODE" | anycase login --confirm-stdin --json
 ```
 
-Then run `anycase login --credentials-stdin --json` to complete sign-in and save the durable credential.
+Then run `anycase login --credentials-stdin --json < "$CRED_FILE"` (or pipe via stdin) to complete sign-in and save the durable credential.
 
 ### Option B: Direct platform token (stdin only)
 
@@ -90,4 +91,4 @@ the result may remain a DNS failure rather than a permission diagnosis.
 
 ## Talk to the human
 
-Plain language: “需要先登录一次免费账号” / “这台机器已经登录过，不用再贴令牌”. Do not paste full CLI JSON. Never give a terminal login command.
+Plain language: “需要先登录一次免费账号（提供邮箱和密码即可，建议写在本地 txt 文件里发给我，如果没有账号我也可以直接帮你注册）” / “这台机器已经登录过，不用再登录”. After connecting from a `.txt` file, remind the user to delete that temporary file. Do not paste full CLI JSON. Never give a terminal login command.
