@@ -1,9 +1,3 @@
-# AnyWeb — what changed in 0.2.37
+# AnyWeb — what changed in 0.2.38
 
-You can now sign in to your account or register a new account directly with your email and password inside the agent.
-
-If email confirmation is needed during registration, simply share the confirmation link or code with the agent to finish.
-
-Existing Portal tokens and shared single-sign-in across your installed tools continue to work as before.
-
-Your credentials are passed safely without appearing in command arguments or logs, and your account status remains masked when checked.
+The sign-in guidance now recommends saving your email and password in a temporary local text file (and deleting it after connecting) to keep credentials out of chat history, while still accepting direct chat input when you prefer. Unauthenticated prompts also reflect email-and-password sign-in, registration, and Portal token options consistently.

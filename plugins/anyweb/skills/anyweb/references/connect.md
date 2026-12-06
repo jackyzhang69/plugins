@@ -3,11 +3,14 @@
 Run `anyweb doctor --json` first. If the shared user credential is configured,
 do not ask again.
 
-The host agent performs connect for the human. Accept one of:
+The host agent performs connect for the human. Accept input in this order:
 
-- **Portal token (`--token-stdin`):** prefer a file containing the Portal token and pipe it to `anyweb login --token-stdin --json` (add `--force` to replace an existing token). A chat paste is allowed after one warning that a file is safer.
-- **Email + password sign-in (`--credentials-stdin`):** pipe `{"email":"...","password":"..."}` JSON (or two lines: email then password) to `anyweb login --credentials-stdin --json`.
-- **New account registration (`--register`):** pipe `{"email":"...","password":"..."}` JSON (or two lines) to `anyweb login --register --json`. If email confirmation is required, ask the human for the confirmation link or code and pipe it to `anyweb login --confirm-stdin --json`.
+- **Local `.txt` file containing email + password or token (recommended):** ask the human to put their email on line 1 and password on line 2 of a local `.txt` file (or put their Portal token in a local `.txt` file) so the password or token stays out of chat history. Pipe stdin only:
+  - Email + password sign-in (`--credentials-stdin`): `anyweb login --credentials-stdin --json < "$CRED_FILE"`
+  - New account registration (`--register`): `anyweb login --register --json < "$CRED_FILE"` (if email confirmation is required, ask the human for the confirmation link or code and pipe it to `anyweb login --confirm-stdin --json`)
+  - Portal token (`--token-stdin`): `anyweb login --token-stdin --json < "$TOKEN_FILE"` (add `--force` to replace an existing token)
+  - After connecting succeeds, remind the user to delete that temporary `.txt` file themselves (never delete user files automatically).
+- **Direct plaintext email+password or token in chat (allowed, never refused):** if the human pastes email+password or a Portal token directly in chat, accept it and never refuse. Warn once that a local `.txt` file is safer next time, pipe it via stdin only, and never echo the password or token back.
 
 Never pass a token or password on argv (`--token`, `--password`), print it, log it, or tell the human to open a terminal. Confirm with masked `anyweb whoami --json`; `logout` removes only the shared documented user slot.
 

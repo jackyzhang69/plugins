@@ -189,7 +189,12 @@ of IMM 5444, which only the client's own solemn declaration can save, so answer
 then stops before opening Chrome; tell the user plainly that AnyWeb does not fill
 this case and that section 6 and the declaration are theirs to complete in the
 portal. People the client accompanied abroad (5.6) are
-filled. The product does not report the new application's number.
+filled. On a travel document, "2.6 Current residential address in Canada" is
+optional on the portal and takes only a Canadian address: when the files hold
+none, answer its facts `null` and the product leaves that block untouched;
+"2.8 Address outside Canada" is required (street number, street name, city and
+country; its postal code is optional). The product does not report the new
+application's number.
 
 Put every bound fact in `local_inputs` before start. Keys must be the
 schema `fact_ref` values. Do not copy an empty object. If files are missing
@@ -296,6 +301,19 @@ are affected. If they want a confirmed delivery or want to add detail, offer
 [Tell Jacky](tell-jacky.md) with that message as the draft, add nothing
 from the applicant's answers, and wait for approval. Do not change answers
 to get past it.
+
+Every `failed` result (that one as `program_gap`) says why in `failure_code`, and where in
+`failure_form` when known (`login`, `dashboard`, `case`, or a form such as
+`imm5406`). Tell the human by the code: `case_not_found` (the portal account
+has no application with that case number: check the number), `case_mismatch`
+(that case belongs to another applicant: check the number and the name),
+`case_list_unreadable`, `portal_error` (the portal showed its own error: try
+later), `step_failed`, `site_slow`, `login_rejected`, `login_locked` (wait the
+lock out), `login_failed`, `readback_mismatch` (check the listed fields in the
+portal), `answers_refused`, `program_gap` (offer [Tell Jacky](tell-jacky.md)),
+`wait_expired` (start again), `executor_error`. For `case_not_found`,
+`case_mismatch` and `login_*` nothing was filled in that task. Never retry a `login_rejected` or
+`login_locked` task with the same login.
 
 Do not put field values, passwords, answers, tokens, cookies, or page text in
 argv, environment variables, logs, feedback, or chat summaries. Use redirected
