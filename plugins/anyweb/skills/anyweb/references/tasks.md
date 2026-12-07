@@ -11,6 +11,7 @@
 | PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
+| BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | The user signs in to BC PNP Online in the AnyWeb Chrome window before the task; AnyWeb never signs in | `bcpnp-invited-application` | `fill-to-pre-submit` | Opens the one Active application from the dashboard, fills the form tab by tab and saves the Attachments tab; never uploads, never declines the invitation, never submits |
 
 A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
 
@@ -135,6 +136,18 @@ or close the page after checking it. Do not click Register.
 Leaving the page does not mean it was submitted. If the browser cannot close,
 the task reports that cleanup failed.
 
+For a BC PNP application after an invitation to apply, use
+`site="bcpnp-invited-application"` and `task="fill-to-pre-submit"`. Ask the
+user to sign in to BC PNP Online in the AnyWeb Chrome window first; the task
+starts on the dashboard and opens the one application whose status is Active.
+If the dashboard shows more than one Active application, the task stops before
+writing anything and the user opens the application themselves. The task fills
+and saves each tab, ends with the Attachments tab saved, and never uploads a
+document, declines the invitation or presses Submit: the user reviews and
+submits on the site.
+
+The application may already hold answers. The task writes its answers over them and, in a list (jobs, studies, family members), fills the rows already there in order and adds only the missing ones; it never removes a row. If the application already holds more rows in a list than the answers do, the task stops there with `step_failed` and says which list: the tabs before it are saved, that tab is not. Tell the user to remove the extra rows on the site, or to give the missing rows, and start again.
+
 For a PR application on the IRCC Permanent Residence Portal, use
 `site="ircc-pr-portal"` and `task="fill-to-pre-submit"`. This task continues an
 application that already exists on the representative's PR Portal account; it
@@ -188,7 +201,10 @@ of IMM 5444, which only the client's own solemn declaration can save, so answer
 `prc.prtd_card_issue.needs_details` true only for that situation and the product
 then stops before opening Chrome; tell the user plainly that AnyWeb does not fill
 this case and that section 6 and the declaration are theirs to complete in the
-portal. People the client accompanied abroad (5.6) are
+portal. The details box of IMM 5444 "3. Immigration History" is shown only when
+one of 3.1–3.4 is Yes or a travel document was issued: only then is
+`prc.history.additional_details` needed; otherwise answer it `null`. People the
+client accompanied abroad (5.6) are
 filled. On a travel document, "2.6 Current residential address in Canada" is
 optional on the portal and takes only a Canadian address: when the files hold
 none, answer its facts `null` and the product leaves that block untouched;
@@ -211,7 +227,7 @@ without opening Chrome:
 {
   "request": {
     "request_ref": "a caller-generated stable id",
-    "site": "ircc-apr | ircc-ee-profile | bcpnp-register | ircc-pr-portal",
+    "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-pr-portal",
     "task": "first-reversible-page | fill-to-pre-submit | create-application | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register",
     "register_submit": false,
     "after_fill": "complete",

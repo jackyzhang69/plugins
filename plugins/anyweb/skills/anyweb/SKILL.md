@@ -78,6 +78,7 @@ questions, and fills.
 | Express Entry PR application after an invitation | IRCC secure account (GCKey) | `ircc-apr` | `first-reversible-page` |
 | PR application outside Express Entry (create or continue), PR card, or travel document | Permanent Residence Portal (separate login) | `ircc-pr-portal` | `fill-to-pre-submit`, `create-application`, `prc-fill-to-pre-submit`, or `prtd-fill-to-pre-submit` |
 | BC PNP online registration | BC PNP Online (no sign-in) | `bcpnp-register` | `fill-to-pre-register` |
+| BC PNP application after an invitation (Express Entry BC – Skilled Worker) | BC PNP Online (the user signs in first) | `bcpnp-invited-application` | `fill-to-pre-submit` |
 
 If the user only says “PR application,” ask which of the two IRCC portals
 holds it before starting. See [the full task table](references/tasks.md#which-portal-handles-which-application)
