@@ -1,5 +1,5 @@
 {
-  "version": "1.3.5",
+  "version": "1.3.6",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anycase",
     "linux": "${HOME}/.jackyzhang.app/anycase",
@@ -8,20 +8,20 @@
   "platforms": {
     "darwin-arm64": {
       "entrypoint": "bin/darwin-arm64/anycase",
-      "sha256": "2e4cfd9d40bfad9626e4bfe8f3761fbce8a743c55c5a6758070f402b7d29dcc2",
-      "size": 8780944
+      "sha256": "c79df0681f2cf6c58000473c8b1f22af1aeca15c9693619b42253a9edfe8e227",
+      "size": 8847072
     },
     "win32-x64": {
       "entrypoint": "bin/win32-x64/anycase.exe",
-      "sha256": "3d3e646b8cd4acb9cfff1125ed4f9d22e34f8e175c81200c98478ffc2413c7c3",
-      "size": 11079680
+      "sha256": "64204f6e953e5be313a2a0e8574c3896e8108849cca72b9f5d4b0907f07b567d",
+      "size": 11163136
     },
     "linux-x64": {
       "entrypoint": "bin/linux-x64/anycase",
-      "sha256": "7f400d00359e78867cf05bacb48945c5d1e0d88332257410bb9b85cda421873f",
-      "size": 11514616
+      "sha256": "736df2c62ea262ad198e57c611f3078a3b4937bec6423f1ff4895aa3c9eae28f",
+      "size": 11593224
     }
   },
-  "release_tag": "anycase-v1.3.5",
-  "source_sha": "4166acccbe6718aeb1e0f55fc6991c74c505318e"
+  "release_tag": "anycase-v1.3.6",
+  "source_sha": "1819ed1997f00a0b4f3faae87b4df2c8c1683312"
 }

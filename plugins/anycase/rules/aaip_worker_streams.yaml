@@ -6,13 +6,15 @@ display_name: AAIP Worker Streams and Express Entry Pathways
 status: ACTIVE
 program_id: AAIP_WORKER_STREAMS
 stream_id: WORKER_STREAMS
-effective_date: '2025-08-07'
-source_edition: Official AAIP eligibility pages checked 2026-11-16 against the
-  published evidence units; operative eligibility text unchanged. Draw-specific selection remains individually assessed.
+effective_date: '2026-12-03'
+source_edition: Official AAIP eligibility pages verified 2026-12-08 (incorporating 2026-01-01 Rural Renewal Stream criteria updates, 2026-04-07 $135 CAD non-refundable WEOI submission fee, and 2026-12-03 2026-allocation-reached operational notice).
 source_url: https://www.alberta.ca/aaip-alberta-opportunity-stream-eligibility
 decision_scope: 'Deterministic source-bound prescreen for Alberta Opportunity,
   Tourism and Hospitality, Rural Renewal, Alberta Express Entry priority sectors,
   Accelerated Tech, Law Enforcement, and Dedicated Health Care Express Entry.
+  Operational notice (2026-12-03): AAIP met its 2026 federal nomination allocation
+  (6,612 nominations issued vs 6,603 allocation; 0 remaining until early 2027 reset),
+  while WEOI ($135 CAD fee eff. 2026-04-07) and worker streams remain operational.
   Criterion PASS does not guarantee selection or establish an historical release binding.
   AnyScore owns Worker Expression of Interest points.'
 sources:
@@ -273,7 +275,13 @@ reference_weoi_grid:
   note: Documentation only. The eligibility engine ignores this key. AnyScore owns
     the arithmetic. There is no pass mark. Language scores the higher of the English
     and French scales, then adds the bilingual bonus, so the language maximum is 13.
-    Published total maximum is 100.
+    Published total maximum is 100. Effective 2026-04-07, a $135 CAD non-refundable
+    WEOI submission fee applies (12-month profile validity). Effective 2026-12-03,
+    AAIP exhausted its 2026 nomination allocation (6,612 issued vs 6,603 allocation;
+    resets early 2027) while WEOI intake and worker streams remain operational.
+  weoi_submission_fee_cad: 135
+  weoi_fee_effective_date: '2026-04-07'
+  allocation_2026_status: exhausted_until_early_2027
   maximum: 100
   pass_mark: null
   factors:
@@ -397,7 +405,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Status and eligible work permit — rural_renewal
     verbatim_excerpt: Foreign nationals living in Canada who do not have a valid work permit.
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -460,7 +468,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Eligible and ineligible occupations — rural_renewal
     verbatim_excerpt: All individuals with job offers for the following occupations at the time of application submission and assessment are
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -523,7 +531,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Qualifying work experience — rural_renewal
     verbatim_excerpt: you must have a minimum of 12 months full-time work experience in an eligible occupation within the last 18 months prior to your application
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -637,7 +645,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Language CLB by TEER and stream — rural_renewal
     verbatim_excerpt: If your job offer is for NOC 0, 1, 2 or 3 occupation
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -700,7 +708,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Education minimum — rural_renewal
     verbatim_excerpt: At the time your application is submitted, you must have completed a minimum of high school education equivalent to the Canadian education standard.
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -744,7 +752,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Licensing and trades — rural_renewal
     verbatim_excerpt: You must have the required licensing, registration or certification to work in your current occupation in Alberta or occupation in your Alberta job offer.
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -801,7 +809,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Stream-specific endorsement and employer eligibility — rural_renewal
     verbatim_excerpt: you must have a valid Endorsement of Candidate letter issued by the Economic Development Organization (EDO) of your designated rural community in Alberta.
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -823,7 +831,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_rrs_eligibility.full_document_body
     source_id: aaip_rrs_eligibility
-    source_file: f2265afc80b2908b3a85e15ebdf2dd884bd285ab54fabb15b13083a603665b62
+    source_file: d0294114e7a19a47fde1bb8131753f6693e7ded1eb03a2cc900f0f9ce0503c8c
     section: Rural Renewal settlement funds
     verbatim_excerpt: Minimum settlement funds requirements are based on the Low Income Cut-Offs (LICOs). The amount of settlement funds you must have depends on the number of family members you have, including yourself, and the population size of your designated community where you plan to settle in Alberta.
     source_sha256: 23fb7ca5e814d2685a8d4e1865bae4ee21a308751ee54dd2b4d26c7b34066de2
@@ -915,9 +923,9 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Source-specific facts or assessed evidence are missing; do not infer
     a determination.'
   evidence_anchor:
-    evidence_unit_id: prairies_documents:aaip_express_entry_eligibility:full_document_body
+    evidence_unit_id: aaip:aaip_express_entry_eligibility:full_document_body
     source_id: aaip_express_entry_eligibility
-    source_file: 602c7c8edff43dc80961f06623b8b7b3381103e3fcc369ddc603787d746554b7
+    source_file: 1a047cbdd93c38306757dffe499903078a76b1dcc518bb112e244f11b3b2100e
     section: Minimum assessment requirements
     verbatim_excerpt: you must have a minimum Comprehensive Ranking System score of 300
     source_sha256: d3fc965aeda521bc3f1c113b1b7253e2af6acc101d9118a40e54bc49bd05dc26
@@ -938,9 +946,9 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Source-specific facts or assessed evidence are missing; do not infer
     a determination.'
   evidence_anchor:
-    evidence_unit_id: prairies_documents:aaip_express_entry_eligibility:full_document_body
+    evidence_unit_id: aaip:aaip_express_entry_eligibility:full_document_body
     source_id: aaip_express_entry_eligibility
-    source_file: 602c7c8edff43dc80961f06623b8b7b3381103e3fcc369ddc603787d746554b7
+    source_file: 1a047cbdd93c38306757dffe499903078a76b1dcc518bb112e244f11b3b2100e
     section: Law Enforcement Pathway
     verbatim_excerpt: you have been identified by AACP to AAIP as an internationally recruited police officer
     source_sha256: d3fc965aeda521bc3f1c113b1b7253e2af6acc101d9118a40e54bc49bd05dc26
@@ -960,9 +968,9 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Source-specific facts or assessed evidence are missing; do not infer
     a determination.'
   evidence_anchor:
-    evidence_unit_id: prairies_documents:aaip_express_entry_eligibility:full_document_body
+    evidence_unit_id: aaip:aaip_express_entry_eligibility:full_document_body
     source_id: aaip_express_entry_eligibility
-    source_file: 602c7c8edff43dc80961f06623b8b7b3381103e3fcc369ddc603787d746554b7
+    source_file: 1a047cbdd93c38306757dffe499903078a76b1dcc518bb112e244f11b3b2100e
     section: Priority sectors and selection draw requirements
     verbatim_excerpt: At the time of application and assessment you must demonstrate you meet all additional selection factors for the draw under which you were invited to apply.
     source_sha256: d3fc965aeda521bc3f1c113b1b7253e2af6acc101d9118a40e54bc49bd05dc26
@@ -984,9 +992,9 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Source-specific facts or assessed evidence are missing; do not infer
     a determination.'
   evidence_anchor:
-    evidence_unit_id: prairies_documents:aaip_express_entry_eligibility:full_document_body
+    evidence_unit_id: aaip:aaip_express_entry_eligibility:full_document_body
     source_id: aaip_express_entry_eligibility
-    source_file: 602c7c8edff43dc80961f06623b8b7b3381103e3fcc369ddc603787d746554b7
+    source_file: 1a047cbdd93c38306757dffe499903078a76b1dcc518bb112e244f11b3b2100e
     section: Accelerated Tech Pathway
     verbatim_excerpt: your primary occupation in your Express Entry profile must be the same occupation as your current Alberta employment or job offer
     source_sha256: d3fc965aeda521bc3f1c113b1b7253e2af6acc101d9118a40e54bc49bd05dc26
@@ -1009,9 +1017,9 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Source-specific facts or assessed evidence are missing; do not infer
     a determination.'
   evidence_anchor:
-    evidence_unit_id: prairies_documents:aaip_dedicated_healthcare:full_document_body
+    evidence_unit_id: aaip:aaip_dedicated_healthcare:full_document_body
     source_id: aaip_dedicated_healthcare
-    source_file: 65ca73716da00c7244c1d34f46dba0cbd66f84d008e5a469f65b1905d9734059
+    source_file: bb42c08b8c45940e803709e45b225d529a9bb164c1850b81131acbba5a48b574
     section: Express Entry eligibility
     verbatim_excerpt: "provide verifiable proof of meeting the minimal requirements prescribed by the applicable regulatory organization to be able to practice the eligible health care profession in Alberta</li><li>have an active Express Entry profile in the federal Express Entry pool</li>"
     source_sha256: 8cf42371b98f50b3ac7aeb6d2f4b7a4ea7a9eb21e83e863ac49315f645729f3e
@@ -1031,7 +1039,7 @@ rules:
   evidence_anchor:
     evidence_unit_id: aaip_program_overview.full_document_body
     source_id: aaip_program_overview
-    source_file: 16864d647385abc10910452073c6a9a99eb683f8d43feb666032d8e623915556
+    source_file: 55b97f5dad001f0e03e022081143e072e29be09d804443fa55c8d0fdc7b74fe6
     section: Official AAIP worker streams
     verbatim_excerpt: 'has 4 streams for foreign workers who are living and working in Alberta, or plan to live and work here:'
     source_sha256: 542ed74d21c5c3c04a326e523f6240025dbc10dc865837132f6d0d764c257ef7

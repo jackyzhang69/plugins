@@ -1,0 +1,318 @@
+schema_version: 1.0.0
+catalog_id: federal_rcip
+jurisdiction: CA
+category: Federal economic pilots
+display_name: Rural Community Immigration Pilot (RCIP)
+status: ACTIVE
+program_id: FEDERAL_RCIP
+stream_id: RCIP
+effective_date: '2026-11-09'
+effective_until: '2026-12-31'
+source_edition: Official IRCC Rural Community Immigration Pilot pages (updated 2026-11-09, including 2027-01-01 transition to permanent Rural Community Immigration Program), captured 2026-12-08
+source_url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility.html
+decision_scope: Deterministic Rural Community Immigration Pilot (RCIP) eligibility pre-screen covering community recommendation, designated employer job offer, work experience or international graduate exemption, CLB/NCLC by offer TEER, education/ECA, 50% LICO settlement funds, and 2027-01-01 transition cutoff. Does not replace community-specific scoring grids or admissibility checks.
+sources:
+- id: rcip_main_2026_11_09
+  title: Rural Community Immigration Pilot
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official IRCC program overview and 2027-01-01 transition notice.
+- id: rcip_eligibility_2026_11_09
+  title: Rural Community Immigration Pilot — Who can apply
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official IRCC core eligibility requirements and 2027-01-01 closure cutoff.
+- id: rcip_job_offer_2026_11_09
+  title: Rural Community Immigration Pilot — Get a job offer and a community recommendation
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/job-offer.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official list of 14 participating rural communities, designated employer requirement, and priority sector/occupation requirement.
+- id: rcip_work_experience_2026_11_09
+  title: Rural Community Immigration Pilot — Work experience
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/work-experience.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official IRCC work experience rules (1 year / 1,560 hours in past 3 years, TEER alignment, NOC 31301 healthcare exception, and international graduate exemption).
+- id: rcip_language_2026_11_09
+  title: Rural Community Immigration Pilot — Get your language assessed
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/language-test.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official IRCC language test and minimum CLB/NCLC score thresholds by job offer TEER (TEER 0/1 = 6, TEER 2/3 = 5, TEER 4/5 = 4).
+- id: rcip_education_2026_11_09
+  title: Rural Community Immigration Pilot — Get your proof of education
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/education-assessment.html
+  citation: IRCC page dated 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official IRCC education and ECA (< 5 years) requirements.
+- id: rcip_proof_funds_2026_11_09
+  title: Rural Community Immigration Pilot — Settlement funds
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/rural-franco-pilots/rural-immigration/eligibility/proof-funds.html
+  citation: IRCC page dated 2026-11-09, LICO table updated 2025-07-29 (captured 2026-12-08)
+  legal_authority: Official IRCC settlement funds table and exemption for applicants already working in Canada with a valid work permit.
+- id: rcip_2027_overview_2026_11_09
+  title: Overview of the Rural Community Immigration Program
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/overview-of-the-rural-community-immigration-program.html
+  citation: IRCC backgrounder published 2026-11-09 (captured 2026-12-08)
+  legal_authority: Official announcement of RCIP transition to the permanent Rural Community Immigration Program on 2027-01-01.
+schema:
+  input_type: object
+  required_top_level:
+  - assessment_date
+  - candidate
+  types:
+    assessment_date: ISO-8601 date
+    candidate:
+      community: Participating RCIP community slug (one of the 14 designated communities)
+      community_recommendation_valid: boolean
+      community_recommendation_date: ISO-8601 date (required for assessments on or after 2027-01-01)
+      community_recommendation_unexpired: boolean (required for assessments on or after 2027-01-01)
+      intends_to_reside_in_community: boolean
+      graduate_exemption_claimed: boolean
+      work_experience_hours_past_3_years: non-negative number (minimum 1,560)
+      work_experience_months_past_3_years: non-negative number (minimum 12)
+      work_experience_paid: boolean
+      work_experience_not_self_employed: boolean
+      work_experience_main_duties_met: boolean
+      work_experience_noc_teer: integer 0-5
+      work_experience_same_noc_5digit: boolean (required when job_offer.noc_teer == 5)
+      work_experience_healthcare_exception: boolean (true when NOC 31301 RN/RPN experience paired with NOC 33102 or 44101 offer)
+      grad_public_institution_in_community: boolean
+      grad_full_time_entire_program: boolean
+      grad_months_since_graduation: non-negative number (maximum 18)
+      grad_language_study_over_half: boolean
+      grad_distance_learning_over_half: boolean
+      grad_return_scholarship_required: boolean
+      grad_program_type: two_years_plus | masters_or_doctoral
+      grad_months_in_community_last_24: non-negative number (minimum 16 when two_years_plus)
+      grad_in_community_full_length: boolean (required when masters_or_doctoral)
+      language_test_approved: boolean (CELPIP-General, IELTS General Training, PTE Core, TEF Canada, or TCF Canada)
+      language_test_less_than_two_years: boolean
+      language_clb_minimum: lowest CLB/NCLC score across all four abilities
+      education_type: canadian_credential | foreign_eca
+      education_credential_valid: boolean
+      eca_less_than_five_years: boolean (required when foreign_eca)
+      eca_designated_body: boolean (required when foreign_eca)
+      working_in_canada_valid_work_permit: boolean
+      family_size: integer >= 1 (required when not working in Canada on valid work permit)
+      settlement_funds_cad: non-negative number (required when not working in Canada on valid work permit)
+    employer:
+      designated: boolean
+      in_participating_community: boolean
+    job_offer:
+      genuine: boolean
+      in_priority_sector_or_occupation: boolean
+      full_time: boolean
+      non_seasonal: boolean
+      noc_teer: integer 0-5
+reference_points_grid:
+  note: RCIP has no federal selection points grid; local communities apply their own recommendation criteria.
+rules:
+- id: rcip_program_lifecycle
+  category: stream_policy
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - assessment_date
+  conditional_required_fields:
+    when: assessment_date >= '2027-01-01'
+    fields:
+    - candidate.community_recommendation_date
+    - candidate.community_recommendation_unexpired
+  pass_if: assessment_date <= '2026-12-31' || (candidate.community_recommendation_date <= '2026-12-31' && candidate.community_recommendation_unexpired == true)
+  fail_if: assessment_date >= '2027-01-01' && (candidate.community_recommendation_date > '2026-12-31' || candidate.community_recommendation_unexpired == false)
+  missing_or_unverified: 'NEEDS_REVIEW: RCIP closes on 2027-01-01; assessments on or after that date require a verified recommendation date (on or before 2026-12-31) and unexpired status.'
+  interpretation: 'IRCC: As of January 1, 2027, the Rural Community Immigration Pilot closes and transitions to the permanent Rural Community Immigration Program. Recommendations dated December 31, 2026 or earlier remain eligible to apply before they expire.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_eligibility_2026_11_09:full_document_body
+    source_id: rcip_eligibility_2026_11_09
+    source_file: 1d0c41ccb80ec23286f0cc008b6463e69dc9fb667539020d052ad80721543480
+    section: Pilot closure and 2027 transition
+    verbatim_excerpt: "class=\"alert alert-info\">\r\n<p><strong>As of January&nbsp;1, 2027, the Rural Community Immigration Pilot will close.</strong></p>"
+- id: rcip_community_recommendation
+  category: community
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.community
+  - candidate.community_recommendation_valid
+  - candidate.intends_to_reside_in_community
+  pass_if: candidate.community in ['pictou_county_ns', 'north_bay_on', 'sudbury_on', 'timmins_on', 'sault_ste_marie_on', 'thunder_bay_on', 'steinbach_mb', 'altona_rhineland_mb', 'brandon_mb', 'moose_jaw_sk', 'claresholm_ab', 'west_kootenay_bc', 'north_okanagan_shuswap_bc', 'peace_liard_bc'] && candidate.community_recommendation_valid == true && candidate.intends_to_reside_in_community == true
+  fail_if: (candidate.community != null && !(candidate.community in ['pictou_county_ns', 'north_bay_on', 'sudbury_on', 'timmins_on', 'sault_ste_marie_on', 'thunder_bay_on', 'steinbach_mb', 'altona_rhineland_mb', 'brandon_mb', 'moose_jaw_sk', 'claresholm_ab', 'west_kootenay_bc', 'north_okanagan_shuswap_bc', 'peace_liard_bc'])) || candidate.community_recommendation_valid == false || candidate.intends_to_reside_in_community == false
+  missing_or_unverified: 'NEEDS_REVIEW: Participating community, valid recommendation certificate, or intent to reside in the community cannot be verified.'
+  interpretation: 'IRCC: Applicants must intend to work and settle in one of the 14 participating rural communities and obtain a valid recommendation certificate from that community.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_job_offer_2026_11_09:full_document_body
+    source_id: rcip_job_offer_2026_11_09
+    source_file: 3562bbf9ed7ec3862ceb32f08eb7ab48bc38f7c2b11366b02e56ebb42be305bf
+    section: Choose a community
+    verbatim_excerpt: "p&quot;}\">Pictou County, NS</li>\r\n              <li data-wb-fieldfl"
+- id: rcip_job_offer
+  category: job_offer
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - employer.designated
+  - employer.in_participating_community
+  - job_offer.genuine
+  - job_offer.in_priority_sector_or_occupation
+  - job_offer.full_time
+  - job_offer.non_seasonal
+  - job_offer.noc_teer
+  pass_if: employer.designated == true && employer.in_participating_community == true && job_offer.genuine == true && job_offer.in_priority_sector_or_occupation == true && job_offer.full_time == true && job_offer.non_seasonal == true && job_offer.noc_teer in [0, 1, 2, 3, 4, 5]
+  fail_if: employer.designated == false || employer.in_participating_community == false || job_offer.genuine == false || job_offer.in_priority_sector_or_occupation == false || job_offer.full_time == false || job_offer.non_seasonal == false || (job_offer.noc_teer != null && !(job_offer.noc_teer in [0, 1, 2, 3, 4, 5]))
+  missing_or_unverified: 'NEEDS_REVIEW: Designated employer status, community location, genuine offer, priority sector/occupation, full-time/non-seasonal status, or NOC TEER cannot be verified.'
+  interpretation: 'IRCC: Must have a genuine, full-time, non-seasonal job offer from a designated employer in the participating community within a priority sector or occupation.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_job_offer_2026_11_09:full_document_body
+    source_id: rcip_job_offer_2026_11_09
+    source_file: 3562bbf9ed7ec3862ceb32f08eb7ab48bc38f7c2b11366b02e56ebb42be305bf
+    section: Get a community recommendation
+    verbatim_excerpt: "<ul>\r\n<li>your job is in a priority sector or occupation and the offer is real </li>\r\n<li>you meet all the requirement"
+- id: rcip_work_experience
+  category: experience
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.graduate_exemption_claimed
+  - job_offer.noc_teer
+  conditional_required_fields:
+    when: candidate.graduate_exemption_claimed == true
+    fields:
+    - candidate.grad_public_institution_in_community
+    - candidate.grad_full_time_entire_program
+    - candidate.grad_months_since_graduation
+    - candidate.grad_language_study_over_half
+    - candidate.grad_distance_learning_over_half
+    - candidate.grad_return_scholarship_required
+    - candidate.grad_program_type
+  pass_if: >-
+    (candidate.graduate_exemption_claimed == true &&
+    candidate.grad_public_institution_in_community == true &&
+    candidate.grad_full_time_entire_program == true &&
+    candidate.grad_months_since_graduation <= 18 &&
+    candidate.grad_language_study_over_half == false &&
+    candidate.grad_distance_learning_over_half == false &&
+    candidate.grad_return_scholarship_required == false &&
+    ((candidate.grad_program_type == 'two_years_plus' && candidate.grad_months_in_community_last_24 >= 16) ||
+    (candidate.grad_program_type == 'masters_or_doctoral' && candidate.grad_in_community_full_length == true))) ||
+    (candidate.graduate_exemption_claimed == false &&
+    candidate.work_experience_hours_past_3_years >= 1560 &&
+    candidate.work_experience_months_past_3_years >= 12 &&
+    candidate.work_experience_paid == true &&
+    candidate.work_experience_not_self_employed == true &&
+    candidate.work_experience_main_duties_met == true &&
+    (candidate.work_experience_healthcare_exception == true ||
+    (job_offer.noc_teer in [0, 1] && candidate.work_experience_noc_teer in [0, 1, 2, 3]) ||
+    (job_offer.noc_teer == 2 && candidate.work_experience_noc_teer in [1, 2, 3, 4]) ||
+    (job_offer.noc_teer in [3, 4] && candidate.work_experience_noc_teer in [2, 3, 4]) ||
+    (job_offer.noc_teer == 5 && candidate.work_experience_same_noc_5digit == true)))
+  fail_if: >-
+    (candidate.graduate_exemption_claimed == true &&
+    (candidate.grad_public_institution_in_community == false ||
+    candidate.grad_full_time_entire_program == false ||
+    candidate.grad_months_since_graduation > 18 ||
+    candidate.grad_language_study_over_half == true ||
+    candidate.grad_distance_learning_over_half == true ||
+    candidate.grad_return_scholarship_required == true ||
+    (candidate.grad_program_type == 'two_years_plus' && candidate.grad_months_in_community_last_24 < 16) ||
+    (candidate.grad_program_type == 'masters_or_doctoral' && candidate.grad_in_community_full_length == false) ||
+    (candidate.grad_program_type != null && !(candidate.grad_program_type in ['two_years_plus', 'masters_or_doctoral'])))) ||
+    (candidate.graduate_exemption_claimed == false &&
+    (candidate.work_experience_hours_past_3_years < 1560 ||
+    candidate.work_experience_months_past_3_years < 12 ||
+    candidate.work_experience_paid == false ||
+    candidate.work_experience_not_self_employed == false ||
+    candidate.work_experience_main_duties_met == false ||
+    (candidate.work_experience_healthcare_exception == false &&
+    ((job_offer.noc_teer in [0, 1] && candidate.work_experience_noc_teer != null && !(candidate.work_experience_noc_teer in [0, 1, 2, 3])) ||
+    (job_offer.noc_teer == 2 && candidate.work_experience_noc_teer != null && !(candidate.work_experience_noc_teer in [1, 2, 3, 4])) ||
+    (job_offer.noc_teer in [3, 4] && candidate.work_experience_noc_teer != null && !(candidate.work_experience_noc_teer in [2, 3, 4])) ||
+    (job_offer.noc_teer == 5 && candidate.work_experience_same_noc_5digit == false)))))
+  missing_or_unverified: 'NEEDS_REVIEW: Work experience hours/TEER alignment or international graduate exemption details cannot be verified.'
+  interpretation: 'IRCC: At least 1 year (1,560 hours) of paid, non-self-employed related work experience in past 3 years matching TEER alignment rules (or NOC 31301 healthcare exception), OR international graduate of a public post-secondary institution in the community meeting study/residency/18-month rules.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_work_experience_2026_11_09:full_document_body
+    source_id: rcip_work_experience_2026_11_09
+    source_file: eb396f8d9caea7e53ea85deef5e4608269582384d454c1a401a3c6815a6ba3c3
+    section: What counts as related work experience; Work experience exemption
+    verbatim_excerpt: "need at least <strong>1 year (1,560 hours)</strong> of related work experience in the past 3 years.</p>"
+- id: rcip_language
+  category: language
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - job_offer.noc_teer
+  - candidate.language_test_approved
+  - candidate.language_test_less_than_two_years
+  - candidate.language_clb_minimum
+  pass_if: candidate.language_test_approved == true && candidate.language_test_less_than_two_years == true && ((job_offer.noc_teer in [0, 1] && candidate.language_clb_minimum >= 6) || (job_offer.noc_teer in [2, 3] && candidate.language_clb_minimum >= 5) || (job_offer.noc_teer in [4, 5] && candidate.language_clb_minimum >= 4))
+  fail_if: candidate.language_test_approved == false || candidate.language_test_less_than_two_years == false || (job_offer.noc_teer in [0, 1] && candidate.language_clb_minimum < 6) || (job_offer.noc_teer in [2, 3] && candidate.language_clb_minimum < 5) || (job_offer.noc_teer in [4, 5] && candidate.language_clb_minimum < 4) || (job_offer.noc_teer != null && !(job_offer.noc_teer in [0, 1, 2, 3, 4, 5]))
+  missing_or_unverified: 'NEEDS_REVIEW: Approved language test, test validity (< 2 years), job offer TEER, or four-ability minimum CLB/NCLC score cannot be verified.'
+  interpretation: 'IRCC: Approved English or French language test < 2 years old at application; minimum CLB/NCLC in all 4 abilities is 6 for TEER 0/1, 5 for TEER 2/3, and 4 for TEER 4/5.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_language_2026_11_09:full_document_body
+    source_id: rcip_language_2026_11_09
+    source_file: ac10a2f727b1a38f596cc0bc41eef61faa59db5a20e0ab90e17b8d7195cf5c20
+    section: Minimum scores needed
+    verbatim_excerpt: "<ul>\r\n<li>TEER 0 or 1: CLB 6</li>\r\n<li>TEER 2 or 3: CLB 5</li>\r\n<li>"
+- id: rcip_education
+  category: education
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.education_type
+  - candidate.education_credential_valid
+  conditional_required_fields:
+    when: candidate.education_type == 'foreign_eca'
+    fields:
+    - candidate.eca_less_than_five_years
+    - candidate.eca_designated_body
+  pass_if: candidate.education_credential_valid == true && (candidate.education_type == 'canadian_credential' || (candidate.education_type == 'foreign_eca' && candidate.eca_less_than_five_years == true && candidate.eca_designated_body == true))
+  fail_if: candidate.education_credential_valid == false || (candidate.education_type == 'foreign_eca' && (candidate.eca_less_than_five_years == false || candidate.eca_designated_body == false)) || (candidate.education_type != null && !(candidate.education_type in ['canadian_credential', 'foreign_eca']))
+  missing_or_unverified: 'NEEDS_REVIEW: Canadian secondary/post-secondary credential or foreign ECA (< 5 years, designated organization/professional body) cannot be verified.'
+  interpretation: 'IRCC: Canadian secondary school diploma or post-secondary credential from a DLI, OR foreign credential with an ECA (< 5 years old) from a designated organization or regulated professional body.'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_education_2026_11_09:full_document_body
+    source_id: rcip_education_2026_11_09
+    source_file: 69603addc46c9dec22a6f58c701ca441f0986d694384d2169028b3deb8f5f4d2
+    section: Get your proof of education
+    verbatim_excerpt: ">\r\n\t\t\t<li>Canadian secondary school (high school) diploma</li>\r\n\t\t\t<li>recognized Canadian post-s"
+- id: rcip_settlement_funds
+  category: settlement_funds
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.working_in_canada_valid_work_permit
+  conditional_required_fields:
+    when: candidate.working_in_canada_valid_work_permit == false
+    fields:
+    - candidate.family_size
+    - candidate.settlement_funds_cad
+  pass_if: >-
+    candidate.working_in_canada_valid_work_permit == true ||
+    (candidate.working_in_canada_valid_work_permit == false &&
+    ((candidate.family_size == 1 && candidate.settlement_funds_cad >= 10507) ||
+    (candidate.family_size == 2 && candidate.settlement_funds_cad >= 13080) ||
+    (candidate.family_size == 3 && candidate.settlement_funds_cad >= 16080) ||
+    (candidate.family_size == 4 && candidate.settlement_funds_cad >= 19524) ||
+    (candidate.family_size == 5 && candidate.settlement_funds_cad >= 22143) ||
+    (candidate.family_size == 6 && candidate.settlement_funds_cad >= 24975) ||
+    (candidate.family_size == 7 && candidate.settlement_funds_cad >= 27806) ||
+    (candidate.family_size >= 8 && candidate.settlement_funds_cad >= (27806 + (candidate.family_size - 7) * 2831))))
+  fail_if: >-
+    candidate.working_in_canada_valid_work_permit == false &&
+    ((candidate.family_size != null && candidate.family_size < 1) ||
+    (candidate.family_size == 1 && candidate.settlement_funds_cad < 10507) ||
+    (candidate.family_size == 2 && candidate.settlement_funds_cad < 13080) ||
+    (candidate.family_size == 3 && candidate.settlement_funds_cad < 16080) ||
+    (candidate.family_size == 4 && candidate.settlement_funds_cad < 19524) ||
+    (candidate.family_size == 5 && candidate.settlement_funds_cad < 22143) ||
+    (candidate.family_size == 6 && candidate.settlement_funds_cad < 24975) ||
+    (candidate.family_size == 7 && candidate.settlement_funds_cad < 27806) ||
+    (candidate.family_size >= 8 && candidate.settlement_funds_cad < (27806 + (candidate.family_size - 7) * 2831)))
+  missing_or_unverified: 'NEEDS_REVIEW: Work-permit exemption status, family size, or unencumbered settlement funds (50% LICO) cannot be verified.'
+  interpretation: 'IRCC: Exempt if already working in Canada with a valid work permit; otherwise must hold unencumbered settlement funds meeting the 50% LICO table ($10,507 for 1 person up to $27,806 for 7 + $2,831 per additional family member, updated 2025-07-29).'
+  evidence_anchor:
+    evidence_unit_id: federal_pilots:rcip_proof_funds_2026_11_09:full_document_body
+    source_id: rcip_proof_funds_2026_11_09
+    source_file: 784f99f1202ae1f5218d64c628125094104fcd28a3d3d1d6a283aac967780239
+    section: Settlement funds
+    verbatim_excerpt: "ot</strong>&nbsp;need to show proof of funds if you’re already working in Canada with a valid work permit.</p>"

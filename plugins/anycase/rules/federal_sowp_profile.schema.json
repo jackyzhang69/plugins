@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jackyzhang.app/schemas/federal-sowp-profile/1.0.0",
+  "title": "Federal SOWP client fact profile",
+  "description": "Structural and input-completeness contract for Spousal Open Work Permit (SOWP) eligibility screening. A valid profile is not an eligibility decision; rules/federal_sowp.yaml evaluates the facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assessment_date", "candidate", "principal"],
+  "properties": {
+    "assessment_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicant_relationship", "genuine_relationship"],
+      "properties": {
+        "applicant_relationship": {
+          "type": "string",
+          "enum": ["spouse", "common_law_partner", "dependent_child"]
+        },
+        "genuine_relationship": { "type": "boolean" },
+        "in_canada": { "type": "boolean" },
+        "valid_or_maintained_or_restoration_status": { "type": "boolean" }
+      }
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track"],
+      "properties": {
+        "track": {
+          "type": "string",
+          "enum": ["international_student", "foreign_worker"]
+        },
+        "has_referred_refugee_claim": { "type": "boolean" },
+        "subject_to_unenforceable_removal_order": { "type": "boolean" },
+        "holds_spousal_open_work_permit": { "type": "boolean" },
+        "pending_pgwp_without_decision": { "type": "boolean" },
+        "valid_study_permit": { "type": "boolean" },
+        "enrolled_full_time_pgwp_dli": { "type": "boolean" },
+        "student_program_type": {
+          "type": "string",
+          "enum": [
+            "masters_degree",
+            "doctoral_degree",
+            "qualifying_professional_degree",
+            "eligible_pilot_or_bridging_program",
+            "bachelors_or_college_non_qualifying"
+          ]
+        },
+        "program_duration_months": { "type": "number", "minimum": 0.0 },
+        "valid_work_authorization": { "type": "boolean" },
+        "living_or_planning_to_live_in_canada": { "type": "boolean" },
+        "worker_noc_teer": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "worker_noc_code": { "type": "string", "pattern": "^[0-9]{5}$" },
+        "worker_exempt_pathway_or_fta": {
+          "type": "string",
+          "enum": ["none", "fta_eligible", "pr_applicant_or_pathway_6m", "bc_sip", "qc_foreign_trained_health"]
+        },
+        "work_permit_remaining_months": { "type": "number", "minimum": 0.0 }
+      }
+    }
+  }
+}

@@ -1,3 +1,7 @@
+# What's new in 1.3.6
+
+AnyCase now supports 4 additional federal immigration pathways — Rural Community Immigration Pilot (`federal_rcip`), Francophone Community Immigration Pilot (`federal_fcip`), Post-Graduation Work Permit (`federal_pgwp`), and Spousal Open Work Permit (`federal_sowp`) — alongside refreshed 2026 rules and official evidence provenance for Self-Employed Persons, Low-Wage LMIA, SINP Entrepreneur/Skilled Worker, and AAIP Worker Streams.
+
 # What's new in 1.3.5
 
 When you ask what AnyCase can do or invoke `/anycase` without a specific task, AnyCase now inspects its live installed capabilities and lists everything available (legal/policy/PNP research, eligibility/scoring/document lists, local case files, practitioner notes/private knowledge, feedback/support/account, and CLB conversion) instead of showing a hardcoded 3-item intro or an a/b menu.

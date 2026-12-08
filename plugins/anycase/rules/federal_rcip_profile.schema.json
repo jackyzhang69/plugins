@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jackyzhang.app/schemas/federal_rcip_profile.schema.json",
+  "title": "Federal RCIP client fact profile",
+  "description": "Structural validation contract for Rural Community Immigration Pilot (RCIP) pre-screen facts. Schema validity does not establish eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assessment_date", "candidate"],
+  "properties": {
+    "assessment_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "community": { "type": "string", "minLength": 1 },
+        "community_recommendation_valid": { "type": "boolean" },
+        "community_recommendation_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "community_recommendation_unexpired": { "type": "boolean" },
+        "intends_to_reside_in_community": { "type": "boolean" },
+        "graduate_exemption_claimed": { "type": "boolean" },
+        "work_experience_hours_past_3_years": { "type": "number", "minimum": 0 },
+        "work_experience_months_past_3_years": { "type": "number", "minimum": 0 },
+        "work_experience_paid": { "type": "boolean" },
+        "work_experience_not_self_employed": { "type": "boolean" },
+        "work_experience_main_duties_met": { "type": "boolean" },
+        "work_experience_noc_teer": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "work_experience_same_noc_5digit": { "type": "boolean" },
+        "work_experience_healthcare_exception": { "type": "boolean" },
+        "grad_public_institution_in_community": { "type": "boolean" },
+        "grad_full_time_entire_program": { "type": "boolean" },
+        "grad_months_since_graduation": { "type": "number", "minimum": 0 },
+        "grad_language_study_over_half": { "type": "boolean" },
+        "grad_distance_learning_over_half": { "type": "boolean" },
+        "grad_return_scholarship_required": { "type": "boolean" },
+        "grad_program_type": { "type": "string", "enum": ["two_years_plus", "masters_or_doctoral"] },
+        "grad_months_in_community_last_24": { "type": "number", "minimum": 0 },
+        "grad_in_community_full_length": { "type": "boolean" },
+        "language_test_approved": { "type": "boolean" },
+        "language_test_less_than_two_years": { "type": "boolean" },
+        "language_clb_minimum": { "type": "integer", "minimum": 0, "maximum": 12 },
+        "education_type": { "type": "string", "enum": ["canadian_credential", "foreign_eca"] },
+        "education_credential_valid": { "type": "boolean" },
+        "eca_less_than_five_years": { "type": "boolean" },
+        "eca_designated_body": { "type": "boolean" },
+        "working_in_canada_valid_work_permit": { "type": "boolean" },
+        "family_size": { "type": "integer", "minimum": 1 },
+        "settlement_funds_cad": { "type": "number", "minimum": 0 }
+      }
+    },
+    "employer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "designated": { "type": "boolean" },
+        "in_participating_community": { "type": "boolean" }
+      }
+    },
+    "job_offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "genuine": { "type": "boolean" },
+        "in_priority_sector_or_occupation": { "type": "boolean" },
+        "full_time": { "type": "boolean" },
+        "non_seasonal": { "type": "boolean" },
+        "noc_teer": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    }
+  }
+}

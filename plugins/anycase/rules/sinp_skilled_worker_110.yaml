@@ -7,11 +7,15 @@ status: ACTIVE
 program_id: SINP_SKILLED_WORKER_110
 stream_id: INTERNATIONAL_SKILLED_WORKER
 effective_date: '2026-01-02'
-source_edition: SINP International Skilled Worker eligibility page archived 2026-09-02.
-  Grid maximum 110. Apply threshold 60.
+source_edition: 'SINP International Skilled Worker eligibility & sector-cap intake
+  rules verified 2026-12-08. Grid maximum 110. Apply threshold 60. Regular OID/EE
+  EOI draws paused; sector-based capped intake active (50% Priority sectors; 25% Capped
+  sectors: Accommodation & Food Services 15%, Trucking 5%, Retail Trade 5% during
+  scheduled intake windows for TFWs with <=6 months work permit validity).'
 source_url: https://www.saskatchewan.ca/residents/moving-to-saskatchewan/live-in-saskatchewan/by-immigrating/saskatchewan-immigrant-nominee-program/browse-sinp-programs/applicants-international-skilled-workers/assess-your-eligibility
 decision_scope: 'Deterministic eligibility prescreen for SINP International Skilled
-  Worker: Employment Offer, Occupation In-Demand, and Saskatchewan Express Entry.
+  Worker: Employment Offer (with sector-based capped intake gate), Occupation In-Demand
+  (regular EOI draws paused), and Saskatchewan Express Entry (regular EOI draws paused).
   AnyScore owns the 110-point arithmetic. This file compares a caller-supplied total
   with 60.'
 sources:
@@ -48,9 +52,9 @@ schema:
         (FSW, CEC, or FSTP) has its language floor met. CLB 7 is not assumed.
       holds_saskatchewan_licence: boolean; Saskatchewan licence when the occupation
         is regulated
-      saskatchewan_licensing_eligibility_proven: boolean; Employment Offer only,
-        verified regulatory-body proof of eligibility to be licensed for the
-        intended occupation, not merely an application or self-attestation
+      saskatchewan_licensing_eligibility_proven: boolean; Employment Offer only, verified
+        regulatory-body proof of eligibility to be licensed for the intended occupation,
+        not merely an application or self-attestation
       settlement_funds_cad: number; available settlement funds
       settlement_funds_required_cad: number; officer-supplied funds requirement. LICO
         dollars are not embedded.
@@ -59,6 +63,11 @@ schema:
       assessed_grid_points: number; points AnyScore already assessed on the 110-point
         grid
       intends_to_reside_in_saskatchewan: boolean
+      has_targeted_eoi_invitation: boolean; for Occupation In-Demand or Saskatchewan
+        Express Entry, true only if the candidate holds an active targeted/priority-sector
+        EOI invitation (regular OID/EE EOI draws are paused)
+      work_permit_remaining_months: number; months remaining on current work permit
+        (capped sectors require <= 6 months remaining)
     job_offer:
       noc_teer: integer 0-5; intended occupation TEER
       noc_2021_code: five-digit NOC 2021 string kept as evidence. Not matched to a
@@ -69,6 +78,10 @@ schema:
       is_full_time: boolean; the Saskatchewan offer is full-time
       is_eligible_in_demand_occupation: boolean; occupation is on the current in-demand
         list. The list is not embedded.
+      sector_intake_tier: priority_50 | uncapped_25 | capped_accomm_food_15 | capped_trucking_5
+        | capped_retail_5
+      capped_sector_intake_window_open: boolean; true when the scheduled Employer
+        Position Assessment (EPA) intake window for the capped sector is open
 minimums:
   note: Documentation only. The engine evaluates the rules, not this block.
   eligible_teer:
@@ -165,11 +178,12 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Refugee-claim status is missing or is not
     one of the published values.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_oid_page.html"
-    source_id: "sinp_isw_oid_page"
-    source_file: "85c02dbe0f0ec50152589bedfca6bae9a7aab800ec365ff63881ced338a2f637"
-    section: ""
-    verbatim_excerpt: "Refugee claimants in Canada who are claiming refugee status from the Government of Canada are not eligible to apply."
+    evidence_unit_id: sinp:sinp_isw_oid:full_document_body
+    source_file: e1bf7b2c0b0ad656355a0b7b0c9aa3884d87def6f5ea7df9faf4d3af640bf412
+    section: ''
+    source_id: sinp_isw_oid
+    verbatim_excerpt: Refugee claimants in Canada who are claiming refugee status
+      from the Government of Canada are not eligible to apply.
 - id: sinp_noc_teer
   category: occupation
   severity: CRITICAL_REDLINE
@@ -182,11 +196,12 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Intended-occupation TEER or NOC 2021 code
     cannot be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_employment_offer_page.html"
-    source_id: "sinp_isw_employment_offer_page"
-    source_file: "c3986bcc1664118a51bc6b57998c7ff04e0a477dfc0600d54402226ae7a0b3f2"
-    section: ""
-    verbatim_excerpt: "<p>You must have a letter of offer for full-time, permanent job from a Saskatchewan employer in a NOC TEER level \"0\", \"1\", \"2\" or \"3\" occupation."
+    evidence_unit_id: sinp:sinp_isw_employment_offer:full_document_body
+    source_file: c73ed7a006bf4d47c81889ab0c1a92a6b4b99d1edf47f931fad91d9b515819bd
+    section: ''
+    source_id: sinp_isw_employment_offer
+    verbatim_excerpt: <p>You must have a letter of offer for full-time, permanent
+      job from a Saskatchewan employer in a NOC TEER level "0", "1", "2" or "3" occupation.
 - id: sinp_work_experience
   category: experience
   severity: CRITICAL_REDLINE
@@ -201,11 +216,13 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Related full-time skilled work in the past
     10 years cannot be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_oid_page.html"
-    source_id: "sinp_isw_oid_page"
-    source_file: "85c02dbe0f0ec50152589bedfca6bae9a7aab800ec365ff63881ced338a2f637"
-    section: ""
-    verbatim_excerpt: "You must have a minimum of one year of full-time (minimum 30 hours per week) paid work experience in a skilled occupation over the past 10 years related to your field of education."
+    evidence_unit_id: sinp:sinp_isw_oid:full_document_body
+    source_file: e1bf7b2c0b0ad656355a0b7b0c9aa3884d87def6f5ea7df9faf4d3af640bf412
+    section: ''
+    source_id: sinp_isw_oid
+    verbatim_excerpt: You must have a minimum of one year of full-time (minimum 30
+      hours per week) paid work experience in a skilled occupation over the past 10
+      years related to your field of education.
 - id: sinp_education
   category: education
   severity: CRITICAL_REDLINE
@@ -219,11 +236,12 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Education credential is missing or has not
     been resolved to a published credential level.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_oid_page.html"
-    source_id: "sinp_isw_oid_page"
-    source_file: "85c02dbe0f0ec50152589bedfca6bae9a7aab800ec365ff63881ced338a2f637"
-    section: ""
-    verbatim_excerpt: "Have completed post-secondary education, training or apprenticeship that's comparable to that in Canada."
+    evidence_unit_id: sinp:sinp_isw_oid:full_document_body
+    source_file: e1bf7b2c0b0ad656355a0b7b0c9aa3884d87def6f5ea7df9faf4d3af640bf412
+    section: ''
+    source_id: sinp_isw_oid
+    verbatim_excerpt: Have completed post-secondary education, training or apprenticeship
+      that's comparable to that in Canada.
 - id: sinp_language
   category: language
   severity: CRITICAL_REDLINE
@@ -245,11 +263,12 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Test age, lowest CLB, or the Express Entry
     language flag cannot be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_employment_offer_page.html"
-    source_id: "sinp_isw_employment_offer_page"
-    source_file: "c3986bcc1664118a51bc6b57998c7ff04e0a477dfc0600d54402226ae7a0b3f2"
-    section: ""
-    verbatim_excerpt: "Have a language score of at least Canadian Language Benchmark (CLB) 4."
+    evidence_unit_id: sinp:sinp_isw_employment_offer:full_document_body
+    source_file: c73ed7a006bf4d47c81889ab0c1a92a6b4b99d1edf47f931fad91d9b515819bd
+    section: ''
+    source_id: sinp_isw_employment_offer
+    verbatim_excerpt: Have a language score of at least Canadian Language Benchmark
+      (CLB) 4.
 - id: sinp_licensure
   category: licensing
   severity: CRITICAL_REDLINE
@@ -269,11 +288,13 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Regulated-occupation status, route, licence
     or Employment Offer regulatory proof of eligibility to be licensed cannot be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_employment_offer_page.html"
-    source_id: "sinp_isw_employment_offer_page"
-    source_file: "c3986bcc1664118a51bc6b57998c7ff04e0a477dfc0600d54402226ae7a0b3f2"
-    section: ""
-    verbatim_excerpt: "If you are planning to work a job that is regulated in Saskatchewan and requires a certification or licensing in Saskatchewan, you must obtain proof of eligibility to be licensed. Submit this proof with your SINP application."
+    evidence_unit_id: sinp:sinp_isw_employment_offer:full_document_body
+    source_file: c73ed7a006bf4d47c81889ab0c1a92a6b4b99d1edf47f931fad91d9b515819bd
+    section: ''
+    source_id: sinp_isw_employment_offer
+    verbatim_excerpt: If you are planning to work a job that is regulated in Saskatchewan
+      and requires a certification or licensing in Saskatchewan, you must obtain proof
+      of eligibility to be licensed. Submit this proof with your SINP application.
 - id: sinp_settlement_funds
   category: funds
   severity: CRITICAL_REDLINE
@@ -293,11 +314,11 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Settlement funds or the required amount cannot
     be verified for Occupation In-Demand or Saskatchewan Express Entry.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_oid_page.html"
-    source_id: "sinp_isw_oid_page"
-    source_file: "85c02dbe0f0ec50152589bedfca6bae9a7aab800ec365ff63881ced338a2f637"
-    section: ""
-    verbatim_excerpt: "Have proof of settlement funds and a settlement plan"
+    evidence_unit_id: sinp:sinp_isw_oid:full_document_body
+    source_file: e1bf7b2c0b0ad656355a0b7b0c9aa3884d87def6f5ea7df9faf4d3af640bf412
+    section: ''
+    source_id: sinp_isw_oid
+    verbatim_excerpt: Have proof of settlement funds and a settlement plan
 - id: sinp_pathway
   category: pathway
   severity: CRITICAL_REDLINE
@@ -328,11 +349,12 @@ rules:
     full-time offer, in-demand occupation, Express Entry profile, or Job Seeker code
     cannot be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_employment_offer_page.html"
-    source_id: "sinp_isw_employment_offer_page"
-    source_file: "c3986bcc1664118a51bc6b57998c7ff04e0a477dfc0600d54402226ae7a0b3f2"
-    section: ""
-    verbatim_excerpt: "Have an offer for an eligible permanent, full-time job in Saskatchewan. You will need a valid Employer Position Assessment when applying for the SINP."
+    evidence_unit_id: sinp:sinp_isw_employment_offer:full_document_body
+    source_file: c73ed7a006bf4d47c81889ab0c1a92a6b4b99d1edf47f931fad91d9b515819bd
+    section: ''
+    source_id: sinp_isw_employment_offer
+    verbatim_excerpt: Have an offer for an eligible permanent, full-time job in Saskatchewan.
+      You will need a valid Employer Position Assessment when applying for the SINP.
 - id: sinp_points_floor
   category: pathway
   severity: CRITICAL_REDLINE
@@ -344,11 +366,11 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Assessed 110-point grid total is missing.
     AnyScore computes that number.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_oid_page.html"
-    source_id: "sinp_isw_oid_page"
-    source_file: "85c02dbe0f0ec50152589bedfca6bae9a7aab800ec365ff63881ced338a2f637"
-    section: ""
-    verbatim_excerpt: "You must score a minimum of 60 points out of 110 points"
+    evidence_unit_id: sinp:sinp_isw_oid:full_document_body
+    source_file: e1bf7b2c0b0ad656355a0b7b0c9aa3884d87def6f5ea7df9faf4d3af640bf412
+    section: ''
+    source_id: sinp_isw_oid
+    verbatim_excerpt: You must score a minimum of 60 points out of 110 points
 - id: sinp_intent_to_reside
   category: pathway
   severity: CRITICAL_REDLINE
@@ -360,8 +382,42 @@ rules:
   missing_or_unverified: 'NEEDS_REVIEW: Intention to reside in Saskatchewan cannot
     be verified.'
   evidence_anchor:
-    evidence_unit_id: "bc.sinp_isw_employment_offer_page.html"
-    source_id: "sinp_isw_employment_offer_page"
-    source_file: "c3986bcc1664118a51bc6b57998c7ff04e0a477dfc0600d54402226ae7a0b3f2"
-    section: ""
-    verbatim_excerpt: "Intend to reside in Saskatchewan as a permanent resident."
+    evidence_unit_id: sinp:sinp_isw_employment_offer:full_document_body
+    source_file: c73ed7a006bf4d47c81889ab0c1a92a6b4b99d1edf47f931fad91d9b515819bd
+    section: ''
+    source_id: sinp_isw_employment_offer
+    verbatim_excerpt: Intend to reside in Saskatchewan as a permanent resident.
+- id: sinp_intake_sector_cap
+  category: pathway
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.stream
+  conditional_required_fields:
+    when: candidate.stream in ['occupation_in_demand', 'saskatchewan_express_entry']
+    fields:
+    - candidate.has_targeted_eoi_invitation
+  pass_if: (candidate.stream in ['occupation_in_demand', 'saskatchewan_express_entry']
+    && candidate.has_targeted_eoi_invitation == true) || (candidate.stream == 'employment_offer'
+    && (job_offer.sector_intake_tier in ['priority_50', 'uncapped_25'] || (job_offer.sector_intake_tier
+    in ['capped_accomm_food_15', 'capped_trucking_5', 'capped_retail_5'] && job_offer.capped_sector_intake_window_open
+    == true && candidate.work_permit_remaining_months != null && candidate.work_permit_remaining_months
+    <= 6)))
+  fail_if: (candidate.stream in ['occupation_in_demand', 'saskatchewan_express_entry']
+    && candidate.has_targeted_eoi_invitation == false) || (candidate.stream == 'employment_offer'
+    && job_offer.sector_intake_tier in ['capped_accomm_food_15', 'capped_trucking_5',
+    'capped_retail_5'] && (job_offer.capped_sector_intake_window_open == false ||
+    (candidate.work_permit_remaining_months != null && candidate.work_permit_remaining_months
+    > 6)))
+  missing_or_unverified: 'NEEDS_REVIEW: Regular Occupation In-Demand and Saskatchewan
+    Express Entry EOI draws are paused (verify targeted invitation); Employment Offer
+    must verify sector intake tier (50% Priority, 25% Uncapped, or 25% Capped: Accomm/Food
+    15%, Trucking 5%, Retail 5% with open intake window and <=6 months work permit
+    remaining).'
+  evidence_anchor:
+    evidence_unit_id: sinp:sinp_isw_occ_restrictions:full_document_body
+    source_file: 5427296f8bcdc34015e7c2261d1c583843c6d0ab2c991c42307ecd1b67b47b0e
+    section: Sector-based intake caps and EOI pauses
+    source_id: sinp_isw_occ_restrictions
+    verbatim_excerpt: 15 per cent (714 nominations) allocated to Food Service and
+      Accommodation

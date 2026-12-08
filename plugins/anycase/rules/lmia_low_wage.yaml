@@ -119,10 +119,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Guaranteed weekly hours must be verified against the employment offer; missing or unverified hours cannot determine this criterion."
     interpretation: "Only the verified full-time minimum is assessed. Passing this criterion does not clear other requirements or constitute an LMIA decision."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Program requirements, full-time position"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "a full-time position, which means that it has to be for a minimum of 30 hours of work per week"
 
   - id: lmia_employer_ineligibility
@@ -138,11 +138,11 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Employer standing cannot be established."
     interpretation: "Regulatory authority: Service Canada cannot process LMIA applications from employers who regularly offer sex-industry services, who are on the IRCC ineligibility list (non-compliance finding, inspection ban), or who are in default of an administrative monetary penalty."
     evidence_anchor:
-      evidence_unit_id: "lmia_employer_eligibility.refusal.full_page_projection"
-      source_file: "fc35450d1116b8d7af81a586dade27a56b073892f4ebd9a5f88ab55ce448da60"
+      evidence_unit_id: "lmia_refusal_to_process.full_document_body"
+      source_file: "5dfc114f2c4e7737f3b9a08b937f4ad045e331506262c7f728a0f081eb1b971f"
       section: "Regulatory authority and ineligibility"
-      source_id: "lmia_eligibility_refusal_20261004"
-      verbatim_excerpt: "We do not have the authority to process applications from ineligible employers for the Temporary Foreign Worker Program who:</p>\r\n<ul>\r\n  <li>regularly offer services in the sex industry (striptease, erotic dance, escort services or erotic massage)</li>\r\n  <li>are on the <a href=\"/en/immigration-refugees-citizenship/services/work-canada/employers-non-compliant.html\">Immigration, Refugees and Citizenship Canada ineligibility list</a> which includes employers who:\r\n    <ul>\r\n      <li>have been found non-compliant as result of an employer compliance review</li>\r\n      <li>have been banned from the Temporary Foreign Worker Program because non-compliance was discovered during an inspection</li>\r\n      <li>are in default of payment of an administrative monetary penalty"
+      source_id: "lmia_refusal_to_process"
+      verbatim_excerpt: "We do not have the authority to process applications from ineligible employers for the Temporary Foreign Worker Program (TFW Program) who:"
 
   - id: lmia_recent_revocation_refusal
     category: employer
@@ -154,10 +154,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: An LMIA was revoked in the past 2 years (or revocation history is unknown). Service Canada may refuse to process the application; this is discretionary and cannot be decided automatically."
     interpretation: "Ministerial instruction: Service Canada may refuse to process an application for any position if the employer had an application revoked in the past 2 years for providing false, misleading or inaccurate information. The source says 'may', so a revocation is routed to review, never to an automatic FAIL."
     evidence_anchor:
-      evidence_unit_id: "lmia_employer_eligibility.refusal.full_page_projection"
-      source_file: "fc35450d1116b8d7af81a586dade27a56b073892f4ebd9a5f88ab55ce448da60"
+      evidence_unit_id: "lmia_refusal_to_process.full_document_body"
+      source_file: "5dfc114f2c4e7737f3b9a08b937f4ad045e331506262c7f728a0f081eb1b971f"
       section: "Previous revocation"
-      source_id: "lmia_eligibility_refusal_20261004"
+      source_id: "lmia_refusal_to_process"
       verbatim_excerpt: "We may refuse to process your LMIA application for any position if you have had an application revoked in the past 2 years for having provided false, misleading or inaccurate information"
 
   - id: lmia_low_wage_threshold_gate
@@ -172,10 +172,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Offered wage, province or assessment_date is missing, or the LMIA was received before 2026-07-17 when a different threshold table applied (not modelled)."
     interpretation: "For LMIAs received as of 2026-07-17 an offered wage below the provincial or territorial hourly wage threshold (median wage + 20%) must be applied for under the low-wage stream; a wage at or above it belongs to the high-wage stream. The table shipped here is the 2026-07-17 column only; earlier LMIAs are routed to review."
     evidence_anchor:
-      evidence_unit_id: "wage-thresholds.html.full_page_projection"
-      source_file: "342c5e7cb7b100c3c7cd8abc2cb825569350c8e34c6788d3fc2dcd6d4f19c8a2"
+      evidence_unit_id: "lmia_wage_thresholds.full_document_body"
+      source_file: "73b93519c62c9b02fe845be49b025a50e2984f68ff7fe8d6680b1dcce969aebe"
       section: "Hourly wage threshold by province or territory"
-      source_id: "wage-thresholds"
+      source_id: "lmia_wage_thresholds"
       verbatim_excerpt: "If the <a href=\"#offeredwage\">offered wage</a> is:</p>\r\n<ul>\r\n  <li><strong>at or above</strong> the provincial or territorial hourly wage threshold, you must apply under the <a href=\"/en/employment-social-development/services/foreign-workers/median-wage/high.html\">stream for high-wage positions</a> and <a href=\"/en/employment-social-development/services/foreign-workers/median-wage/high/requirements.html\">meet the program requirements</a> of this stream</li>\r\n  <li><strong>below</strong> the provincial or territorial hourly wage threshold, you must apply under the <a href=\"/en/employment-social-development/services/foreign-workers/median-wage/low.html\">stream for low-wage positions</a> and <a href=\"/en/employment-social-development/services/foreign-workers/median-wage/low/requirements.html\">meet the program requirements</a> of this stream</li>\r\n</ul>\r\n<div class=\"well well-sm\">\r\n  <p><strong>Important:</strong> Offering a higher wage to temporary foreign workers isn’t sufficient to qualify under the stream for high-wage positions. Wages offered to temporary foreign workers should be similar to wages paid to Canadians and permanent residents hired for the same job and work location, and with similar skills and years of experience. Adjusting the offered wage to fit a specific program stream or to avoid a program requirement could lead to a negative LMIA decision.</p>\r\n</div>\r\n<table id=\"table1\" class=\"table table-bordered table-responsive text-right\">\r\n  <caption>\r\n  Hourly wage threshold by province or territory\r\n  </caption>\r\n  <thead>\r\n    <tr>\r\n      <th scope=\"col\"> Province/territory </th>\r\n      <th scope=\"col\"> For LMIAs received between June 27, 2025, and July 16, 2026 </th>\r\n      <th scope=\"col\"> For LMIAs received as of July 17, 2026 </th>\r\n    </tr>\r\n  </thead>\r\n  <tbody>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Alberta </th>\r\n      <td> $36.00 </td>\r\n      <td> $37.50</td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> British Columbia </th>\r\n      <td> $36.60</td>\r\n      <td> $38.40</td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Manitoba </th>\r\n      <td> $30.16 </td>\r\n      <td> $31.33 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> New Brunswick </th>\r\n      <td> $30.00 </td>\r\n      <td> $31.73 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Newfoundland and Labrador </th>\r\n      <td> $32.40 </td>\r\n      <td> $33.60 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Northwest Territories </th>\r\n      <td> $48.00 </td>\r\n      <td> $48.00 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Nova Scotia </th>\r\n      <td> $30.00 </td>\r\n      <td> $31.96 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Nunavut </th>\r\n      <td> $42.00 </td>\r\n      <td> $45.00 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Ontario </th>\r\n      <td> $36.00 </td>\r\n      <td> $36.92 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Prince Edward Island </th>\r\n      <td> $30.00 </td>\r\n      <td> $31.20 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Quebec </th>\r\n      <td> $34.62 </td>\r\n      <td> $36.00 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Saskatchewan </th>\r\n      <td> $33.60 </td>\r\n      <td> $34.62 </td>\r\n    </tr>\r\n    <tr>\r\n      <th class=\"text-left\" scope=\"row\"> Yukon </th>\r\n      <td> $44.40 </td>\r\n      <td> $45.60"
 
   - id: lmia_cma_unemployment_refusal_gate
@@ -185,16 +185,16 @@ rules:
     required_fields:
       - job_offer.work_location.postal_code
       - job_offer.work_location.is_in_cma
-    pass_if: "job_offer.work_location.is_in_cma == false || sector.naics_code in ['23', '311', '622', '623'] || sector.is_primary_agriculture == true || sector.is_caregiver_eligible_noc == true || sector.is_short_duration_120_days == true || employer.supports_pr_only == true || (assessment_date >= '2026-10-09' && assessment_date <= '2027-01-07' && job_offer.work_location.cma_unemployment_rate != null && job_offer.work_location.cma_unemployment_rate < 6.0)"
-    fail_if: "job_offer.work_location.is_in_cma == true && assessment_date >= '2026-10-09' && assessment_date <= '2027-01-07' && job_offer.work_location.cma_unemployment_rate != null && job_offer.work_location.cma_unemployment_rate >= 6.0 && !(sector.naics_code in ['23', '311', '622', '623'] || sector.is_primary_agriculture == true || sector.is_caregiver_eligible_noc == true || sector.is_short_duration_120_days == true || employer.supports_pr_only == true)"
+    pass_if: "job_offer.work_location.is_in_cma == false || sector.naics_code in ['23', '311', '622', '623'] || sector.is_primary_agriculture == true || sector.is_caregiver_eligible_noc == true || (assessment_date >= '2026-11-06' && job_offer.noc_2021_code == '42202') || sector.is_short_duration_120_days == true || employer.supports_pr_only == true || (assessment_date >= '2026-10-09' && assessment_date <= '2027-01-07' && job_offer.work_location.cma_unemployment_rate != null && job_offer.work_location.cma_unemployment_rate < 6.0)"
+    fail_if: "job_offer.work_location.is_in_cma == true && assessment_date >= '2026-10-09' && assessment_date <= '2027-01-07' && job_offer.work_location.cma_unemployment_rate != null && job_offer.work_location.cma_unemployment_rate >= 6.0 && !(sector.naics_code in ['23', '311', '622', '623'] || sector.is_primary_agriculture == true || sector.is_caregiver_eligible_noc == true || (assessment_date >= '2026-11-06' && job_offer.noc_2021_code == '42202') || sector.is_short_duration_120_days == true || employer.supports_pr_only == true)"
     missing_or_unverified: "NEEDS_REVIEW: Postal code CMA classification, the CMA unemployment rate, or an assessment_date inside the modelled quarterly window (2026-10-09 to 2027-01-07) is missing or unverified. The rate table is updated every 3 months (next update 2027-01-08)."
-    interpretation: "Under ministerial instructions (applications submitted as of 2024-09-26), Service Canada does not process a low-wage LMIA whose work location is in a CMA with an unemployment rate of 6% or higher at the time of submission. Exempt: primary agriculture, NAICS 23 construction, NAICS 311 food manufacturing, NAICS 622 hospitals, NAICS 623 nursing and residential care, the listed in-home caregiver NOCs (Quebec CMAs additionally need a physician's note), positions supporting permanent residency only, and short-duration positions of generally 120 days or less. Census agglomerations (not CMAs) are not affected. Rates come from rules/lmia_refusal_matrix.json (Statistics Canada LFS table published 2026-10-09)."
+    interpretation: "Under ministerial instructions (applications submitted as of 2024-09-26), Service Canada does not process a low-wage LMIA whose work location is in a CMA with an unemployment rate of 6% or higher at the time of submission. Exempt: primary agriculture, NAICS 23 construction, NAICS 311 food manufacturing, NAICS 622 hospitals, NAICS 623 nursing and residential care, the listed in-home caregiver NOCs (Quebec CMAs additionally need a physician's note), NOC 42202 early childhood educators and assistants (exempt effective 2026-11-06; 20% cap, up to 2 years duration), positions supporting permanent residency only, and short-duration positions of generally 120 days or less. Census agglomerations (not CMAs) are not affected. Rates come from rules/lmia_refusal_matrix.json (Statistics Canada LFS table published 2026-10-09)."
     evidence_anchor:
       evidence_unit_id: "lmia_refusal_to_process.full_document_body"
-      source_file: "13a5b91518da2d0e87e552c6d34d047b1a368c083c4a0bea28d29910dd41e155"
+      source_file: "5dfc114f2c4e7737f3b9a08b937f4ad045e331506262c7f728a0f081eb1b971f"
       section: "Low-wage positions in CMAs with an unemployment rate of 6% or higher"
       source_id: "lmia_refusal_to_process"
-      verbatim_excerpt: "Low-wage positions in CMAs with an unemployment rate of 6% or higher</h3>\r\n<p>Certain LMIA applications submitted as of September 26, 2024, won't be processed. Those with:</p>\r\n<ul>\r\n  <li>a wage below the <a href=\"/en/employment-social-development/services/foreign-workers/median-wage.html\">provincial or territorial wage threshold</a>, and </li>\r\n  <li>a work location in a CMA with an unemployment rate of 6% or higher at the time of LMIA submission</li>\r\n</ul>\r\n<details>\r\n  <summary>\r\n    <h4>LMIA applications exempted from this refusal to process measure</h4>\r\n  </summary>\r\n  <p>Applications submitted to fill certain occupations in the following sectors and subsectors will continue to be eligible for processing:</p>\r\n  <ul>\r\n    <li>occupations under <a href=\"/en/employment-social-development/services/foreign-workers/agricultural.html\">primary agriculture</a></li>\r\n    <li>NAICS 23 – Positions in construction</li>\r\n    <li>NAICS 311 – Positions in food manufacturing</li>\r\n    <li>NAICS 622 – Positions in hospitals</li>\r\n    <li>NAICS 623 – Positions in nursing and residential care facilities</li>\r\n    <li>specific in-home caregiver positions in a private household under*:\r\n      <ul>\r\n        <li>NOC 31301 – Registered nurse or registered psychiatric nurse</li>\r\n        <li>NOC 32101 – Licensed practical nurse</li>\r\n        <li>NOC 44100 – Home childcare providers</li>\r\n        <li>NOC 44101 – Attendant for persons with disabilities, home support worker, live-in caregiver, personal care attendant<br>\r\n          *applications submitted for in-home caregiver positions in CMAs in Quebec will continue to be eligible if the position is requested to:\r\n          <ul>\r\n            <li>provide care for a person with medical needs, or </li>\r\n            <li>provide care for a person for a child in the custody of a person who can't care for them due to medical reasons </li>\r\n            <li>in both cases, the employer will have to provide a physician's note attesting to the state of health of the person with medical needs, to benefit from the exemption </li>\r\n          </ul>\r\n        </li>\r\n      </ul>\r\n    </li>\r\n    <li>positions in support of permanent residency only (no application for work permit)"
+      verbatim_excerpt: "</li><li>NOC 42202 – Early childhood educators and assistants (effective November 6, 2026)</li>"
 
   - id: lmia_lw_montreal_laval_temporary_refusal
     category: geographic_labour_market
@@ -227,7 +227,7 @@ rules:
     interpretation: "Service Canada will not process an LMIA for an in-home caregiver position in a private household (NAICS 814, NOC 31301, 32101, 44100 or 44101) that is advertised with a live-in requirement, unless an exception applies: a physician's note or Schedule H (EMP5600) for high medical needs clients, or a written exceptional-circumstances rationale."
     evidence_anchor:
       evidence_unit_id: "lmia_refusal_to_process.full_document_body"
-      source_file: "13a5b91518da2d0e87e552c6d34d047b1a368c083c4a0bea28d29910dd41e155"
+      source_file: "5dfc114f2c4e7737f3b9a08b937f4ad045e331506262c7f728a0f081eb1b971f"
       section: "In-home caregiver positions with live-in requirements"
       source_id: "lmia_refusal_to_process"
       verbatim_excerpt: "In-home caregiver positions, where there is a live-in requirement, that:</p>\r\n<ul>\r\n  <li>are classified under the NAICS as a <a href=\"https://www23.statcan.gc.ca/imdb/p3VD.pl?CLV=2&amp;CPV=814&amp;CST=27012022&amp;CVD=1369848&amp;Function=getVD&amp;MLV=5&amp;TVD=1369825\" rel=\"external\">Private household (NAICS 814)</a></li>\r\n  <li>are classified under the NOC codes 31301, 32101, 44100 or 44101</li>\r\n  <li>have been advertised and indicated on the LMIA application as being sought to fill positions, where there is a live-in requirement</li>\r\n</ul>\r\n<details>\r\n  <summary>\r\n    <h4>Exceptions to this refusal to process for in-home caregiver positions</h4>\r\n  </summary>\r\n  <h5>High medical needs clients</h5>\r\n  <p>If you are seeking to hire an in-home caregiver with a mandatory live-in requirement for high medical needs clients (for example, people with disabilities, seniors, individuals with chronic or terminal illnesses), you must submit either:</p>\r\n  <ul>\r\n    <li>a physician’s note certifying both the medical condition and the need for live-in care</li>\r\n    <li><a href=\"https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5600\">Schedule H – Medical disability, chronic or terminal illness certificate (EMP5600)"
@@ -245,10 +245,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Workforce counts, sector exemption flags, or work-location status are missing, or the cap is exceeded for a work location outside a CMA in a province whose rural temporary measures (retained proportion and/or 15% cap, 2026-04-01 to 2027-03-31) may apply and are not modelled."
     interpretation: "Cap on low-wage TFW positions per work location: 10% of the workforce (20% for NAICS 23, 311, 622, 623 and the listed in-home caregiver NOCs). Employers with fewer than 10 employees use a workforce size of 10, i.e. at most 1 low-wage TFW (10% cap) or 2 (20% cap); part-time employees count 0.5. No cap: on-farm primary agriculture, healthcare-institution caregiving (NAICS 62, NOC 31301/32101/33102), positions supporting permanent residency only, short-duration positions of generally 120 days or less, and seasonal-industry positions of 270 days or less. Rural employers outside CMAs in participating provinces may qualify for temporary measures (retained proportion and/or a 15% cap); AB, NU and ON do not participate, PE, SK and YT were still to be determined, so an exceeded cap outside a CMA elsewhere is routed to review until 2027-03-31."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Cap on the proportion of low-wage positions"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "There's a 10% cap on the proportion of temporary foreign workers that you can hire in low-wage positions at a specific work location. The cap is to ensure that Canadians or permanent residents are considered first for available jobs.</p>\r\n  <p>Any LMIA applications submitted that go above this cap may not be processed. For more information, visit <a href=\"/en/employment-social-development/services/foreign-workers/refusal.html\">Refusal to process an LMIA application</a>.</p>\r\n  <h3>Variation: Sectors, subsectors and occupations subject to a 20% cap</h3>\r\n  <p>For the following sectors, subsectors and occupations, the cap on the proportion of temporary foreign workers in low-wage positions that you can hire is 20%.</p>\r\n  <p>The classification code for the sectors is determined by the <a href=\"https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&amp;TVD=1369825\">North American Industry Classification System (NAICS) Canada</a>.</p>\r\n  <ul>\r\n    <li>NAICS 23 – Positions in construction</li>\r\n    <li>NAICS 311 – Positions in food manufacturing</li>\r\n    <li>NAICS 622 – Positions in hospitals</li>\r\n    <li>NAICS 623 – Positions in nursing and residential care facilities </li>\r\n    <li>specific in-home caregiver positions in a private household under:\r\n      <ul>\r\n        <li>NOC 31301 – Registered nurse or registered psychiatric nurse</li>\r\n        <li>NOC 32101 – Licensed practical nurse</li>\r\n        <li>NOC 44100 – Home childcare providers</li>\r\n        <li>NOC 44101 – Attendant for persons with disabilities, home support worker, live-in caregiver, personal care attendant</li>\r\n        <li>ESDC and IRCC are evaluating the impact of the inclusion in future measures</li>\r\n      </ul>\r\n    </li>\r\n  </ul>\r\n  <h4>Variation: Employers with fewer than 10 employees at a given work location <span class=\"label label-info\">Updated: August 18, 2026</span></h4>\r\n  <p>Employers, including private household employers, with a total workforce size of fewer than 10 employees at a given work location must complete the \"Cap for low-wage positions\" section of the LMIA application form.</p>\r\n  <p>For the purpose of calculating the cap, the total workforce size at a given work location includes:</p>\r\n  <ul>\r\n    <li>all full-time and part-time employees working at the work location, including Canadians, permanent residents, temporary foreign workers employed through the LMIA process, workers holding other types of work permits, and employees who are on leave but expected to return\r\n      <ul>\r\n        <li>A full-time employee is a worker who works, on average, 30 or more hours per week.</li>\r\n        <li>A part-time employee is a worker who works, on average, less than 30 hours per week. Each part-time employee is counted 0.5 of an employee for the purpose of the cap.</li>\r\n      </ul>\r\n    </li>\r\n    <li>vacant positions for new temporary foreign workers requested on the LMIA application</li>\r\n    <li>temporary foreign workers on previously approved LMIAs who have yet to start their employment</li>\r\n  </ul>\r\n  <p>Under this variation, the cap calculation formula uses a workforce size of 10 employees. As a result, employers may employ a maximum of:</p>\r\n  <ul>\r\n    <li>1 temporary foreign worker in a low-wage position if subject to a 10% cap, or</li>\r\n    <li>2 temporary foreign workers in low-wage positions if subject to a 20% cap</li>\r\n  </ul>\r\n  <details>\r\n    <summary>\r\n      <h4>Positions with no cap</h4>\r\n    </summary>\r\n    <p>The following positions don't have any caps on the proportion of low-wage positions:</p>\r\n    <ul>\r\n      <li>on-farm primary agriculture positions such as labourers, workers, managers, and supervisors in farming, livestock, harvesting, nurseries and greenhouses for NOC codes 80020, 80021, 82030, 82031, 84120, 85100, 85101 and 85103 </li>\r\n      <li>caregiving positions for healthcare institutions (NAICS 62) for NOC positions 31301, 32101 and 33102 </li>\r\n      <li>positions in support of permanent residency only (no application for work permit) </li>\r\n      <li>short-duration positions generally of 120 calendar days or less in duration that are:\r\n        <ul>\r\n          <li>truly temporary, meaning for a specific short-term period or singular event where the position won't be filled after the worker leaves the country, or </li>\r\n          <li>highly mobile, meaning part of a workforce that regularly crosses jurisdictional boundaries (for example, provincial or territorial and/or international)\r\n            <ul>\r\n              <li>examples of businesses that could use this exemption include travelling carnival and fair operators, technicians for proprietary equipment repair, one-time projects or events, and events of short durations</li>\r\n              <li>Service Canada will consider requests for this exemption for longer than 120 days on an exceptional basis</li>\r\n            </ul>\r\n          </li>\r\n        </ul>\r\n      </li>\r\n      <li>low-wage positions in seasonal industries that don't go beyond 270 calendar days:"
 
   - id: lmia_duration_ceiling
@@ -262,10 +262,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Employment term or contract duration is missing."
     interpretation: "The low-wage stream allows hiring temporary foreign workers for a maximum of 1 year (365 days); the duration must align with the employer's reasonable employment needs."
     evidence_anchor:
-      evidence_unit_id: "low-wage-overview.html.full_page_projection"
-      source_file: "3aa68d159d12363e5f4462c4eb6980311c290659a9b018fd890738e7b63d8141"
+      evidence_unit_id: "lmia_low_wage_overview.full_document_body"
+      source_file: "be83875417e7936a0998eb8fa7fc81a53df0601f411a91aca1e2833fe458a06a"
       section: "Duration of employment"
-      source_id: "low-wage-overview"
+      source_id: "lmia_low_wage_overview"
       verbatim_excerpt: "The program allows you to hire temporary foreign workers for a maximum of 1 year."
 
   - id: lmia_prevailing_wage
@@ -280,10 +280,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Prevailing wage on Job Bank for occupation/region or offered wage is missing."
     interpretation: "Even in the low-wage stream the employer must pay the prevailing wage: the highest of the median wage on Job Bank and the wage paid to current employees hired for the same job and work location with the same skills and experience."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Wages, working conditions and occupations"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "For the purpose of the Temporary Foreign Worker Program, you must pay the prevailing wage that is defined as the highest of either:</p>\r\n  <ul>\r\n    <li>the median wage on <a href=\"https://www.jobbank.gc.ca/trend-analysis/search-wages\">Job Bank</a></li>\r\n    <li>the wage that is within the wage range that you're paying your current employees hired for the same job and work location, and with the same skills and years of experience"
 
   - id: lmia_recruitment_minimum_duration
@@ -299,10 +299,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Recruitment advertising dates, duration, or 3-month recency window cannot be verified."
     interpretation: "The job advertisement must have occurred in the 3 months before submitting the LMIA application and run for at least 8 consecutive weeks (56 days) within that period. The high-wage stream's 4-week minimum must not be used for this stream."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Job advertisement duration"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "You must ensure that the job advertisement:</p>\r\n    <ul>\r\n      <li>has occurred in the 3 months prior to submitting the LMIA application</li>\r\n      <li>is for a minimum of 8 consecutive weeks within the 3 months prior to submitting an LMIA application"
 
   - id: lmia_recruitment_methods_youth_and_groups
@@ -319,10 +319,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Job Bank was not used (an alternative method needs a written rationale), or youth targeting, the 2 additional methods, or their distinct underrepresented-group targeting cannot be verified."
     interpretation: "Before applying the employer must advertise on Job Bank (an alternative needs a written rationale), demonstrate recruitment efforts that reach youth (ages 15-30), and conduct at least 2 additional methods consistent with the occupation, each targeting a different underrepresented group."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Minimum recruitment requirements"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "You must advertise the position on the Government of Canada's <a href=\"https://www.jobbank.gc.ca/home\">Job Bank</a>. If another website or method is used instead, you must submit a written rationale and explanation.</li>\r\n      <li id=\"youth\">Target youth in recruitment<br>\r\n        You must demonstrate recruitment efforts to reach and encourage youth (ages 15-30) to apply for the job to ensure that they were provided with every opportunity to obtain employment. This can include:\r\n        <ul>\r\n          <li>posting on <a href=\"https://www.jobbank.gc.ca/home\">Job Bank</a> (youth section) and youth job boards</li>\r\n          <li>working with schools or colleges</li>\r\n          <li>participating in youth employment programs, or</li>\r\n          <li>using other platforms popular with youth</li>\r\n        </ul>\r\n      </li>\r\n      <li>Use at least 2 additional recruitment methods<br>\r\n        You must also conduct <strong>at least 2</strong> additional methods of recruitment that are consistent with the occupation (targets an audience that has the appropriate education, professional experience and or skill level required for the occupation). Each of the methods used must target a different underrepresented group, such as:\r\n        <ul>\r\n          <li>vulnerable youth</li>\r\n          <li>Indigenous peoples</li>\r\n          <li>newcomers to Canada</li>\r\n          <li>persons with disabilities, and</li>\r\n          <li>asylum claimants with valid work permits"
 
   - id: lmia_employer_obligations_transport_housing_health
@@ -338,10 +338,10 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Round-trip transportation or affordable housing commitment is missing, or private health insurance is not provided (it is only required in applicable provinces or territories, for periods without provincial coverage)."
     interpretation: "The employer must pay the round-trip transportation costs (not recoverable from the worker), provide or ensure suitable and affordable housing (shelter costs below 30% of before-tax income), and in applicable provinces or territories obtain and pay for private emergency health insurance for any period the worker is not covered by the provincial plan. Missing health insurance is reviewed rather than failed because applicability depends on the province."
     evidence_anchor:
-      evidence_unit_id: "low-wage-requirements.html.full_page_projection"
-      source_file: "d3672019ba968d7fad535f7f91c32ce533d0aeca9b9a447de9a94b3c7131888d"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Transportation, housing and health insurance"
-      source_id: "low-wage-requirements"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "You must pay for the round-trip transportation costs for temporary foreign workers to arrive at their work location in Canada at the beginning of their work period, and to return to their country of residence at the end of their work period.</p>\r\n  <p>If the temporary foreign worker finds a new employer, who was issued a positive LMIA, the new employer is responsible for the transportation costs.</p>\r\n  <p>The transportation costs mustn't be recovered from the temporary foreign workers. </p>\r\n</section>\r\n<section>\r\n  <h2 id=\"h2.16\">Housing</h2>\r\n  <p>You must provide or ensure that suitable and affordable housing is available for the temporary foreign worker you'll employ. </p>\r\n  <p>For the purpose of the Temporary Foreign Worker Program, Canada Mortgage and Housing Corporation definitions are used to determine the suitability and affordability of housing:</p>\r\n  <ul>\r\n    <li>suitable housing: doesn't require any major repairs, according to residents. Major repairs include those to defective plumbing or electrical wiring, or structural repairs to walls, floors or ceilings</li>\r\n    <li>affordable housing: costs less than 30% of the temporary foreign worker's before-tax income. Shelter costs include, rent (or mortgage payment) and any payments for electricity, fuel, water and other municipal services</li>\r\n  </ul>\r\n  <p>We may ask for proof (for example, newspaper ads) that affordable housing is available.</p>\r\n</section>\r\n<section>\r\n  <h2 id=\"h2.17\">Health insurance </h2>\r\n  <p>In applicable provinces or territories, you must obtain and pay for private health insurance that covers emergency medical care, for any period during that the temporary foreign worker isn't covered by the applicable provincial or territorial health insurance system."
 
   - id: lmia_genuine_and_legitimate_job_offer
@@ -358,8 +358,8 @@ rules:
     missing_or_unverified: "NEEDS_REVIEW: Business and job-offer legitimacy probability is borderline (0.30 <= P < 0.70) or qualitative evidence is incomplete."
     interpretation: "All employers must provide documents with the LMIA application to demonstrate that both the business and the job offer are legitimate; Service Canada assesses this qualitatively. The 0.70 / 0.30 probability thresholds are this project's review contract, not an ESDC figure."
     evidence_anchor:
-      evidence_unit_id: "lmia_employer_eligibility.low_wage_requirements.full_page_projection"
-      source_file: "02b044a0f9d4c3387cf47f5138d8d3f69226e06c13655e85679a76749c56fed4"
+      evidence_unit_id: "lmia_low_wage_requirements.full_document_body"
+      source_file: "8b350911eaf3e0905a19a29de66412d95ca5c5fbb7583d53b0f13d84521922b6"
       section: "Business legitimacy"
-      source_id: "lmia_eligibility_low_wage_requirements_20261004"
+      source_id: "lmia_low_wage_requirements"
       verbatim_excerpt: "All employers applying to the Temporary Foreign Worker Program must provide documents along with their LMIA application to demonstrate that their <a href=\"/en/employment-social-development/services/foreign-workers/business-legitimacy.html\">business and job offer are legitimate"

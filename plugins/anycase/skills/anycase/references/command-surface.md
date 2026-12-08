@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.5`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.6`). Every public command is listed.
 
 ## Global options
 
@@ -487,3 +487,13 @@ End the pair connection
 |---|---|---|---|---|
 | `--reason` | option | no |  | Short reason recorded with the close |
 | `--json` | flag | no |  | Output raw JSON |
+
+## `anycase wages`
+
+Look up live Job Bank prevailing wages for a 5-digit NOC 2021 code
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `<NOC>` | positional | yes |  | 5-digit NOC 2021 code (e.g. 21231) |
+| `--province` | option | no |  | Optional province filter (e.g. ON or Ontario) |
+| `--region` | option | no |  | Optional region/community filter (e.g. Toronto) |

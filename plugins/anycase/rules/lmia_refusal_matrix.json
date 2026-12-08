@@ -139,6 +139,15 @@
       "44100",
       "44101"
     ],
+    "early_childhood_educator_nocs": [
+      {
+        "code": "42202",
+        "occupation": "Early childhood educators and assistants",
+        "cap_limit": 0.2,
+        "max_employment_duration_years": 2,
+        "effective_date": "2026-11-06"
+      }
+    ],
     "short_duration_120_days_or_less": true,
     "permanent_residence_support_only": true
   },
@@ -152,6 +161,7 @@
       "623",
       "31301",
       "32101",
+      "42202",
       "44100",
       "44101"
     ]

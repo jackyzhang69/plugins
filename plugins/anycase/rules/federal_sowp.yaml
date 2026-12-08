@@ -1,0 +1,239 @@
+schema_version: 1.0.0
+catalog_id: federal_sowp
+jurisdiction: CA
+category: Federal work permit
+display_name: Spousal Open Work Permit (SOWP)
+status: ACTIVE
+program_id: FEDERAL_SOWP
+stream_id: SOWP
+effective_date: '2026-06-12'
+source_edition: Official IRCC SOWP criteria (Jan 21, 2025 restrictions + Mar/May/Jun 2026 updates) observed 2026-12-08
+source_url: https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit/temporary/open-work-permit-spouses-dependent-children/eligibility.html
+decision_scope: >-
+  Deterministic eligibility assessment for Spousal Open Work Permits (SOWP) across both Track A (spouses/common-law
+  partners of international students) and Track B (spouses/common-law partners of foreign workers, including TEER 0/1,
+  select TEER 2/3 shortage NOCs, 16-month remaining validity, and FTA/PR-transition/BC-SIP/QC-health exemptions), plus
+  the Jan 21, 2025 dependent-child exclusion. Excludes application fees, document completeness, and medical/criminal
+  admissibility.
+sources:
+- id: sowp_student_spouse
+  title: 'Help your spouse or common-law partner work in Canada (International students)'
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/help-your-spouse-common-law-partner-work-canada.html
+  citation: IRCC official student-spouse SOWP page (updated 2026-02-03, captured 2026-12-08)
+  legal_authority: IRCC operational instructions under IRPR s. 205(c)(ii)
+- id: sowp_worker_spouse
+  title: 'Open work permits for family members of foreign workers: Who can apply'
+  url: https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit/temporary/open-work-permit-spouses-dependent-children/eligibility.html
+  citation: IRCC official worker-spouse SOWP page (updated 2026-06-12, captured 2026-12-08)
+  legal_authority: IRCC operational instructions under IRPR s. 205(c)(ii)
+schema:
+  input_type: object
+  required_top_level:
+  - assessment_date
+  - candidate
+  - principal
+  types:
+    assessment_date: ISO-8601 evaluation date
+    candidate:
+      applicant_relationship: "spouse | common_law_partner | dependent_child"
+      genuine_relationship: boolean; genuine relationship with the principal applicant
+      in_canada: boolean; whether the spouse/partner is applying from inside Canada
+      valid_or_maintained_or_restoration_status: boolean; if in Canada, holds valid TR status, maintained status, or is eligible for restoration
+    principal:
+      track: "international_student | foreign_worker"
+      has_referred_refugee_claim: boolean; principal made a refugee claim referred to the IRB
+      subject_to_unenforceable_removal_order: boolean; principal is subject to an unenforceable removal order
+      holds_spousal_open_work_permit: boolean; principal themselves holds a spousal open work permit
+      pending_pgwp_without_decision: boolean; principal is applying for PGWP without a positive decision yet
+      valid_study_permit: boolean; Track A principal holds a valid study permit
+      enrolled_full_time_pgwp_dli: boolean; Track A principal is enrolled full-time in a PGWP-eligible DLI program
+      student_program_type: "masters_degree | doctoral_degree | qualifying_professional_degree | eligible_pilot_or_bridging_program | bachelors_or_college_non_qualifying"
+      program_duration_months: number; Track A program duration in months (master's must be >= 16 months)
+      valid_work_authorization: boolean; Track B principal holds a valid work permit, POE letter of introduction, or authorization to work without a work permit
+      living_or_planning_to_live_in_canada: boolean; Track B principal lives or plans to live in Canada while working
+      worker_noc_teer: integer; Track B principal NOC 2021 TEER category (0-5)
+      worker_noc_code: string; Track B principal 5-digit NOC 2021 code (required for TEER 2 or 3)
+      worker_exempt_pathway_or_fta: "none | fta_eligible | pr_applicant_or_pathway_6m | bc_sip | qc_foreign_trained_health"
+      work_permit_remaining_months: number; remaining validity of principal's work permit/authorization in months when spouse applies
+reference_points_grid:
+  note: The Spousal Open Work Permit is an eligibility-gated open work permit with no selection points grid.
+rules:
+- id: sowp_relationship_and_dependent_child_exclusion
+  category: relationship
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.applicant_relationship
+  - candidate.genuine_relationship
+  pass_if: candidate.applicant_relationship in ['spouse', 'common_law_partner'] && candidate.genuine_relationship == true
+  fail_if: candidate.applicant_relationship == 'dependent_child' || candidate.genuine_relationship == false
+  missing_or_unverified: 'NEEDS_REVIEW: Verify genuine spouse or common-law partner relationship (dependent children are excluded under Jan 21, 2025+ SOWP rules).'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:high_skilled_worker_non_pr
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: Jan 21, 2025 dependent child exclusion
+    verbatim_excerpt: ' 2025, your <strong>dependent child, or their dependent child, are no longer eligible</stro'
+- id: sowp_in_canada_status
+  category: status
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - candidate.in_canada
+  conditional_required_fields:
+    when: candidate.in_canada == true
+    fields:
+    - candidate.valid_or_maintained_or_restoration_status
+  pass_if: candidate.in_canada == false || candidate.valid_or_maintained_or_restoration_status == true
+  fail_if: candidate.in_canada == true && candidate.valid_or_maintained_or_restoration_status == false
+  missing_or_unverified: 'NEEDS_REVIEW: Verify valid temporary resident status, maintained status, or restoration eligibility for in-Canada applicant.'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:high_skilled_exclusions
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: Spouse and common-law partner requirements
+    verbatim_excerpt: '   <li>They’re in a genuine relationship with the person (the principal applican'
+- id: sowp_principal_disqualifiers
+  category: pathway
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - principal.has_referred_refugee_claim
+  - principal.subject_to_unenforceable_removal_order
+  - principal.holds_spousal_open_work_permit
+  - principal.pending_pgwp_without_decision
+  pass_if: >-
+    principal.has_referred_refugee_claim == false &&
+    principal.subject_to_unenforceable_removal_order == false &&
+    principal.holds_spousal_open_work_permit == false &&
+    principal.pending_pgwp_without_decision == false
+  fail_if: >-
+    principal.has_referred_refugee_claim == true ||
+    principal.subject_to_unenforceable_removal_order == true ||
+    principal.holds_spousal_open_work_permit == true ||
+    principal.pending_pgwp_without_decision == true
+  missing_or_unverified: 'NEEDS_REVIEW: Verify principal applicant has no disqualifying status (referred refugee claim, removal order, SOWP holder, or pending PGWP without decision).'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:high_skilled_exclusions
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: Who's not eligible at this time
+    verbatim_excerpt: "/li>\r\n      <li>You hold a spousal open work permit.</li>\r\n    </ul>\r\n  </details"
+- id: sowp_student_track_eligibility
+  category: education
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - principal.track
+  conditional_required_fields:
+    when: principal.track == 'international_student'
+    fields:
+    - principal.valid_study_permit
+    - principal.enrolled_full_time_pgwp_dli
+    - principal.student_program_type
+    - principal.program_duration_months
+  pass_if: >-
+    principal.track != 'international_student' ||
+    (principal.valid_study_permit == true &&
+     principal.enrolled_full_time_pgwp_dli == true &&
+     (principal.student_program_type in ['doctoral_degree', 'qualifying_professional_degree', 'eligible_pilot_or_bridging_program'] ||
+      (principal.student_program_type == 'masters_degree' && principal.program_duration_months >= 16)))
+  fail_if: >-
+    principal.track == 'international_student' &&
+    (principal.valid_study_permit == false ||
+     principal.enrolled_full_time_pgwp_dli == false ||
+     principal.student_program_type == 'bachelors_or_college_non_qualifying' ||
+     (principal.student_program_type == 'masters_degree' && principal.program_duration_months < 16))
+  missing_or_unverified: 'NEEDS_REVIEW: Verify Track A student principal holds a valid study permit, is enrolled full-time at a PGWP-eligible DLI, and is in a master''s (>=16 months), doctoral, qualifying professional degree, or eligible pilot/bridging program.'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_student_spouse:who_can_apply_student_spouse
+    source_id: sowp_student_spouse
+    source_file: 879a433a93410124295d407222a6a76b146db5bcd2c9dd2f25f582d7769e63a2
+    section: Who can apply (International students, Jan 21, 2025+)
+    verbatim_excerpt: "’s degree</strong> program of 16&nbsp;months or longer</li>\r\n  <li>studying in a <st"
+- id: sowp_worker_track_teer_and_authority
+  category: occupation
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - principal.track
+  conditional_required_fields:
+    when: principal.track == 'foreign_worker'
+    fields:
+    - principal.valid_work_authorization
+    - principal.living_or_planning_to_live_in_canada
+    - principal.worker_noc_teer
+    - principal.worker_exempt_pathway_or_fta
+  pass_if: >-
+    principal.track != 'foreign_worker' ||
+    (principal.valid_work_authorization == true &&
+     principal.living_or_planning_to_live_in_canada == true &&
+     (principal.worker_noc_teer in [0, 1, 2, 3] ||
+      principal.worker_exempt_pathway_or_fta in ['fta_eligible', 'pr_applicant_or_pathway_6m', 'bc_sip', 'qc_foreign_trained_health']))
+  fail_if: >-
+    principal.track == 'foreign_worker' &&
+    (principal.valid_work_authorization == false ||
+     principal.living_or_planning_to_live_in_canada == false ||
+     (principal.worker_noc_teer in [4, 5] && principal.worker_exempt_pathway_or_fta == 'none'))
+  missing_or_unverified: 'NEEDS_REVIEW: Verify Track B worker principal work authorization, Canadian residence/work intent, NOC TEER (0-3), or qualifying FTA/PR-pathway/BC-SIP/QC-health exemption.'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:high_skilled_spouse_requirements
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: Spouses and common-law partners of high-skilled workers
+    verbatim_excerpt: 'erience and Responsibilities (TEER) category 0 (management) or 1 (professional) level '
+- id: sowp_worker_track_teer2_3_shortage_noc
+  category: occupation
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - principal.track
+  conditional_required_fields:
+    when: "principal.track == 'foreign_worker' && principal.worker_exempt_pathway_or_fta == 'none' && principal.worker_noc_teer in [2, 3]"
+    fields:
+    - principal.worker_noc_code
+  pass_if: >-
+    principal.track != 'foreign_worker' ||
+    principal.worker_exempt_pathway_or_fta != 'none' ||
+    principal.worker_noc_teer in [0, 1] ||
+    (principal.worker_noc_teer == 2 && principal.worker_noc_code in ['22100', '22101', '22110', '22111', '22112', '22113', '22114', '22210', '22211', '22212', '22213', '22214', '22220', '22221', '22222', '22230', '22231', '22232', '22233', '22300', '22301', '22302', '22303', '22310', '22311', '22312', '22313', '32100', '32101', '32102', '32103', '32104', '32109', '32110', '32111', '32112', '32120', '32121', '32122', '32123', '32124', '32129', '32200', '32201', '32209', '42102', '42202', '72010', '72011', '72012', '72013', '72014', '72020', '72021', '72022', '72023', '72024', '72025', '72100', '72101', '72102', '72103', '72104', '72105', '72106', '72200', '72201', '72202', '72203', '72204', '72205', '72300', '72301', '72302', '72310', '72311', '72320', '72321', '72400', '72401', '72402', '72403', '72404', '72405', '72406', '72410', '72411', '72420', '72421', '72422', '72423', '72429', '72500', '72501', '72600', '72601', '72602', '72603', '72604', '72999', '82010', '82020', '82021', '82030', '82031']) ||
+    (principal.worker_noc_teer == 3 && principal.worker_noc_code in ['33100', '33101', '33102', '33103', '33109', '43100', '43204', '53200', '53201', '73100', '73101', '73102', '73110', '73111', '73112', '73113', '73200', '73201', '73202', '73209', '73300', '73301', '73310', '73311', '73400', '73401', '73402', '83100', '83101', '83110', '83120', '83121'])
+  fail_if: >-
+    principal.track == 'foreign_worker' &&
+    principal.worker_exempt_pathway_or_fta == 'none' &&
+    ((principal.worker_noc_teer == 2 && !(principal.worker_noc_code in ['22100', '22101', '22110', '22111', '22112', '22113', '22114', '22210', '22211', '22212', '22213', '22214', '22220', '22221', '22222', '22230', '22231', '22232', '22233', '22300', '22301', '22302', '22303', '22310', '22311', '22312', '22313', '32100', '32101', '32102', '32103', '32104', '32109', '32110', '32111', '32112', '32120', '32121', '32122', '32123', '32124', '32129', '32200', '32201', '32209', '42102', '42202', '72010', '72011', '72012', '72013', '72014', '72020', '72021', '72022', '72023', '72024', '72025', '72100', '72101', '72102', '72103', '72104', '72105', '72106', '72200', '72201', '72202', '72203', '72204', '72205', '72300', '72301', '72302', '72310', '72311', '72320', '72321', '72400', '72401', '72402', '72403', '72404', '72405', '72406', '72410', '72411', '72420', '72421', '72422', '72423', '72429', '72500', '72501', '72600', '72601', '72602', '72603', '72604', '72999', '82010', '82020', '82021', '82030', '82031'])) ||
+     (principal.worker_noc_teer == 3 && !(principal.worker_noc_code in ['33100', '33101', '33102', '33103', '33109', '43100', '43204', '53200', '53201', '73100', '73101', '73102', '73110', '73111', '73112', '73113', '73200', '73201', '73202', '73209', '73300', '73301', '73310', '73311', '73400', '73401', '73402', '83100', '83101', '83110', '83120', '83121'])))
+  missing_or_unverified: 'NEEDS_REVIEW: Verify 5-digit NOC 2021 code against the IRCC select TEER 2 or TEER 3 eligible occupation list.'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:teer_2_select_occupations
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: Select high-skilled occupations in TEER 2 and TEER 3
+    verbatim_excerpt: "st-spced\">\r\n    <li>22100 – Chemical technologists and technician"
+- id: sowp_worker_track_validity_duration
+  category: status
+  severity: CRITICAL_REDLINE
+  eval_type: deterministic
+  required_fields:
+  - principal.track
+  conditional_required_fields:
+    when: principal.track == 'foreign_worker'
+    fields:
+    - principal.worker_exempt_pathway_or_fta
+    - principal.work_permit_remaining_months
+  pass_if: >-
+    principal.track != 'foreign_worker' ||
+    principal.worker_exempt_pathway_or_fta in ['fta_eligible', 'bc_sip', 'qc_foreign_trained_health'] ||
+    (principal.worker_exempt_pathway_or_fta == 'pr_applicant_or_pathway_6m' && principal.work_permit_remaining_months >= 6) ||
+    (principal.worker_exempt_pathway_or_fta == 'none' && principal.work_permit_remaining_months >= 16)
+  fail_if: >-
+    principal.track == 'foreign_worker' &&
+    ((principal.worker_exempt_pathway_or_fta == 'none' && principal.work_permit_remaining_months < 16) ||
+     (principal.worker_exempt_pathway_or_fta == 'pr_applicant_or_pathway_6m' && principal.work_permit_remaining_months < 6))
+  missing_or_unverified: 'NEEDS_REVIEW: Verify remaining work permit validity (>= 16 months for standard high-skilled workers; >= 6 months for PR-transition/applicant streams).'
+  evidence_anchor:
+    evidence_unit_id: federal_sowp:sowp_worker_spouse:high_skilled_spouse_requirements
+    source_id: sowp_worker_spouse
+    source_file: b3984c01231d3e91194bd3394631dd98e4b3b0119c42ce33aa7f191f52f62f8e
+    section: 16-month remaining validity requirement
+    verbatim_excerpt: 'for at <strong>least</strong> 16 months <strong>after</strong> we receive your spouse or '
