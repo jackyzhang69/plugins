@@ -12,9 +12,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: verify-linux-checksums-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'pr' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   verify-checksums:
-    runs-on: [self-hosted, macOS, ARM64, plugins-release-69]
+    runs-on: [self-hosted, macOS, ARM64]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

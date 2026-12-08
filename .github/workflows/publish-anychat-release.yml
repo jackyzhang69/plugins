@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   publish-signed-assets:
-    runs-on: [self-hosted, macOS, ARM64, plugins-release-69]
+    runs-on: [self-hosted, macOS, ARM64]
     steps:
       - name: Select release tag
         id: release
