@@ -1,3 +1,5 @@
-# AnyChat 0.1.110
+# AnyChat 0.1.111
 
-- Signing in or registering now recommends putting your Portal email and password in a temporary local text file so passwords stay out of chat history, while still accepting direct chat input alongside existing Portal tokens and shared single-sign-in.
+- Improved Windows archive setup reliability with shard lock waiting, complete shard diagnosis, and single-pass status reporting.
+- Fixed update-hold recovery on Windows when Administrator or ACL permissions are involved.
+- Added bounded retry for transient descriptor reads during archive access.

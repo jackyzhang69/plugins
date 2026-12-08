@@ -2,25 +2,25 @@
   "version": 4,
   "binary": {
     "name": "anychat",
-    "version": "0.1.110",
+    "version": "0.1.111",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anychat",
-        "sha256": "74079a6bdb1c8a2ab7386dd4feb3b2e0e4a36baa00046c4d7e382554dc5b03a4"
+        "sha256": "6505773a4ee0b5629fdba49adf1e3da9a6c801557b7f968246aa9cd7bb3fb8b7"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anychat.exe",
-        "sha256": "bee46afc66bf9721d2446da1d6681a4caedecb39c6f60c1446562511e6020406"
+        "sha256": "b5b1baa512e26395eb509ba3aa9f5667791e1fc339c901f015cb61baa5168733"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anychat",
-        "sha256": "f91a1df54d77ccb0bd6aeab806388c2649422a3c867747bc4d4c7b73c74d69cb"
+        "sha256": "f8381cd591262e26fde6948002ee6b3b17e13fb007fbbf7744ac1bd0ce16601a"
       }
     },
     "release": {
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anychat-v0.1.110"
+      "tag": "anychat-v0.1.111"
     },
     "resolutionOrder": [
       "${platform}-${arch}"
@@ -30,7 +30,7 @@
   },
   "helper": {
     "name": "anychat-access",
-    "version": "0.1.110",
+    "version": "0.1.111",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anychat-access",
@@ -38,11 +38,11 @@
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anychat-access.exe",
-        "sha256": "d6921f10ad8ef1cbc94b80cc8e80f27b4a7a56cee1f7b6b9f227d8e46d69757e"
+        "sha256": "65219f428b21eaed2ea3c733be92ee87c608e991ef9cf6e983bac5921b6db1ed"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anychat-access",
-        "sha256": "60918c6b3c42131e9c48c700d3b097be8f978025551ad8b77b75c0d2d0a32ba1"
+        "sha256": "df7f05b69666e9162599086271e1b0bfc8396519a0e73a0e6a8f7eab746ec455"
       }
     },
     "verifyChecksum": true
@@ -52,7 +52,7 @@
     "linux-x64",
     "win32-x64"
   ],
-  "source_sha": "76442a9527fa62d763b117d154c1a78e05a73af5",
+  "source_sha": "304a20afb75c229be17b4f0ff2ee077ac38acd47",
   "cacheDir": {
     "darwin": "${HOME}/.cache/anychat-cli",
     "linux": "${HOME}/.cache/anychat-cli",
