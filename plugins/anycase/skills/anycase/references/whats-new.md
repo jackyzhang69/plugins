@@ -1,3 +1,7 @@
+# What's new in 1.3.5
+
+When you ask what AnyCase can do or invoke `/anycase` without a specific task, AnyCase now inspects its live installed capabilities and lists everything available (legal/policy/PNP research, eligibility/scoring/document lists, local case files, practitioner notes/private knowledge, feedback/support/account, and CLB conversion) instead of showing a hardcoded 3-item intro or an a/b menu.
+
 # What's new in 1.3.4
 
 When connecting your account, AnyCase now guides your assistant to recommend putting your email and password in a temporary local text file so your password stays out of chat history, while still accepting direct chat input if you prefer.

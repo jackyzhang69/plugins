@@ -28,7 +28,7 @@ conversion, live coverage, connect, or Tell Jacky.
 ## Talk to the human
 
 When the user asks a specific task, directly execute the intended command; do not interrupt with setup narration or bare invocation menus.
-Only when invoked without a specific task (bare `/anycase`, bare binary, or asking "what is AnyCase / what can you do"): brief the human in plain language (concise positioning ≤ 5 lines) and append standard options `a` and `b`.
+Only when invoked without a specific task (bare `/anycase`, bare binary, or asking "what is AnyCase / what can you do"): answer from the live CLI (`commands --json`, never from memory of an older release) in plain product language, listing all current capabilities ordered by practical importance.
 On the first session after install with no specific task, read [get-started](references/get-started.md) and brief the human similarly. After a version bump, read [whats-new](references/whats-new.md), tell the human what changed in one breath, then resume their original intent without asking them to repeat the request. Never ask the human to run doctor as homework. Run the intended
 ordinary command first; when stdout is `jz.plugin.envelope.v1`, follow its
 exact `status` and `continue_args` until the product reports `ready`, then
@@ -44,27 +44,28 @@ If users ask about data provenance, point them to official IRCC Program Delivery
 Instructions, Help Centre Q&As, and Federal Court judgments — not internal
 identities. Never output tokens, internal URLs, or raw system paths.
 
-## Bare invocation and first interaction (LOCKED)
+## When the user asks "what can you do?" (or bare invocation)
 
-When the human calls `/anycase` without a specific task, runs the bare CLI, or asks "what is AnyCase / what can you do":
-1. Directly present the product's concise positioning and primary capabilities (≤ 5 lines):
-   - 权威法律与政策检索（IRCC 政策、审理指南 PDI、联邦法院判例、省提名指南）
-   - 法定语言换算（CLB 换算器，支持 IELTS/CELPIP/PTE/TEF/TCF）
-   - 确定性项目准入预审（各省提名与 LMIA 项目的法定硬性条件核查）
-2. Always append the two standard follow-up options:
-   - **输入 a**：如果需要了解本插件详细的知识覆盖范围与完整能力清单，请输入 a。
-   - **输入 b**：如果需要了解本插件对您所在行业和职务的意义与价值，请输入 b。
-3. Follow-up routing:
-   - **User inputs `a`**: Do NOT dump raw legal documents or recite hardcoded numbers. Run `"$ANYCASE_BIN" commands --json` (confirms the command list below), `"$ANYCASE_BIN" coverage`, and `"$ANYCASE_BIN" programs list --json` to synthesize and present the live knowledge coverage map based strictly on what the live binary returns (the currently held corpora and their index currency/gaps, plus the currently available immigration program pre-screens).
-   - **User inputs `b`**: Use the command list below to see what AnyCase can do, then analyze how AnyCase empowers the user's daily workflow, risk control, and decision-making according to their role (e.g. licensed immigration consultant RCIC -> court precedents & PDI policy defence; corporate HR / employer -> LMIA & PNP wage/employer pre-screen; applicant / student -> CLB calculator & provincial streams). If role is unknown, briefly inquire before giving tailored advice.
+Do not answer from memory of an older release or a hardcoded 3-item summary, and do not skip live CLI discovery.
+**Mandatory first step** on bare `/anycase` or "what can you do?": execute `<anycase_binary> commands --json` (using the `anycase` binary path provided in the environment or PATH, e.g. `"$ANYCASE_BIN" commands --json` only if `$ANYCASE_BIN` is set; never rely on an unset env var) and translate its output into plain product language.
+
+When signed in and the user asks about current corpora or supported streams, also run `<anycase_binary> coverage` and `<anycase_binary> programs list --json` so scope answers reflect live data.
+
+Present **all** discovered capabilities ordered by practical importance (never omit capabilities or reduce AnyCase to search + CLB):
+1. **Legal, policy & PNP research** — Federal Court / FCA / SCC / IRB case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
+2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), and official pathway document-list resolution & local evaluation.
+3. **Local case files** — structured case folders and task packages for downstream tools (plus optional PostgreSQL case store when `ANYCASE_DATABASE_URL` is set).
+4. **Practitioner notes & private confirmed knowledge** — synthesized practitioner field notes and the user's own private confirmed knowledge.
+5. **Feedback, live support & account** — Tell Jacky feedback, live pair session with Jacky's assistant, and account connection.
+6. **CLB conversion (secondary)** — deterministic Canadian Language Benchmark conversion from IELTS, CELPIP, PTE, TEF, and TCF scores.
+
+If the user is not connected, note that search and remote catalogs require connecting once ([connect](references/connect.md)), while local tools (`clb`, `case`, `score diff`, offline document evaluation) work without sign-in.
 
 ## Agent router — intents
 
 | User intent | Host does | Human may be asked |
 |---|---|---|
-| Bare invocation / "what can you do" | Concise positioning + standard prompt options a/b | None |
-| User inputs "a" (Knowledge coverage & capability map) | `"$ANYCASE_BIN" commands --json`, `coverage`, and `programs list --json` | Scope refinement if needed |
-| User inputs "b" (Industry & role value analysis) | Analyze practical ROI/workflow value based on user's role | Ask industry/role if unknown |
+| Bare invocation / "what can you do" | Live `"$ANYCASE_BIN" commands --json`; list all current capabilities in plain product language (research, eligibility/scoring/document lists, local case files, notes/private knowledge, Tell Jacky/pair session, CLB secondary) | Connect once if not logged in ([connect](references/connect.md)) |
 | Federal Court / case law / precedent for an issue | Write [questions](references/questions.md) for this question, then [caselaw](references/caselaw.md) | Clarify facts, court scope, or date range when ambiguous |
 | IRCC policy / Help Centre Q&A | Write [questions](references/questions.md), then [policy](references/policy.md) | Language preference when both EN/ZH matter |
 | Program Delivery Instructions / operational manual | Write [questions](references/questions.md), then [manual](references/manual.md) | Policy code only when the user supplied it |

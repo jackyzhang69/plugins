@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.4`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.5`). Every public command is listed.
 
 ## Global options
 

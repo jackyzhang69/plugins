@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "capabilities": [
     {
       "goal": "Save a platform token, sign in with email and password, or register a new account from standard input to connect AnyCase.",
