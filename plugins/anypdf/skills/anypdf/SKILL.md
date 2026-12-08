@@ -41,24 +41,40 @@ handwritten form list.
    then run the live client:
 
 ```bash
+$ANYPDF commands --json
 $ANYPDF doctor --json
 $ANYPDF forms catalog --json
 ```
 
-2. Treat the returned values as the current facts. `doctor` establishes that
+2. Treat the returned values as the current facts. `commands --json` is the
+   authority for every supported client capability; `doctor` establishes that
    this installed client is ready; `forms catalog` supplies the current
    published entries that may be offered for filling. Do not add an entry,
    count, category, example, or promise that is not supported by those values.
 
-3. Organize a short product answer from the returned entries only:
+3. Organize a short product answer from the returned entries only, ordered by
+   importance:
 
-   - Describe published entries as available for filling only when the live
-     catalog returned them. Keep any names or identifiers tied to those
-     returned records.
-   - Treat an issuing-authority official blank PDF that is not in the catalog
-     as recognition or support-request input only. It is not immediately
+   - **Fill registered PDF forms** (`forms catalog`, `forms resolve`,
+     `forms schema`, `validate`, `complete`, `fill`): describe published
+     entries as available for filling only when the live catalog returned them.
+     Keep any names or identifiers tied to those returned records.
+   - **Direct form request / intake** (`intake submit`): treat an
+     issuing-authority official blank PDF that is not in the catalog as
+     recognition or support-request input only. It is not immediately
      fillable, and the answer must not promise that it will become fillable
      right away.
+   - **Sign a completed form** (`signatures`): sign a succeeded fill for
+     supported signature-enabled forms with supplied signature images and export
+     a signed scanned PDF after the user approves the preview.
+   - **Tell Jacky** (`feedback`): send confirmed product feedback, a feature
+     request, a bug report, or a text-only request to add a missing form (no
+     PDF bytes).
+   - **Read local files & saved rules** (`read`, `knowledge`): convert local
+     Office or PDF files to Markdown on-device without uploading them, and
+     manage saved form-filling rules.
+   - **Account & setup** (`login`, `whoami`, `logout`, `doctor`): connect or
+     switch accounts and check local setup.
    - Explain that a fill uses the user's confirmed information. Ask only for
      a missing fact or a decision that the current request actually needs;
      otherwise do not ask for extra information.
