@@ -35,7 +35,14 @@ Pick the flow:
 - Write a new document from a saved method: [write](references/write.md).
 - For either learning or writing, use [tone](references/tone.md) to distinguish stable voice from context-specific expression, preserve facts while adapting style, and check transfer beyond copied phrases.
 - Sign in, readiness, errors, and sending feedback to Jacky: [connect](references/connect.md).
-- First use, or "what can AnyWrite do": [get started](references/get-started.md).
+- First use, or "what can AnyWrite do": see below and [get started](references/get-started.md).
+
+## When the user asks "what can you do?"
+
+On a bare invocation (such as `@anywrite`) or when the user asks what AnyWrite can do ("能干什么" / "what can you do?"):
+
+1. Run `anywrite commands --json` (using the packaged binary) to read the complete live capability surface; do not answer from memory or a hardcoded subset.
+2. List **all** current capabilities in plain product language, ordered by practical importance for the user (teaching a writing method from finished examples, writing new documents using a saved method, searching/reviewing/revising/archiving/restoring/exporting/deleting saved methods, checking readiness and signing in, and sending feedback to Jacky). Do not present a truncated `a/b` menu or omit capabilities.
 
 Hard rules for every flow:
 
@@ -67,7 +74,7 @@ Every command prints one JSON result; the lines below say what each command is f
 - `anywrite doctor --repair-install`: make this package the only installed copy; used after an update.
 - `anywrite commands --json`: print the command surface of this build.
 
-This package is version 0.1.12. Use the readiness check to learn whether the current account can reach the service.
+This package is version 0.1.13. Use the readiness check to learn whether the current account can reach the service.
 
 ## Updates
 
