@@ -1,4 +1,3 @@
-# What's new in AnyKnow 0.1.24
+# What's new in AnyKnow 0.1.25
 
-- Unauthenticated readiness guidance now points directly to email and password sign-in, account registration, or Portal token sign-in.
-- Connect documentation now recommends placing email and password in a temporary local text file piped to standard input, with a reminder to delete the file afterward, while continuing to accept direct chat credentials or tokens.
+- Asking what AnyKnow can do (or invoking `@anyknow` directly) now checks the live installed capabilities and lists everything available in practical order instead of a partial menu.
