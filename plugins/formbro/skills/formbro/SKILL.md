@@ -20,7 +20,7 @@ when_to_use: |-
   "find/search/look up a person", "what's the status of a case",
   "create / update / patch / set the X field on Y", "tell Jacky about this",
   "report this bug / file a bug report".
-  Bare "@formbro" / "what can formbro do": connect if not logged in, else this contract.
+  Bare "@formbro" / "what can formbro do" / "能干什么": connect if not logged in, then run `formbro commands --json` and list ALL current capabilities ordered by practical importance.
 ---
 
 # FormBro plugin — agent consumption contract
@@ -31,6 +31,13 @@ Speak in everyday words. Say what is happening and what is next. Do not lead
 with binary paths, `--help`, or raw JSON. FormBro prepares; the user submits.
 Never show tokens or immigration case field values in chat unless the user
 asked for that detail.
+
+## When the user asks "what can you do?"
+
+On a bare invocation (`@formbro`) or when the user asks what FormBro can do ("能干什么" / "what can you do?"):
+
+1. If not connected, follow [connect](references/connect.md). Then run `"$FORMBRO_BIN" commands --json` to read the complete live capability surface; do not answer from memory or a hardcoded subset.
+2. List **all** current capabilities in everyday product language, ordered by practical importance for the user (creating and importing cases from files, finding/listing/reading cases and RCIC profiles, filling IMM PDFs and local IRCC/LMIA webforms, validating readiness, updating/attaching/exporting records, checking health/status, and sending feedback to Jacky). Do not present a truncated `a/b` menu or omit capabilities.
 
 ## Live CLI surface (fail-closed)
 
