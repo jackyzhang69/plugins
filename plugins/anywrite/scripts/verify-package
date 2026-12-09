@@ -38,17 +38,26 @@ expected_files = {
     "scripts/verify-release-assets",
 }
 # A staged package carries binaries and checksum sidecars; the source tree does not.
+errors = []
 staged = (root / "bin").exists()
+try:
+    manifest = json.loads((root / "runtime-manifest.json").read_text(encoding="utf-8"))
+except Exception as exc:
+    manifest = {}
+    errors.append(f"invalid runtime-manifest.json: {exc}")
+is_slim = isinstance(manifest.get("bootstrap"), dict) and manifest["bootstrap"].get("schema") == "jz.plugin.bootstrap.v1"
 if staged:
     expected_files |= {
         "bin/darwin-arm64/anywrite",
-        "bin/darwin-arm64/anywrite.sha256",
         "bin/win32-x64/anywrite.exe",
-        "bin/win32-x64/anywrite.exe.sha256",
         "bin/linux-x64/anywrite",
-        "bin/linux-x64/anywrite.sha256",
     }
-errors = []
+    if not is_slim:
+        expected_files |= {
+            "bin/darwin-arm64/anywrite.sha256",
+            "bin/win32-x64/anywrite.exe.sha256",
+            "bin/linux-x64/anywrite.sha256",
+        }
 actual_files = set()
 for path in root.rglob("*"):
     relative = path.relative_to(root).as_posix()
@@ -60,12 +69,6 @@ for path in root.rglob("*"):
         errors.append(f"special file is forbidden: {relative}")
 if actual_files != expected_files:
     errors.append(f"package allowlist mismatch: extra={sorted(actual_files - expected_files)!r} missing={sorted(expected_files - actual_files)!r}")
-
-try:
-    manifest = json.loads((root / "runtime-manifest.json").read_text(encoding="utf-8"))
-except Exception as exc:
-    manifest = {}
-    errors.append(f"invalid runtime-manifest.json: {exc}")
 version = manifest.get("version")
 if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
     errors.append("runtime manifest version must be semver")
@@ -74,10 +77,18 @@ if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
     errors.append("runtime manifest source_sha must be one exact git commit")
 elif staged and set(source_sha) == {"0"}:
     errors.append("a staged package must carry the real source_sha, not the source-tree placeholder")
-if manifest.get("configHome") != {
-    "darwin": "${HOME}/.jackyzhang.app/anywrite",
-    "win32": "${USERPROFILE}/.jackyzhang.app/anywrite",
-}:
+valid_config_homes = (
+    {
+        "darwin": "${HOME}/.jackyzhang.app/anywrite",
+        "win32": "${USERPROFILE}/.jackyzhang.app/anywrite",
+    },
+    {
+        "darwin": "${HOME}/.jackyzhang.app/anywrite",
+        "linux": "${HOME}/.jackyzhang.app/anywrite",
+        "win32": "${USERPROFILE}/.jackyzhang.app/anywrite",
+    },
+)
+if manifest.get("configHome") not in valid_config_homes:
     errors.append("runtime manifest configHome mismatch")
 
 expected_platforms = {
@@ -91,10 +102,11 @@ if set(platforms) != set(expected_platforms):
 for name, relative in expected_platforms.items():
     entry = platforms.get(name, {})
     path = root / relative
-    if entry.get("entrypoint") != relative:
+    manifest_rel = entry.get("path") or entry.get("entrypoint")
+    if manifest_rel != relative:
         errors.append(f"{name} entrypoint mismatch")
         continue
-    if path.is_file():
+    if path.is_file() and not is_slim:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if entry.get("sha256") != digest:
             errors.append(f"{name} checksum mismatch")
@@ -149,7 +161,7 @@ if darwin.is_file():
     elif struct.unpack_from("<I", data, 4)[0] != 0x0100000C:
         errors.append("darwin-arm64 artifact is not arm64")
 
-forbidden = ["/Users/", "/home/", ".jackyzhang.app", "platform-vault", "docs/plans", "ANYWRITE-FINAL", "accountd", "migration"]
+forbidden = ["/Users/", "/home/", "platform-vault", "docs/plans", "ANYWRITE-FINAL", "accountd", "migration"]
 for path in (root / "skills").rglob("*.md"):
     text = path.read_text(encoding="utf-8")
     for needle in forbidden:

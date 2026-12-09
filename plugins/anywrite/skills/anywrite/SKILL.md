@@ -27,7 +27,7 @@ The person using AnyWrite is not an operator. Their agent runs the tools; they d
 
 ## Operate the package
 
-Use the packaged native binary. Resolve the plugin root two directories above this skill directory, read its `runtime-manifest.json`, and select the entry for the current platform. Do not depend on a global PATH installation or download another executable. In the examples, `anywrite` means that selected file. Run `anywrite commands --json` first and rely on the commands and flags it lists; do not guess others. Missing sign-in is a typed readiness result, not an installation instruction. Handle it quietly when you can and only ask the human for steps that truly need them (for example signing in).
+Use the packaged native binary in this order (never trusting ambient `PATH` first): `$ANYWRITE_BIN` -> `~/.jackyzhang.app/bin/anywrite` -> `~/.jackyzhang.app/plugins/anywrite/current/bin/<platform>/anywrite` (where `<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64` with `anywrite.exe`; on first run from a fresh host cache, run the packaged `bin/<platform>/anywrite` bootstrap stub once to materialize `current` and `~/.jackyzhang.app/bin/anywrite`). Do not depend on a global PATH installation or download another executable. In the examples, `anywrite` means that selected binary. Run `anywrite commands --json` first and rely on the commands and flags it lists; do not guess others. Missing sign-in is a typed readiness result, not an installation instruction. Handle it quietly when you can and only ask the human for steps that truly need them (for example signing in).
 
 Pick the flow:
 
@@ -74,7 +74,7 @@ Every command prints one JSON result; the lines below say what each command is f
 - `anywrite doctor --repair-install`: make this package the only installed copy; used after an update.
 - `anywrite commands --json`: print the command surface of this build.
 
-This package is version 0.1.13. Use the readiness check to learn whether the current account can reach the service.
+This package is version 0.1.14. Use the readiness check to learn whether the current account can reach the service.
 
 ## Updates
 

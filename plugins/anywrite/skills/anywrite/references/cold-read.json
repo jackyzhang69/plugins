@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anywrite",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "capabilities": [
     {
       "goal": "Check whether AnyWrite is ready to use, including sign-in, service availability, and saved format.",
