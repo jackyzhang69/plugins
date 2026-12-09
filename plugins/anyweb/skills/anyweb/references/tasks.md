@@ -11,7 +11,7 @@
 | PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
-| BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | The user signs in to BC PNP Online in the AnyWeb Chrome window before the task; AnyWeb never signs in | `bcpnp-invited-application` | `fill-to-pre-submit` | Opens the one Active application from the dashboard, fills the form tab by tab and saves the Attachments tab; never uploads, never declines the invitation, never submits |
+| BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | BC PNP Online username and password (`hosted-account set --site bcpnp-invited-application --role default`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` | Signs in, opens the bound Active Express Entry BC – Skilled Worker application, fills the form tab by tab, saves the Attachments tab, reads back all 7 tabs, and holds for review; never declines the invitation or presses Submit |
 
 A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
 
@@ -136,15 +136,18 @@ or close the page after checking it. Do not click Register.
 Leaving the page does not mean it was submitted. If the browser cannot close,
 the task reports that cleanup failed.
 
-For a BC PNP application after an invitation to apply, use
-`site="bcpnp-invited-application"` and `task="fill-to-pre-submit"`. Ask the
-user to sign in to BC PNP Online in the AnyWeb Chrome window first; the task
-starts on the dashboard and opens the one application whose status is Active.
-If the dashboard shows more than one Active application, the task stops before
-writing anything and the user opens the application themselves. The task fills
-and saves each tab, ends with the Attachments tab saved, and never uploads a
-document, declines the invitation or presses Submit: the user reviews and
-submits on the site.
+For a BC PNP Express Entry BC – Skilled Worker application after an invitation
+to apply, use `site="bcpnp-invited-application"` and
+`task="eebc-sw-fill-to-pre-submit"`. Store the BC PNP Online username and
+password once with `hosted-account set --site bcpnp-invited-application --role default`
+(or let the host supply them via `credential_custody="host_supplied_only"`). The
+executor signs in at `/user/sign-in`, verifies the bound Active case on the
+dashboard (by optional `case_number` when the account lists more than one),
+asserts the `EXPRESS ENTRY BC - SKILLED WORKER` stream heading and Tab 1 locked
+applicant identity before writing anything, fills and saves Tabs 1–7, reloads
+and reads back all 7 tabs, and holds Tab 7 (`Attachments`) open for the user to
+upload documents and submit on Tab 8; AnyWeb never declines the invitation or
+presses Submit.
 
 The application may already hold answers. This task runs in **overwrite mode** on the tabs it saves (never touching locked profile copies, uploaded documents, or the Submit tab): before Chrome opens, preflight reports which optional fields will be emptied and any optional fields the site cannot clear (which keep their existing value). For top-level optional fields, answering `""` or JSON `null` empties the box, resets a clearable select to its empty placeholder, or unticks a checkbox; leaving a top-level optional field out of `local_inputs` leaves it alone. In a list (jobs, studies, family members, work locations), existing rows are reused in place (any omitted optional cell on a row is cleared), missing rows are added, and surplus rows are removed — via the section's Yes/No driver question where the form has one, or via the observed in-form row remove control (client-side only, sending no request until the tab's Save); a rerun on its own saved result removes zero rows. If a driverless list has no observed remove control and the draft still holds more rows than the answers do, the task stops on that tab with `step_failed` without saving that tab and says which list: tell the user to remove the extra rows on the site, or to give the missing rows, and start again.
 
@@ -164,6 +167,18 @@ with an adult and a minor child who do. Before it opens the application, the pro
 the dashboard that the row for that case number shows the applicant's family
 and given name; on any mismatch, a missing row, or missing names it stops
 without writing. The applicant's names are therefore required facts.
+
+When a PR Portal General fill (`fill-to-pre-submit`) fails after saving earlier
+forms, starting a new `task start` after fixing the JSON (`"resume": "auto"`,
+the default) automatically skips unchanged saved forms
+(`resume_summary.skipped_forms`), preserves forms manually edited in the portal
+between runs (`resume_summary.portal_edited_kept_forms`), and resumes from the
+first unfinished or changed form (`resume_summary.filled_forms`). If both the
+JSON and the portal were edited for the same form, the run stops safely without
+overwriting with `failure_code: "manual_edit_conflict"`
+(`resume_summary.conflict_forms`); tell the user which forms conflict, and pass
+`"resume": "fresh"` in `request` (or `resume="fresh"` on MCP `task_start`) only
+when the user explicitly confirms overwriting the portal with the new JSON.
 
 To create that application first, use `task="create-application"` on the same
 site and login. It starts from the dashboard, creates a new application with the
@@ -228,10 +243,11 @@ without opening Chrome:
   "request": {
     "request_ref": "a caller-generated stable id",
     "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-pr-portal",
-    "task": "first-reversible-page | fill-to-pre-submit | create-application | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register",
+    "task": "first-reversible-page | fill-to-pre-submit | create-application | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit",
     "register_submit": false,
     "after_fill": "complete",
-    "role": "default"
+    "role": "default",
+    "resume": "auto"
   },
   "local_inputs": {
     "input:<64-hex from the live requirements response>": "value from the files"
@@ -243,7 +259,10 @@ without opening Chrome:
 `register_submit` (boolean, default false) and `after_fill`
 (`complete`, `review`, or `submit`) are optional. `role` (optional, default
 `default`) names which saved login to sign in with: the same `--role` the login
-was saved under with `hosted-account set`. `local_inputs` holds at
+was saved under with `hosted-account set`. `resume` (optional, `"auto"` or
+`"fresh"`, default `"auto"`) controls checkpoint resume on PR Portal General
+fills; the CLI strips it before issuing the remote task and passes `"fresh"`
+only when overwriting manual portal edits after user confirmation. `local_inputs` holds at
 most 512 entries; each value is a string, number, boolean, date
 (`YYYY-MM-DD` or `{year,month,day}`), or an array/object of those up to six
 levels deep.
@@ -252,7 +271,7 @@ When the input does not match this shape, the start fails before Chrome
 opens. The CLI itself rejects, with a plain message: an unknown top-level
 stdin field (`stdin invalid`), an unsupported `site` value (`task request
 site is invalid`), a non-boolean `register_submit`, an out-of-range
-`after_fill`, or a `local_inputs` entry that is out of bounds (`local
+`after_fill` or `resume`, or a `local_inputs` entry that is out of bounds (`local
 inputs invalid`). The `site`/`task` pair and the remaining `request`
 contents are checked by the product service at issue time; those failures
 surface as generic blocked outcomes (`unsupported` or `invalid_request`)
@@ -326,7 +345,9 @@ has no application with that case number: check the number), `case_mismatch`
 `case_list_unreadable`, `portal_error` (the portal showed its own error: try
 later), `step_failed`, `site_slow`, `login_rejected`, `login_locked` (wait the
 lock out), `login_failed`, `readback_mismatch` (check the listed fields in the
-portal), `answers_refused`, `program_gap` (offer [Tell Jacky](tell-jacky.md)),
+portal), `manual_edit_conflict` (both the JSON and the portal changed for the
+forms in `resume_summary.conflict_forms`: ask the user before starting a new
+task with `"resume": "fresh"` to overwrite the portal), `answers_refused`, `program_gap` (offer [Tell Jacky](tell-jacky.md)),
 `wait_expired` (start again), `executor_error`. For `case_not_found`,
 `case_mismatch` and `login_*` nothing was filled in that task. Never retry a `login_rejected` or
 `login_locked` task with the same login.

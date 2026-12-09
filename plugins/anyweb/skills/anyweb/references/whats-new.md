@@ -1,6 +1,5 @@
-# AnyWeb — what changed in 0.2.40
+# AnyWeb — what changed in 0.2.41
 
-Windows local-state directory permissions now initialize fail-closed, verify ownership and access controls during setup checks, and repair mismatched permissions automatically.
+Permanent Residence Portal General applications now save form-level checkpoints across `IMM 0008`, `IMM 5406`, `IMM 5669`, and `IMM 5562`. Resuming after a mid-run stop skips untouched completed forms, preserves manual edits made directly in the portal, and stops safely without overwriting if both the portal form and your local input changed (a fresh start remains available when you want local input to replace all forms).
 
-First-session orientation notes now cover all supported portals and applications (Express Entry, Permanent Residence Portal including PR applications, PR cards, and PR travel documents, and BC PNP).
-
+Post-fill read-back now waits for dependent dropdown options (such as province-to-city lists) to finish loading before comparing saved values, and single-page navigation automatically accepts browser unload prompts cleanly.
