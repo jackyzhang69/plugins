@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymail command reference
 
-Generated from `anymail commands --json` (version `0.1.17`). Every public command is listed.
+Generated from `anymail commands --json` (version `0.1.19`). Every public command is listed.
 
 ## `anymail version`
 
@@ -415,6 +415,20 @@ Retrieve one bounded MIME attachment as base64 JSON
 | `--uid-validity` | option | no |  | UIDVALIDITY of the mailbox, as returned with the message |
 | `--uid` | option | no |  | Message UID within the mailbox |
 | `--index` | option | yes |  | Zero-based index of the attachment in the message |
+
+## `anymail mail receipt-candidates`
+
+Read-only receipt-candidate projection with bounded base64 attachments
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `--account` | option | no |  | Local account id from `account list`. Defaults to the sole active Gmail account when omitted |
+| `--mailbox` | option | no |  | Folder or label scope; defaults to INBOX (use ALL for all Gmail folders) |
+| `--query` | option | no |  | Provider search query; defaults to `receipt OR invoice` |
+| `--limit` | option | no |  | Maximum number of candidate messages to project (1..=50) |
+| `--page-token` | option | no |  | Opaque continuation token from a prior page |
+| `--max-attachment-bytes` | option | no |  | Per-attachment decoded byte ceiling for inline base64 payloads |
+| `--json` | flag | no |  | Select the machine-readable JSON output contract |
 
 ## `anymail mail flag`
 

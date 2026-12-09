@@ -5,7 +5,24 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 test -f "$ROOT/skills/anymail/SKILL.md"
 test -f "$ROOT/.claude-plugin/plugin.json"
 test -f "$ROOT/.codex-plugin/plugin.json"
+test -f "$ROOT/package.json"
+test -f "$ROOT/cordis.patch.yml"
+test -f "$ROOT/index.js"
 test -f "$ROOT/README.md"
+python3 - "$ROOT" <<'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+claude = json.loads((root / ".claude-plugin/plugin.json").read_text())
+codex = json.loads((root / ".codex-plugin/plugin.json").read_text())
+dsh = json.loads((root / "package.json").read_text())
+if dsh.get("name") != "dsh-anymail":
+    sys.exit(f"verify-package: package.json name is {dsh.get('name')!r}, expected 'dsh-anymail'")
+if dsh.get("version") != claude.get("version") or dsh.get("version") != codex.get("version"):
+    sys.exit(
+        f"verify-package: version mismatch package.json={dsh.get('version')!r} "
+        f"claude={claude.get('version')!r} codex={codex.get('version')!r}"
+    )
+PY
 count="$(find "$ROOT/skills" -name SKILL.md | wc -l | tr -d ' ')"
 test "$count" = "1" || {
   echo "verify-package: expected 1 SKILL.md, found $count" >&2

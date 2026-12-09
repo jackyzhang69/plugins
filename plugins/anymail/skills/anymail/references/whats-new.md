@@ -1,3 +1,3 @@
-# AnyMail — what changed in 0.1.17
+# AnyMail — what changed in 0.1.19
 
-Connecting to your Portal account now recommends putting your email and passphrase in a temporary local text file so credentials stay out of chat history, while still accepting direct chat input. Existing Portal tokens and shared single-sign-in across your Jacky plugins continue to work as before.
+AnyMail on macOS is now signed with an Apple Developer ID and notarized, and the Windows build is Authenticode-signed, so the operating system recognizes it as coming from a verified publisher. AnyMail can also now list messages that look like receipts, read-only, so your agent can pick them out without changing your mailbox.

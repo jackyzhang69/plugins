@@ -1,6 +1,20 @@
 #!/usr/bin/env bash
-# verify-release-assets: require darwin-arm64 + win32-x64 + linux-x64 when bin/ is present.
+# verify-release-assets: require darwin-arm64 + win32-x64 + linux-x64 when bin/ is present
+# (or darwin-arm64 + win32-x64 when --allow-dual-os is explicitly passed).
 set -euo pipefail
+ALLOW_DUAL_OS=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --allow-dual-os)
+      ALLOW_DUAL_OS=1
+      shift
+      ;;
+    *)
+      echo "verify-release-assets: unknown argument: $1" >&2
+      exit 2
+      ;;
+  esac
+done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ ! -d "$ROOT/bin" ]; then
   echo "verify-release-assets: no bin/ (source tree); skip"
@@ -22,12 +36,14 @@ test -f "$ROOT/bin/win32-x64/anymail.exe.sha256" || {
   echo "missing win32-x64 checksum" >&2
   exit 1
 }
-test -f "$ROOT/bin/linux-x64/anymail" || {
-  echo "missing linux-x64 anymail" >&2
-  exit 1
-}
-test -f "$ROOT/bin/linux-x64/anymail.sha256" || {
-  echo "missing linux-x64 checksum" >&2
-  exit 1
-}
+if [[ "$ALLOW_DUAL_OS" -eq 0 || -d "$ROOT/bin/linux-x64" ]]; then
+  test -f "$ROOT/bin/linux-x64/anymail" || {
+    echo "missing linux-x64 anymail" >&2
+    exit 1
+  }
+  test -f "$ROOT/bin/linux-x64/anymail.sha256" || {
+    echo "missing linux-x64 checksum" >&2
+    exit 1
+  }
+fi
 echo "verify-release-assets: ok"

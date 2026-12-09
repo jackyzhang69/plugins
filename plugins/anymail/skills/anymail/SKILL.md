@@ -86,6 +86,13 @@ Playbooks: [get-started](references/get-started.md),
 [tell-jacky](references/tell-jacky.md),
 [whats-new](references/whats-new.md).
 
+## Binary
+
+Resolve the `anymail` binary in this order (never trusting ambient `PATH` first):
+`$ANYMAIL_BIN` -> `~/.jackyzhang.app/bin/anymail` -> `~/.jackyzhang.app/plugins/anymail/current/bin/<platform>/anymail`
+(`anymail.exe` on `win32-x64`; `<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64`).
+On first run from a fresh host cache, run the packaged `bin/<platform>/anymail` bootstrap stub once so it materializes `current` and `~/.jackyzhang.app/bin/anymail`. Export `ANYMAIL` / `ANYMAIL_BIN` once per session.
+
 ## Live CLI discovery (fail-closed)
 
 Ask the live CLI, never from memory of an older release.
@@ -98,7 +105,7 @@ The list below names every command of this release with its key flags, and it is
 
 ## Every command, one line each
 
-Each line is the command path with its key flags. Mail commands take `--account ACCOUNT_ID` from `account list`. Every command prints JSON. The optional `--json` flag is accepted only by `version`, `commands`, `doctor`, `login`, `logout`, `whoami`, every `feedback` command and every `account` command; `mail` commands take no `--json`.
+Each line is the command path with its key flags. Mail commands take `--account ACCOUNT_ID` from `account list`. Every command prints JSON. The optional `--json` flag is accepted by `version`, `commands`, `doctor`, `login`, `logout`, `whoami`, every `feedback` command, every `account` command, and `mail receipt-candidates`; other `mail` commands take no `--json`.
 
 ### Install, identity and discovery
 
@@ -142,6 +149,7 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail mailboxes --account` — list folders of a standard mailbox.
 - `mail search-intent` — search through the typed envelope; the default search entry. Stdin JSON such as `{"mailbox","filter","query","account","coverage"}`; see [search](references/search.md).
 - `mail search --account` — low-level folder search. `--filter` is all, seen, unseen, from, subject or text; `--page-token` and `--page-size` (1 to 50) page the results. Optional: `--mailbox`, `--filter`, `--query`, `--page-token`, `--page-size`.
+- `mail receipt-candidates` — read-only projection of receipt and invoice candidate messages with bounded inline base64 attachments; defaults to the sole active Gmail account, `INBOX`, and query `receipt OR invoice`; see [search](references/search.md). Optional: `--account`, `--mailbox`, `--query`, `--limit`, `--page-token`, `--max-attachment-bytes`, `--json`.
 - `mail thread-intent` — list or read Gmail threads through the typed envelope; the default thread entry. Stdin JSON with `action` (`list` or `get`), `query` or `thread_id`, `format` and `account`; see [thread](references/thread.md).
 - `mail thread-search --account` — low-level Gmail thread list. `--label` repeats; `--include-spam-trash` widens the search to Spam and Trash. Optional: `--query`, `--label`, `--page-token`, `--page-size`, `--include-spam-trash`.
 - `mail thread-get --account --thread-id` — low-level Gmail thread read. `--format` is minimal, metadata or full; `--header` names headers and repeats. Optional: `--format`, `--header`.

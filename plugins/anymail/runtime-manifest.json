@@ -1,29 +1,49 @@
 {
   "schema_version": "3",
-  "version": "0.1.17",
-  "source_sha": "0ca6dfd8231fdeff13d906875cc6593da2c511fc",
+  "product": "anymail",
+  "version": "0.1.19",
+  "source_sha": "bea8818c8137805f328a521f0eeb22637d11741f",
+  "configHome": {
+    "darwin": "${HOME}/.jackyzhang.app/anymail",
+    "linux": "${HOME}/.jackyzhang.app/anymail",
+    "win32": "${USERPROFILE}/.jackyzhang.app/anymail"
+  },
+  "release": {
+    "host": "github-releases",
+    "repo": "jackyzhang69/plugins",
+    "tag": "anymail-v0.1.19"
+  },
   "platforms": {
     "darwin-arm64": {
+      "path": "bin/darwin-arm64/anymail",
       "entrypoint": "bin/darwin-arm64/anymail",
+      "asset": "anymail-darwin-arm64",
       "checksum": "bin/darwin-arm64/anymail.sha256",
-      "sha256": "c0e0cb19bf195bf0bfd05c0d03010f353357b73ab4963498d3bb1d7dd368f937",
-      "size_bytes": 12355536,
-      "signing": "unsigned"
+      "sha256": "7bed86b5812b9fb029fbb2d092a69cc2e343db994d51f14411dc3fc64276e112",
+      "size": 10091200,
+      "size_bytes": 10091200,
+      "signing": "signed_same_team_hardened_runtime"
     },
     "win32-x64": {
+      "path": "bin/win32-x64/anymail.exe",
       "entrypoint": "bin/win32-x64/anymail.exe",
+      "asset": "anymail-win32-x64.exe",
       "checksum": "bin/win32-x64/anymail.exe.sha256",
-      "sha256": "ba479f449a14a3e9d569df1c540bc6b08bfc9ca578747183013553df2cc0bcba",
-      "size_bytes": 14552064,
-      "signing": "unsigned"
+      "sha256": "0f28f936aee4ddf2869a5cf08a1585cb2e09b9bd0998d37a746a309be0542edd",
+      "size": 13897896,
+      "size_bytes": 13897896,
+      "signing": "signed_azure_trusted_signing"
     },
     "linux-x64": {
+      "path": "bin/linux-x64/anymail",
       "entrypoint": "bin/linux-x64/anymail",
+      "asset": "anymail-linux-x64",
       "checksum": "bin/linux-x64/anymail.sha256",
-      "sha256": "b65d50bf3be51b6cac41bd854c1f0b71ec21a782c4c9690cf862bb4d87b09832",
-      "size_bytes": 11186360,
+      "sha256": "b7c7276c9ede71ff9379568cf029c96edd9ba3d3ad3608cac07e62a815b53c7b",
+      "size": 9824224,
+      "size_bytes": 9824224,
       "signing": "unsigned"
     }
   },
-  "notarization": "waived"
+  "notarization": "accepted"
 }

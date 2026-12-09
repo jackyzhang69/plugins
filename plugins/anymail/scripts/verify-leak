@@ -1,11 +1,27 @@
 #!/usr/bin/env bash
 # verify-leak: fail-closed public package allowlist + denylist scan.
 set -euo pipefail
+ALLOW_DUAL_OS=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --allow-dual-os)
+      ALLOW_DUAL_OS=1
+      shift
+      ;;
+    *)
+      echo "verify-leak: unknown argument: $1" >&2
+      exit 2
+      ;;
+  esac
+done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 allowed_exact=(
   README.md
   runtime-manifest.json
+  package.json
+  cordis.patch.yml
+  index.js
   .claude-plugin/plugin.json
   .codex-plugin/plugin.json
   skills/anymail/SKILL.md
@@ -31,9 +47,13 @@ allowed_exact=(
   bin/darwin-arm64/anymail.sha256
   bin/win32-x64/anymail.exe
   bin/win32-x64/anymail.exe.sha256
-  bin/linux-x64/anymail
-  bin/linux-x64/anymail.sha256
 )
+if [[ "$ALLOW_DUAL_OS" -eq 0 || -d "$ROOT/bin/linux-x64" ]]; then
+  allowed_exact+=(
+    bin/linux-x64/anymail
+    bin/linux-x64/anymail.sha256
+  )
+fi
 
 cd "$ROOT"
 found=()
@@ -85,6 +105,9 @@ deny_patterns=(
 scan_targets=(
   README.md
   runtime-manifest.json
+  package.json
+  cordis.patch.yml
+  index.js
   .claude-plugin/plugin.json
   .codex-plugin/plugin.json
   skills
@@ -100,7 +123,11 @@ for pattern in "${deny_patterns[@]}"; do
   fi
 done
 
-for bin in bin/darwin-arm64/anymail bin/win32-x64/anymail.exe bin/linux-x64/anymail; do
+bin_targets=(bin/darwin-arm64/anymail bin/win32-x64/anymail.exe)
+if [[ "$ALLOW_DUAL_OS" -eq 0 || -d "$ROOT/bin/linux-x64" ]]; then
+  bin_targets+=(bin/linux-x64/anymail)
+fi
+for bin in "${bin_targets[@]}"; do
   if command -v strings >/dev/null 2>&1; then
     if strings "$bin" | grep -E -e 'local-envs' -e 'BEGIN PRIVATE KEY' -e 'platform-vault/secrets' >/tmp/anymail-bin-leak.txt; then
       echo "verify-leak: binary string denylist hit in $bin" >&2

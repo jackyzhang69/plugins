@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymail",
-  "version": "0.1.17",
+  "version": "0.1.19",
   "capabilities": [
     {
       "goal": "Print the installed AnyMail version.",
@@ -342,6 +342,22 @@
         "--query",
         "--page-token",
         "--page-size"
+      ]
+    },
+    {
+      "goal": "List read-only receipt and invoice candidate messages with bounded inline base64 attachments.",
+      "command": [
+        "mail",
+        "receipt-candidates"
+      ],
+      "flags": [
+        "--account",
+        "--mailbox",
+        "--query",
+        "--limit",
+        "--page-token",
+        "--max-attachment-bytes",
+        "--json"
       ]
     },
     {
