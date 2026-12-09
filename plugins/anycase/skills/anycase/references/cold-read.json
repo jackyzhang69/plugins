@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "capabilities": [
     {
       "goal": "Save a platform token, sign in with email and password, or register a new account from standard input to connect AnyCase.",
@@ -387,6 +387,19 @@
         "--inputs",
         "--changes",
         "--as-of",
+        "--json"
+      ]
+    },
+    {
+      "goal": "List recent official invitation rounds and cut-off scores for one scoring grid.",
+      "command": [
+        "anycase",
+        "score",
+        "draws"
+      ],
+      "flags": [
+        "--stream",
+        "--since",
         "--json"
       ]
     },

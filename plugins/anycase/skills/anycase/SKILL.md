@@ -138,6 +138,7 @@ Scoring ([score](references/score.md)):
 - `score evaluate --policy <id> --inputs <file> [--as-of <date>] [--resume <token>] [--revision <n> --payload-sha256 <hash>]`: score one grid; `--resume` continues an earlier incomplete evaluation, the two pin flags go together and cannot be combined with `--resume`.
 - `score rank --inputs <file> [--as-of <date>]`: score every full-coverage grid and rank them.
 - `score whatif --policy <id> --inputs <file> --changes <file> [--as-of <date>]`: re-score after changing fields.
+- `score draws <policy-id> [--stream <text>] [--since <date>]`: recent official invitation rounds (cut-off scores) for a grid; history, not a prediction.
 - `score diff <old-result> <new-result>`: compare two saved score results.
 
 Local case files ([case](references/case.md)):

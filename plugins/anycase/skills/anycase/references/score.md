@@ -33,9 +33,42 @@ a grid. It is not an eligibility finding and not a success rate.
 7. `anycase score diff <old-result> <new-result>` compares two result files
    saved earlier from `score evaluate --json`. It works offline and needs no
    sign-in.
+8. `anycase score draws <policy-id> [--stream <text>] [--since <YYYY-MM-DD>] --json`
+   lists recent official invitation rounds for that grid, newest first: date,
+   stream or category, lowest score invited and number invited. `--stream`
+   keeps only rounds whose stream contains the text. Rows are kept in the
+   order the service sends them. A row's `conditions` says who that round was
+   limited to. `before_grid_effective_date: true` only means the round is
+   dated before the effective date AnyCase records for the current grid
+   edition (`grid.effective_date`); it does not say the rules were different
+   then. A `no_history`
+   result means no round history is available here for that grid. Grids with
+   a fixed pass mark have none; for other programs, point the user to the
+   official program page. Needs sign-in.
 
 ## Talking to the human
 
 Give the total and the main components in plain words, name the grid revision
 date, and repeat that the score is not an eligibility decision. Never print the
 inputs file back to the user unless they ask for it.
+
+When showing invitation rounds:
+
+- Compare the applicant's score only with rounds of the same stream or
+  category. A general round and a category round are different lists.
+- A row's `conditions` says who that round was limited to (occupations,
+  diploma, region, language and so on). Its cut-off applies only to applicants
+  who meet those conditions. Several rows with the same date and stream are
+  separate lists, not one. Never present a targeted round's cut-off as the
+  stream's general cut-off.
+- A past cut-off is history. Do not turn it into a chance of being invited or
+  a forecast of the next round.
+- Say the date of the latest round shown and the date the data was fetched.
+  If `stale` is true, say the data may be out of date.
+- If a row has `before_grid_effective_date: true`, say only that the round is
+  dated before the effective date AnyCase records for the current grid
+  edition (`grid.effective_date`); the scoring rules may or may not have been
+  different then. Check the grid's disclaimer (in `score policies --json` or
+  the evaluation result) before comparing, and do not tell the user the rules
+  were different unless that disclaimer or the official source says so. If the
+  grid date is unknown, say that instead of guessing.

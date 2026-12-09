@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.7`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.8`). Every public command is listed.
 
 ## Global options
 
@@ -299,6 +299,16 @@ Re-evaluate one grid after changing some input fields, to show how the score mov
 | `--inputs` | option | yes |  | Inputs JSON file |
 | `--changes` | option | yes |  | JSON file of [{field, value}, ...] |
 | `--as-of` | option | no |  | Evaluation date YYYY-MM-DD |
+
+## `anycase score draws`
+
+Show recent official invitation rounds (cut-off scores) for one scoring grid; history, not a prediction; needs sign-in
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `<POLICY_ID>` | positional | yes |  | Scoring grid id from `score policies` |
+| `--stream` | option | no |  | Only rounds whose stream or category contains this text (case-insensitive) |
+| `--since` | option | no |  | Earliest round date YYYY-MM-DD (default: about the last 24 months) |
 
 ## `anycase score diff`
 

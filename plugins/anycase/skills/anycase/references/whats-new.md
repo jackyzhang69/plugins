@@ -1,3 +1,7 @@
+# What's new in 1.3.8
+
+AnyCase can now show past official invitation rounds for programs that invite by score: `anycase score draws <policy-id>` lists the date, stream or category, lowest score invited and number invited for Express Entry, Alberta, British Columbia, Manitoba, Ontario and Québec. Rounds limited to certain applicants are marked, and past cut-offs are shown as history, not as a prediction.
+
 # What's new in 1.3.7
 
 AnyCase now delegates eligibility, scoring, CLB, LMIA, and live Job Bank prevailing wage lookups (`anycase wages <noc>`) over HTTP to the unified server engine, keeping the CLI lightweight while serving all 4 new federal pathways (`federal_rcip`, `federal_fcip`, `federal_pgwp`, `federal_sowp`) and refreshed 2026 rules server-side.
