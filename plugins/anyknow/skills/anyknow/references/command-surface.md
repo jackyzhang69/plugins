@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anyknow command reference
 
-Generated from `anyknow commands --json` (version `0.1.25`). Every public command is listed.
+Generated from `anyknow commands --json` (version `0.1.26`). Every public command is listed.
 
 ## `anyknow commands`
 

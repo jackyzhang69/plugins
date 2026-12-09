@@ -55,23 +55,37 @@ for path in root.rglob("*"):
         actual_files.add(relative)
     elif not path.is_dir():
         errors.append(f"special file is forbidden: {relative}")
-if actual_files != expected_files:
-    errors.append(f"package allowlist mismatch: extra={sorted(actual_files - expected_files)!r} missing={sorted(expected_files - actual_files)!r}")
-
 try:
     manifest = json.loads((root / "runtime-manifest.json").read_text(encoding="utf-8"))
 except Exception as exc:
     manifest = {}
     errors.append(f"invalid runtime-manifest.json: {exc}")
+is_slim = isinstance(manifest.get("bootstrap"), dict) and manifest["bootstrap"].get("schema") == "jz.plugin.bootstrap.v1"
+if is_slim:
+    expected_files -= {
+        "bin/darwin-arm64/anyknow.sha256",
+        "bin/win32-x64/anyknow.exe.sha256",
+        "bin/linux-x64/anyknow.sha256",
+    }
+if actual_files != expected_files:
+    errors.append(f"package allowlist mismatch: extra={sorted(actual_files - expected_files)!r} missing={sorted(expected_files - actual_files)!r}")
 version = manifest.get("version")
 if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
     errors.append("runtime manifest version must be semver")
 if not re.fullmatch(r"[0-9a-f]{40}", str(manifest.get("source_sha", ""))):
     errors.append("runtime manifest source_sha must be one exact git commit")
-if manifest.get("configHome") != {
-    "darwin": "${HOME}/.jackyzhang.app/anyknow",
-    "win32": "${USERPROFILE}/.jackyzhang.app/anyknow",
-}:
+valid_config_homes = (
+    {
+        "darwin": "${HOME}/.jackyzhang.app/anyknow",
+        "win32": "${USERPROFILE}/.jackyzhang.app/anyknow",
+    },
+    {
+        "darwin": "${HOME}/.jackyzhang.app/anyknow",
+        "linux": "${HOME}/.jackyzhang.app/anyknow",
+        "win32": "${USERPROFILE}/.jackyzhang.app/anyknow",
+    },
+)
+if manifest.get("configHome") not in valid_config_homes:
     errors.append("runtime manifest configHome mismatch")
 
 try:
@@ -95,10 +109,11 @@ if set(platforms) != set(expected_platforms):
 for name, relative in expected_platforms.items():
     entry = platforms.get(name, {})
     path = root / relative
-    if entry.get("entrypoint") != relative:
+    manifest_rel = entry.get("path") or entry.get("entrypoint")
+    if manifest_rel != relative:
         errors.append(f"{name} entrypoint mismatch")
         continue
-    if path.is_file():
+    if path.is_file() and not is_slim:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if entry.get("sha256") != digest:
             errors.append(f"{name} checksum mismatch")

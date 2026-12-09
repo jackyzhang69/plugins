@@ -1,25 +1,38 @@
 {
-  "version": "0.1.25",
-  "source_sha": "d482752ce62c2c5095f000b84e92c27a1ca9f978",
+  "product": "anyknow",
+  "version": "0.1.26",
+  "source_sha": "0e8584c73ac4d14853854d2ea68632beabc7b574",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anyknow",
+    "linux": "${HOME}/.jackyzhang.app/anyknow",
     "win32": "${USERPROFILE}/.jackyzhang.app/anyknow"
+  },
+  "release": {
+    "host": "github-releases",
+    "repo": "jackyzhang69/plugins",
+    "tag": "anyknow-v0.1.26"
   },
   "platforms": {
     "darwin-arm64": {
+      "path": "bin/darwin-arm64/anyknow",
       "entrypoint": "bin/darwin-arm64/anyknow",
-      "sha256": "fb4cebf5ce3b50f61fed1497960f89e1cd869212295d21fb2f57eb3d8faf6b9f",
-      "size": 5411888
+      "asset": "anyknow-darwin-arm64",
+      "sha256": "bdf9b80c705b787c8ce6af67a7155d843951dae556c22735cfba055cd7c7ccaf",
+      "size": 5464512
     },
     "win32-x64": {
+      "path": "bin/win32-x64/anyknow.exe",
       "entrypoint": "bin/win32-x64/anyknow.exe",
-      "sha256": "73ae9e51cacd562f1eabd2c14458b84e2c9a07a1ad74d3ec4866267524a6a011",
-      "size": 6656512
+      "asset": "anyknow-win32-x64.exe",
+      "sha256": "972a215be42949bb238b9d3a3d27e7021f5c75d20d76cf0661e21f415b788110",
+      "size": 6746408
     },
     "linux-x64": {
+      "path": "bin/linux-x64/anyknow",
       "entrypoint": "bin/linux-x64/anyknow",
-      "sha256": "e277e53e9efafd50d69c8ced9d19d90cbafb2eb2a6f88dd36b3dc3a8e3b0b649",
-      "size": 12422248
+      "asset": "anyknow-linux-x64",
+      "sha256": "2ed0a34e5e74fd39fb50bebecc874d10d36a4121a99cc7cc43a5556bf7d1f807",
+      "size": 12539288
     }
   }
 }

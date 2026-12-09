@@ -74,7 +74,7 @@
       "description": "Private knowledge preparation, confirmed storage, search, browsing, export, feedback, and support pairing.",
       "name": "anyknow",
       "source": "./plugins/anyknow",
-      "version": "0.1.25"
+      "version": "0.1.26"
     },
     {
       "author": {

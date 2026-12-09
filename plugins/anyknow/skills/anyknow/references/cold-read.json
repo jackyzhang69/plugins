@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anyknow",
-  "version": "0.1.25",
+  "version": "0.1.26",
   "capabilities": [
     {
       "goal": "Check login, configuration, and service readiness.",
