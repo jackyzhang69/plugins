@@ -1,3 +1,3 @@
-# What's new in 1.9.18
+# What's new in 1.9.19
 
-Asking what FormBro can do (or invoking `@formbro` directly) now runs `formbro commands --json` after connecting and lists all current capabilities ordered by practical importance instead of a partial menu.
+The FormBro command-line tool and its webform runtime are now signed by the publisher on macOS (Developer ID, notarized) and Windows (Authenticode). Commands and behavior are unchanged from 1.9.18.
