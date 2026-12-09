@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "capabilities": [
     {
       "goal": "Save a platform token, sign in with email and password, or register a new account from standard input to connect AnyCase.",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "goal": "Run a three-state eligibility pre-screen against a program or local ruleset.",
+      "goal": "Run a three-state eligibility pre-screen against a server-governed program ruleset.",
       "command": [
         "anycase",
         "check-eligibility"
@@ -239,9 +239,22 @@
       "flags": [
         "--profile",
         "--program",
-        "--rules",
         "--policy-revision",
         "--format",
+        "--json"
+      ]
+    },
+    {
+      "goal": "Assess LMIA stream eligibility, advertising rules, live CMA unemployment, and Job Bank wages.",
+      "command": [
+        "anycase",
+        "lmia"
+      ],
+      "flags": [
+        "--stream",
+        "--program",
+        "--profile",
+        "--cap-inputs",
         "--json"
       ]
     },
@@ -425,162 +438,6 @@
         "--case-dir",
         "--set",
         "--intent",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Derive a local case task pack and list unanswered items.",
-      "command": [
-        "anycase",
-        "case",
-        "derive"
-      ],
-      "flags": [
-        "--case-dir",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Emit a local case task package for downstream tools.",
-      "command": [
-        "anycase",
-        "case",
-        "plan"
-      ],
-      "flags": [
-        "--case-dir",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Apply the PostgreSQL case-store schema.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "migrate"
-      ],
-      "flags": [
-        "--json"
-      ]
-    },
-    {
-      "goal": "Seed the PostgreSQL case store with built-in templates and engine configuration.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "seed"
-      ],
-      "flags": [
-        "--json"
-      ]
-    },
-    {
-      "goal": "List cases stored in PostgreSQL.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "list"
-      ],
-      "flags": [
-        "--json"
-      ]
-    },
-    {
-      "goal": "Show engine targets for a template in the PostgreSQL case store.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "targets"
-      ],
-      "flags": [
-        "--template",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Print a case stored in PostgreSQL.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "show"
-      ],
-      "flags": [
-        "--case-id",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Create a PostgreSQL case from a program and template.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "init"
-      ],
-      "flags": [
-        "--program",
-        "--template",
-        "--case-id",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Derive a PostgreSQL case task pack and list unanswered items.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "derive"
-      ],
-      "flags": [
-        "--case-id",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Emit a PostgreSQL case task package for downstream tools.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "plan"
-      ],
-      "flags": [
-        "--case-id",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Record or merge answers in a PostgreSQL case, optionally checking its expected revision.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "update"
-      ],
-      "flags": [
-        "--case-id",
-        "--set",
-        "--intent",
-        "--expect-revision",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Delete a PostgreSQL case and its children.",
-      "command": [
-        "anycase",
-        "case",
-        "db",
-        "delete"
-      ],
-      "flags": [
-        "--case-id",
         "--json"
       ]
     },

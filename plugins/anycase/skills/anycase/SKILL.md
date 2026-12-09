@@ -75,8 +75,8 @@ If the user is not connected, note that search and remote catalogs require conne
 | CLB / IELTS General / CELPIP-G / PTE Core / TEF Canada / TCF Canada | [clb](references/clb.md): deterministic CLB conversion | Exact subscores when not provided |
 | Discover / list immigration programs & requirements | `programs list` / `programs describe <id>`: inspect supported streams and required fields | Jurisdiction (e.g. live discovery via programs list) |
 | Read published document-list options for a pathway and stage | `documents list --json`, then `documents resolve --pathway-id <pathway-id> --document-list-id <listed-id> --stage <stage> --channel <channel> --json` (channel defaults to `default`); retain `program_release_id`, `document_list_revision_id`, and `payload_sha256` | Exact pathway, stage, channel, and listed document-list selector |
-| Evaluate document-list applicability against local case facts | `documents evaluate --pathway-id <pathway-id> --document-list-id <listed-id> --stage <stage> --channel <channel> --program-release-id <release-id> --revision-id <revision-id> --payload-sha256 <hash> --facts <local-json> --as-of <YYYY-MM-DD> --json` uses all three exact pin flags from the resolve result, then evaluates locally; facts are not sent to ImmiCore | Local fact profile and explicit evaluation date |
-| Program eligibility pre-screen / BC PNP / LMIA / NSNP / PNP streams | `check-eligibility --program <id> --profile <path>`: evaluate client facts against declarative rulesets | Profile JSON path and target program ID |
+| Evaluate document-list applicability against local case facts | `documents evaluate --pathway-id <pathway-id> --document-list-id <listed-id> --stage <stage> --channel <channel> --program-release-id <release-id> --revision-id <revision-id> --payload-sha256 <hash> --facts <local-json> --as-of <YYYY-MM-DD> --json` uses all three exact pin flags from the resolve result, then evaluates locally; facts are not sent upstream | Local fact profile and explicit evaluation date |
+| Program eligibility pre-screen / BC PNP / LMIA / NSNP / PNP streams | `check-eligibility --program <id> --profile <path>` or `lmia --profile <path>`: evaluate client facts against authoritative server rulesets | Profile JSON path and target program or LMIA stream |
 | Points / policy-grid scoring, what-if, compare two score results | [score](references/score.md) | Applicant inputs and evaluation date |
 | Open or maintain a local case file (IMM 5708 intent, task plan) | [case](references/case.md) | Case id, program and template; each intent answer |
 | Tell Jacky / feedback | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft before send |
@@ -91,6 +91,13 @@ Playbooks: [connect](references/connect.md), [questions](references/questions.md
 
 Capability detail (not for first-session orientation):
 [references/capabilities.md](references/capabilities.md).
+
+## Binary resolution
+
+Resolve `$ANYCASE_BIN` in this order:
+1. `~/.jackyzhang.app/bin/anycase` (or `%USERPROFILE%\.jackyzhang.app\bin\anycase.exe` on Windows)
+2. `~/.jackyzhang.app/plugins/anycase/current/bin/<platform>/anycase` (`<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64`)
+3. Fallback: this plugin directory's `bin/<platform>/anycase` bootstrap stub, which materializes `~/.jackyzhang.app/plugins/anycase/current` and `~/.jackyzhang.app/bin/anycase` on first run.
 
 ## Command list (complete for this version)
 
@@ -118,7 +125,8 @@ Research, one search per question ([questions](references/questions.md) first). 
 Programs, eligibility and documents:
 - `programs list [--jurisdiction <code>] [--category <word>] [--format <summary|json>]`: supported programs.
 - `programs describe <catalog-id> [--format <summary|json>]`: one program's requirements and metadata.
-- `check-eligibility --profile <file or -> [--program <id>] [--rules <file>] [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. The profile is JSON, `-` reads it from stdin; name the program with `--program`, or give a local ruleset with `--rules` instead; `--policy-revision` pins a revision.
+- `check-eligibility --profile <file or -> [--program <id>] [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. The profile is JSON, `-` reads it from stdin; name the program with `--program`; `--policy-revision` pins a revision.
+- `lmia --profile <file or -> [--stream <high_wage|low_wage|gts|agriculture|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds.
 - `wages <noc> [--province <code|name>] [--region <text>]`: live Job Bank prevailing wage lookup by NOC 2021 code (median, low, high, revision date, and LMIA wage tier).
 - `documents list`: published document lists per pathway.
 - `documents resolve --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>]`: the exact active document-list pin; `--stage` defaults to `eapr` and `--channel` to `default`; the three pin flags go together.
@@ -130,26 +138,12 @@ Scoring ([score](references/score.md)):
 - `score evaluate --policy <id> --inputs <file> [--as-of <date>] [--resume <token>] [--revision <n> --payload-sha256 <hash>]`: score one grid; `--resume` continues an earlier incomplete evaluation, the two pin flags go together and cannot be combined with `--resume`.
 - `score rank --inputs <file> [--as-of <date>]`: score every full-coverage grid and rank them.
 - `score whatif --policy <id> --inputs <file> --changes <file> [--as-of <date>]`: re-score after changing fields.
-- `score diff <old-result> <new-result>`: compare two saved results, offline.
+- `score diff <old-result> <new-result>`: compare two saved score results.
 
 Local case files ([case](references/case.md)):
 - `case init --program <code> --template <name> --case-id <id>`: open a case folder under the user's Cases folder.
 - `case show --case-dir <dir>`: print the case document.
 - `case update --case-dir <dir> [--set <key> <value>] [--intent <file>]`: record one answer with `--set`, or merge many from a file with `--intent`; give one of the two, not both.
-- `case derive --case-dir <dir>`: expand the task pack and list unanswered items.
-- `case plan --case-dir <dir>`: emit the task package for downstream tools.
-
-Optional PostgreSQL case store, the same operations as the local case files; available only when `ANYCASE_DATABASE_URL` is set:
-- `case db migrate`: apply the schema (safe to repeat).
-- `case db seed`: mirror the built-in templates and their engine config into the database.
-- `case db list`: list stored cases.
-- `case db targets --template <name>`: one template's engine targets.
-- `case db show --case-id <id>`: print one stored case.
-- `case db init --program <code> --template <name> --case-id <id>`: open a stored case.
-- `case db derive --case-id <id>`: expand the task pack and list unanswered items.
-- `case db plan --case-id <id>`: emit the task package.
-- `case db update --case-id <id> [--set <key> <value>] [--intent <file>] [--expect-revision <n>]`: record answers as in `case update`; `--expect-revision` refuses the write when it differs from the stored revision (default: the stored revision).
-- `case db delete --case-id <id>`: delete a stored case and its children.
 
 Pair session ([pair-session](references/pair-session.md)):
 - `pair join --code <code> --user-confirmed`: join Jacky's assistant; refused unless the user agreed, so pass `--user-confirmed` only after they did.

@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.6`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.7`). Every public command is listed.
 
 ## Global options
 
@@ -167,15 +167,25 @@ Submit feedback or issue report (Tell Jacky)
 
 ## `anycase check-eligibility`
 
-Check applicant and job offer eligibility against program rulesets
+Check applicant and job offer eligibility against server-governed program rulesets
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--profile` | option | yes |  | Path to client profile JSON (or '-' for stdin) |
-| `--rules` | option | no |  | Path to ruleset YAML file (mutually exclusive with --program and --policy-revision) |
-| `--program` | option | no |  | Program identifier (e.g. bcpnp_si_skilled_worker) |
-| `--policy-revision` | option | no |  | Pin a VKS policy revision id (requires VKS authority mode: the production default, or ANYCASE_VKS_POLICY_URL) |
+| `--program` | option | no |  | Program identifier (run 'anycase programs list' for available IDs) |
+| `--policy-revision` | option | no |  | Pin a specific policy revision ID |
 | `--format` | option | no |  | Output format: summary (human-readable) or json |
+
+## `anycase lmia`
+
+Assess LMIA stream eligibility, CMA unemployment, and wage thresholds
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `--stream` | option | no |  | LMIA stream: low_wage, high_wage, global_talent, or pr_support |
+| `--program` | option | no |  | Explicit LMIA program ID override |
+| `--profile` | option | yes |  | Path to LMIA profile JSON (or '-' for stdin) |
+| `--cap-inputs` | option | no |  | Optional path to low-wage cap inputs JSON |
 
 ## `anycase programs list`
 
@@ -235,7 +245,7 @@ Resolve the active immutable list and locally evaluate its applicability against
 | `--revision-id` | option | no |  | Exact document-list revision ID |
 | `--payload-sha256` | option | no |  | Expected canonical payload SHA-256 |
 | `--local-payload` | option | no |  | Evaluate an unpublished local canonical payload without network access; never treated as a published Program Release |
-| `--facts` | option | yes |  | Local JSON fact profile; it is not sent to ImmiCore |
+| `--facts` | option | yes |  | Local JSON fact profile; it is not sent upstream |
 | `--as-of` | option | yes |  | Explicit evaluation date in YYYY-MM-DD format |
 | `--jurisdiction` | option | no |  | Optional jurisdiction selector |
 | `--locale` | option | no |  | Optional locale selector |
@@ -301,128 +311,31 @@ Compare two result files produced by `score evaluate`; fully offline
 
 ## `anycase case init`
 
-Open a local case: pin the program release and stamp the template
+Open a local case document under ~/Cases/<case-id>/case.v2.json
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--program` | option | yes |  | Program code to pin: a catalog id, or the template's own program (e.g. canada.visitor.extension) |
-| `--template` | option | yes |  | Built-in case template (e.g. visitor-extension) |
+| `--program` | option | yes |  | Program code to record on the local case |
+| `--template` | option | yes |  | Case template identifier |
 | `--case-id` | option | yes |  | Case id: lowercase letters, digits, dashes (e.g. case-2026-vr-001) |
 
 ## `anycase case show`
 
-Pretty-print the case.v2.json document
+Pretty-print the local case.v2.json document
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
-| `--case-dir` | option | yes |  | Case folder (or the case.v2.json path; a legacy case.v1.json is upgraded on load) |
+| `--case-dir` | option | yes |  | Case folder (or the case.v2.json path) |
 
 ## `anycase case update`
 
-Typed intent update: value, "unknown", "none", or leave unset
+Update intent keys in the local case document
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--case-dir` | option | yes |  | Case folder (or the case.v2.json path) |
-| `--intent` | option | no |  | JSON file of intent keys merging into intent (typed strings or "unknown"/"none") |
-| `--set` | option | no |  | Set one intent key: --set <key> <value>; use "unknown" for unknown, "none" where the form allows a blank. Keys: the IMM 5708 task inputs (e.g. visit_purpose, visit_to_date, bg_criminal; see 'case plan') plus representative |
-
-## `anycase case derive`
-
-Expand the template task pack and list unresolved intent items
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-dir` | option | yes |  | Case folder (or the case.v2.json path) |
-| `--json` | flag | no |  | Output raw JSON |
-
-## `anycase case plan`
-
-Emit the declarative task package JSON for Bridge / AnyPDF / AnyWeb
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-dir` | option | yes |  | Case folder (or the case.v2.json path) |
-
-## `anycase case db migrate`
-
-Apply the checked-in schema to the PostgreSQL case store (idempotent)
-
-No arguments.
-
-## `anycase case db seed`
-
-Mirror the built-in templates and their AnyPDF/AnyWeb/Bridge config into the database
-
-No arguments.
-
-## `anycase case db list`
-
-List the cases stored in the database; read-only
-
-No arguments.
-
-## `anycase case db targets`
-
-Show one template's engine targets and pin config; read-only
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--template` | option | yes |  | Template id (e.g. visitor-extension) |
-
-## `anycase case db show`
-
-Pretty-print one stored case; read-only
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-id` | option | yes |  | Stored case id (e.g. case-2026-vr-001) |
-
-## `anycase case db init`
-
-Open a case in the database, pinning the program release and stamping the template
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--program` | option | yes |  | Program code to pin: a catalog id, or the template's own program |
-| `--template` | option | yes |  | Built-in case template (e.g. visitor-extension) |
-| `--case-id` | option | yes |  | New case id: lowercase letters, digits, dashes |
-
-## `anycase case db derive`
-
-Expand the template task pack for one stored case and list unresolved items; read-only
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-id` | option | yes |  | Stored case id (e.g. case-2026-vr-001) |
-| `--json` | flag | no |  | Output raw JSON |
-
-## `anycase case db plan`
-
-Emit the declarative task package JSON for one stored case; read-only
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-id` | option | yes |  | Stored case id (e.g. case-2026-vr-001) |
-
-## `anycase case db update`
-
-Apply a typed intent update to one stored case (CAS via --expect-revision)
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-id` | option | yes |  | Stored case id (e.g. case-2026-vr-001) |
-| `--intent` | option | no |  | JSON file of intent keys merging into intent (typed strings or "unknown"/"none") |
-| `--set` | option | no |  | Set one intent key: --set <key> <value>; use "unknown" for unknown, "none" where the form allows a blank. Keys: the IMM 5708 task inputs (e.g. visit_purpose, visit_to_date, bg_criminal; see 'case plan') plus representative |
-| `--expect-revision` | option | no |  | Expected current revision; a mismatch refuses the write (defaults to the stored revision) |
-
-## `anycase case db delete`
-
-Delete one stored case (children cascade; a missing case is an error)
-
-| Argument | Kind | Required | Values | Meaning |
-|---|---|---|---|---|
-| `--case-id` | option | yes |  | Stored case id (e.g. case-2026-vr-001) |
+| `--intent` | option | no |  | JSON file of intent keys to merge into the case |
+| `--set` | option | no |  | Set one intent key: --set <key> <value> |
 
 ## `anycase pair join`
 
