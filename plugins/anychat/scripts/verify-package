@@ -65,9 +65,46 @@ def sha256(path):
 
 ALLOWED = ["darwin-arm64", "linux-x64", "win32-x64"]
 
-# 1. Manifest schema version.
-if m.get("version") != 4:
-    errors.append(f"manifest.version is {m.get('version')!r}, expected 4")
+# 1. Manifest schema + product version + slim bootstrap contract.
+if m.get("schema") != "jz.plugin.bootstrap.v1":
+    errors.append(f"manifest.schema is {m.get('schema')!r}, expected 'jz.plugin.bootstrap.v1'")
+if m.get("product") != "anychat":
+    errors.append(f"manifest.product is {m.get('product')!r}, expected 'anychat'")
+if m.get("version") != pkg_version:
+    errors.append(f"manifest.version is {m.get('version')!r}, expected {pkg_version!r}")
+source_sha = m.get("source_sha")
+if not isinstance(source_sha, str) or len(source_sha) != 40 or any(
+    ch not in "0123456789abcdef" for ch in source_sha
+):
+    errors.append("manifest.source_sha must be a lowercase 40-character git commit")
+bootstrap = m.get("bootstrap")
+slim_stubs = {}
+if not isinstance(bootstrap, dict):
+    errors.append("manifest missing 'bootstrap' section")
+else:
+    if bootstrap.get("schema") != "jz.plugin.bootstrap.v1":
+        errors.append(
+            f"bootstrap.schema is {bootstrap.get('schema')!r}, expected 'jz.plugin.bootstrap.v1'"
+        )
+    stubs_map = bootstrap.get("stubs") if isinstance(bootstrap.get("stubs"), dict) else bootstrap
+    for plat in ALLOWED:
+        b = stubs_map.get(plat)
+        if isinstance(b, dict):
+            if not b.get("path") or not b.get("sha256") or not isinstance(b.get("size"), int) or b["size"] <= 0:
+                errors.append(f"bootstrap.{plat} must declare path, sha256, and positive size")
+            else:
+                slim_stubs[plat] = b
+    if slim_stubs and set(slim_stubs) != set(ALLOWED):
+        errors.append(f"bootstrap stubs must cover all platforms {ALLOWED!r}, got {sorted(slim_stubs)!r}")
+is_slim = bool(slim_stubs)
+config_home = m.get("configHome")
+if not isinstance(config_home, dict):
+    errors.append("manifest missing 'configHome'")
+else:
+    for os_key in ("darwin", "linux", "win32"):
+        val = str(config_home.get(os_key, "")).replace("\\", "/")
+        if ".jackyzhang.app/anychat" not in val:
+            errors.append(f"configHome.{os_key} must resolve under ~/.jackyzhang.app/anychat")
 
 # 2. Platforms allowlist: enforced globally and per component.
 allowed = m.get("allowedPlatforms")
@@ -166,19 +203,34 @@ for comp in ("binary", "helper"):
             errors.append(f"{comp}.{plat}: staged artifact missing or unsafe: {rel}")
             continue
         actual = sha256(artifact)
-        if actual != recorded:
-            errors.append(
-                f"{comp}.{plat}: sha256 drift for {rel}: manifest={recorded} actual={actual}"
-            )
-        sidecar = artifact.parent / (artifact.name + ".sha256")
-        if sidecar.is_symlink() or not sidecar.is_file():
-            errors.append(f"{comp}.{plat}: sidecar missing or unsafe: {sidecar.name}")
-        else:
-            side_val = sidecar.read_text().strip().split()[0]
-            if side_val != recorded:
+        if comp == "binary" and is_slim:
+            stub_rec = slim_stubs[plat]
+            if actual != stub_rec["sha256"]:
                 errors.append(
-                    f"{comp}.{plat}: sidecar {sidecar.name}={side_val} != manifest {recorded}"
+                    f"bootstrap.{plat}: sha256 drift for {rel}: manifest={stub_rec['sha256']} actual={actual}"
                 )
+            if artifact.stat().st_size != stub_rec["size"]:
+                errors.append(
+                    f"bootstrap.{plat}: size drift for {rel}: manifest={stub_rec['size']} actual={artifact.stat().st_size}"
+                )
+        else:
+            if actual != recorded:
+                errors.append(
+                    f"{comp}.{plat}: sha256 drift for {rel}: manifest={recorded} actual={actual}"
+                )
+            if isinstance(entry.get("size"), int) and artifact.stat().st_size != entry["size"]:
+                errors.append(
+                    f"{comp}.{plat}: size drift for {rel}: manifest={entry['size']} actual={artifact.stat().st_size}"
+                )
+            sidecar = artifact.parent / (artifact.name + ".sha256")
+            if sidecar.is_symlink() or not sidecar.is_file():
+                errors.append(f"{comp}.{plat}: sidecar missing or unsafe: {sidecar.name}")
+            else:
+                side_val = sidecar.read_text().strip().split()[0]
+                if side_val != recorded:
+                    errors.append(
+                        f"{comp}.{plat}: sidecar {sidecar.name}={side_val} != manifest {recorded}"
+                    )
 
 # The shipped bin tree is an exact allowlist. Stale, extra, symlinked, or
 # special entries must not hitchhike in a package after a profile change.
@@ -220,7 +272,7 @@ if missing_bin:
 #    is pinned by sha256 (checked above) + same-checkout build (stage-package).
 import subprocess
 main_darwin = root / m.get("binary", {}).get("platforms", {}).get("darwin-arm64", {}).get("entrypoint", "")
-if main_darwin.is_file():
+if not is_slim and main_darwin.is_file():
     try:
         # A signed macOS binary can remain launch-suspended while the OS
         # verifies/notarization services settle. Keep this bounded but above

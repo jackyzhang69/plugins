@@ -1,5 +1,4 @@
-# AnyChat — what changed in 0.1.111
+# AnyChat — what changed in 0.1.113
 
-- Improved Windows archive setup reliability with shard lock waiting, complete shard diagnosis, and single-pass status reporting.
-- Fixed update-hold recovery on Windows when Administrator or ACL permissions are involved.
-- Added bounded retry for transient descriptor reads during archive access.
+- Unified plugin lifecycle, hardware-sealed login slots, and slim bootstrap packaging across macOS, Windows, and Linux.
+- Existing Portal tokens and shared single-sign-in across official plugins continue to work as before.

@@ -15,20 +15,6 @@ Use this order for research queries:
 7. Follow `media_ref` only for relevant attachments; never enumerate a year of media by default.
 8. Summarize with the reported limitations.
 
-### When to prefer answer ranking (`--rerank` if advertised)
-
-Discover the live flag from `"$ANYCHAT_BIN" commands --json` / help. Do not
-invent flags that the current install does not list.
-
-Default search stays on this computer and returns time-ordered matches. Use
-`--rerank` only after the user explicitly allows remote answerhood judgment for
-this request, and only on **global keyword search** when ordinary results are
-dominated by acknowledgements or in-progress chatter. Ranking may send up to 12
-candidate excerpts to an external ranking service. Do not use it for chronology
-dumps, exports, scoped friend/group queries, or when coverage still needs
-another local page first. Never add `--rerank` based only on an inferred need;
-do not ask the human to configure a provider or key.
-
 ## Run the user's request first
 
 Run the intended query command first. If AnyChat returns a typed readiness envelope, keep its opaque `resume_token` private, follow only the returned `continue_args`, and satisfy [setup](setup.md). When provision reports `ready` for that ordinary request, run `"$ANYCHAT_BIN" resume --token-stdin` and pipe the saved token on stdin. A `ready` envelope has no `continue_args` and no `resume_token`; do not wait for a continuation that will not appear. AnyChat then executes the sealed original query itself. Never reconstruct the query, put the token on argv, or ask the human to repeat the request. Do not announce setup when it succeeds only to unblock the requested result. An explicit “开通本机档案” with no pending request ends at `ready`.

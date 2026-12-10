@@ -196,17 +196,17 @@ request on advisory failure.
 
 ## §B. Resolve binary
 
-Prefer the packaged binary next to this skill
-(`…/plugins/anychat/current/bin/<platform>/anychat`), not a leftover PATH winner.
+Prefer the canonical AnyChat install, never trusting an ambient `anychat` on `PATH` first and never using `~/.local/bin/`:
 
 1. `$ANYCHAT_BIN` if set, executable, matching native platform, and not older than the canonical current package
-2. Compare the active plugin runtime with the canonical current package and use the newer valid binary (active runtime wins a version tie):
-   - Claude plugin root / cache: `…/anychat/<latest-ver>/bin/<platform>/anychat` or `$CLAUDE_PLUGIN_ROOT/bin/<platform>/anychat[.exe]`
+2. Canonical unified entrypoint:
+   - macOS / Linux: `~/.jackyzhang.app/bin/anychat` (or `$JACKYZHANG_APP_HOME/bin/anychat`)
+   - Windows: `%USERPROFILE%\.jackyzhang.app\bin\anychat.exe`
+3. Canonical current package binary:
+   - `~/.jackyzhang.app/plugins/anychat/current/bin/<platform>/anychat[.exe]`
+4. Active plugin package / bundle (for first-run bootstrap or upgrade `doctor --repair-install`):
+   - Claude plugin root / cache: `…/anychat/<latest-ver>/bin/<platform>/anychat[.exe]` or `$CLAUDE_PLUGIN_ROOT/bin/<platform>/anychat[.exe]`
    - DeepSeek Harness bundle: this skill's base directory is `<bundle>/skills/anychat`; the binary is `<bundle>/bin/<platform>/anychat[.exe]` (two directories up from the skill base)
-   - Canonical current: `~/.jackyzhang.app/plugins/anychat/current/bin/<platform>/anychat`
-3. Canonical standalone installation:
-   - macOS: `$HOME/.local/bin/anychat` · Windows: `%USERPROFILE%\.local\bin\anychat.exe` (verify it is not older than the active plugin)
-4. `command -v anychat` / `where anychat` (last resort fallback)
 
 Export `ANYCHAT_BIN` once per session. On Windows use `anychat.exe`.
 

@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anychat command reference
 
-Generated from `anychat commands --json` (version `0.1.111`). Every public command is listed.
+Generated from `anychat commands --json` (version `0.1.113`). Every public command is listed.
 
 ## `anychat login`
 
@@ -142,7 +142,6 @@ Global keyword search (no target required)
 |---|---|---|---|---|
 | `--keyword` | option | no |  | Text to search for. Optional when --person names someone you have already linked |
 | `--keywords` | option | no |  | Match any term. Repeat the flag or pass a comma-separated list |
-| `--rerank` | flag | no |  | Explicitly allow remote Jev answerhood reranking of returned candidates |
 | `--person` | option | no |  | Someone you have already linked (`anychat identity list`). Searches every account you confirmed for them, on every platform |
 | `--days` | option | no |  | Look back this many days |
 | `--limit` | option | no |  | Maximum number of results to return |
@@ -175,7 +174,6 @@ Export transcript (alias of query with file-friendly defaults)
 | `--since-unix` | option | no |  | Incremental (E4): only messages with create_time >= this unix seconds (overrides --days) |
 | `--keyword` | option | no |  | Only export messages containing this text |
 | `--keywords` | option | no |  | Match any term. Repeat the flag or pass a comma-separated list |
-| `--rerank` | flag | no |  | Explicitly allow remote Jev answerhood reranking of returned candidates |
 | `--type` | option | no | `all`, `text`, `voice`, `image`, `file`, `link` | Only export this kind of message (all, text, voice, image, file, link) |
 | `--limit` | option | no |  | Maximum number of messages to export |
 | `--format` | option | no | `text`, `json`, `md` | Output format: text, json or md |
@@ -195,7 +193,6 @@ Scoped query (friend / group / person-in-groups / …)
 | `--since-unix` | option | no |  | Incremental (E4): only messages with create_time >= this unix seconds (overrides --days) |
 | `--keyword` | option | no |  | Only return messages containing this text |
 | `--keywords` | option | no |  | Match any term. Repeat the flag or pass a comma-separated list |
-| `--rerank` | flag | no |  | Explicitly allow remote Jev answerhood reranking of returned candidates |
 | `--type` | option | no | `all`, `text`, `voice`, `image`, `file`, `link` | Only return this kind of message (all, text, voice, image, file, link) |
 | `--limit` | option | no |  | Maximum number of messages to return |
 | `--context` | option | no |  | Include ±N neighboring messages around keyword hits (F5) |
