@@ -1,3 +1,9 @@
+# What's new in 1.3.9
+
+Two corrections to what AnyCase told you before. First, scoring, eligibility, LMIA and CLB conversion are calculated on the AnyCase server, so the facts you give for them are sent there; earlier notes saying scoring inputs stay on your computer were wrong, and only the case folders and document-list evaluation (where your facts file never leaves your computer) stay local. Second, almost every command needs you to be signed in: `clb` does, and `score diff` without signing in only says whether two results are identical.
+
+Smaller fixes: the guide now lists the right LMIA stream names (`high_wage`, `low_wage`, `global_talent`, `pr_support`) and the right result limits, invitation-round tables print in English, and the install check no longer shows a meaningless CLB table line.
+
 # What's new in 1.3.8
 
 AnyCase can now show past official invitation rounds for programs that invite by score: `anycase score draws <policy-id>` lists the date, stream or category, lowest score invited and number invited for Express Entry, Alberta, British Columbia, Manitoba, Ontario and Québec. Rounds limited to certain applicants are marked, and past cut-offs are shown as history, not as a prediction.
@@ -43,7 +49,8 @@ skips online checks until you sign in.
 
 Scoring now requires an internet connection and AnyCase sign-in to fetch
 published scoring rules. Applicant inputs are still evaluated on your device,
-and `score diff` works offline.
+and `score diff` works offline. (Superseded: since 1.3.7 scoring runs on the
+AnyCase server and your inputs are sent to it.)
 
 # What's new in 1.2.13
 

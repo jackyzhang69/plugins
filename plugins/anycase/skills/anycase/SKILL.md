@@ -54,12 +54,12 @@ When signed in and the user asks about current corpora or supported streams, als
 Present **all** discovered capabilities ordered by practical importance (never omit capabilities or reduce AnyCase to search + CLB):
 1. **Legal, policy & PNP research** — Federal Court / FCA / SCC / IRB case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
 2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), and official pathway document-list resolution & local evaluation.
-3. **Local case files** — structured case folders and task packages for downstream tools (plus optional PostgreSQL case store when `ANYCASE_DATABASE_URL` is set).
+3. **Local case files** — structured case folders and task packages for downstream tools.
 4. **Practitioner notes & private confirmed knowledge** — synthesized practitioner field notes and the user's own private confirmed knowledge.
 5. **Feedback, live support & account** — Tell Jacky feedback, live pair session with Jacky's assistant, and account connection.
 6. **CLB conversion (secondary)** — deterministic Canadian Language Benchmark conversion from IELTS, CELPIP, PTE, TEF, and TCF scores.
 
-If the user is not connected, note that search and remote catalogs require connecting once ([connect](references/connect.md)), while local tools (`clb`, `case`, `score diff`, offline document evaluation) work without sign-in.
+If the user is not connected, note that connecting once ([connect](references/connect.md)) is required for almost everything: research, `clb`, programs, eligibility, LMIA, wages, document lists and all scoring commands run on the AnyCase server and need sign-in. Without it only `case` (local files), `documents evaluate --local-payload`, `commands`, `whoami`, `doctor` and `login` work; `score diff` without sign-in only reports whether two result files are identical. `documents evaluate` with a published list asks the server only for the list; the facts file stays on this machine. Scoring, eligibility and LMIA send the user's inputs file to the AnyCase server, so say so before running them on a real applicant.
 
 ## Agent router — intents
 
@@ -97,7 +97,7 @@ Capability detail (not for first-session orientation):
 Resolve `$ANYCASE_BIN` in this order:
 1. `~/.jackyzhang.app/bin/anycase` (or `%USERPROFILE%\.jackyzhang.app\bin\anycase.exe` on Windows)
 2. `~/.jackyzhang.app/plugins/anycase/current/bin/<platform>/anycase` (`<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64`)
-3. Fallback: this plugin directory's `bin/<platform>/anycase` bootstrap stub, which materializes `~/.jackyzhang.app/plugins/anycase/current` and `~/.jackyzhang.app/bin/anycase` on first run.
+3. Fallback: this plugin directory's own `bin/<platform>/anycase`, the real binary that ships inside the package (there is no download step). Run `doctor --repair-install` with it to make this package the installed copy (steps 1 and 2).
 
 ## Command list (complete for this version)
 
@@ -126,7 +126,7 @@ Programs, eligibility and documents:
 - `programs list [--jurisdiction <code>] [--category <word>] [--format <summary|json>]`: supported programs.
 - `programs describe <catalog-id> [--format <summary|json>]`: one program's requirements and metadata.
 - `check-eligibility --profile <file or -> [--program <id>] [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. The profile is JSON, `-` reads it from stdin; name the program with `--program`; `--policy-revision` pins a revision.
-- `lmia --profile <file or -> [--stream <high_wage|low_wage|gts|agriculture|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds.
+- `lmia --profile <file or -> [--stream <high_wage|low_wage|global_talent|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds.
 - `wages <noc> [--province <code|name>] [--region <text>]`: live Job Bank prevailing wage lookup by NOC 2021 code (median, low, high, revision date, and LMIA wage tier).
 - `documents list`: published document lists per pathway.
 - `documents resolve --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>]`: the exact active document-list pin; `--stage` defaults to `eapr` and `--channel` to `default`; the three pin flags go together.

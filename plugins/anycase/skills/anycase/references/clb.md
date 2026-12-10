@@ -1,4 +1,4 @@
-# Immi-CLB Skill
+# CLB conversion
 
 Use this skill when you need to calculate CLB levels for Express Entry, PNP, or Study/Work permit eligibility.
 

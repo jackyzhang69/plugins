@@ -39,8 +39,8 @@ Fetches what is covered *now*. Never answer coverage from a bundled file.
 
 ## Practitioner operational intelligence (`notes`)
 
-Queries synthesized Canadian immigration operational workflows and practical
-case handling consensus. Playbook: [notes](notes.md).
+Queries synthesized Canadian immigration practitioner observations and
+practical workflow guidance. Playbook: [notes](notes.md).
 
 ## Private confirmed knowledge (`knowledge`)
 
@@ -57,9 +57,9 @@ TCF Canada) to official Canadian Language Benchmarks (CLB). Playbook:
 ## Tool execution templates
 
 ```bash
-anycase caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--mode <keyword|semantic|hybrid>] [--top <1-5>] --questions <path>
-anycase policy "<query>" [--lang <en|zh>] [--mode <keyword|semantic|hybrid>] [--top <1-10>] --questions <path>
-anycase manual "<query>" [--policy-code <code>] [--mode <keyword|semantic|hybrid>] [--top <1-10>] --questions <path>
+anycase caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
+anycase policy "<query>" [--lang <en|zh>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
+anycase manual "<query>" [--policy-code <code>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
 anycase pnp "<query>" [--province <code>] [--stream <name>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
 anycase coverage
 anycase notes "<query>" [--top <1-5>] --questions <path>

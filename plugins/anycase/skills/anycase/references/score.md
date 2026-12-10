@@ -1,10 +1,12 @@
 # Policy-grid scoring (AnyCase)
 
 Scores an applicant's facts against a published points grid (for example a
-provincial or federal selection grid). The grids and their rules come from the
-signed-in AnyCase service; the arithmetic runs on this device, and the
-applicant's inputs are never sent anywhere. A score compares an applicant with
-a grid. It is not an eligibility finding and not a success rate.
+provincial or federal selection grid). Scoring runs on the AnyCase server: the
+applicant's inputs file (and, for `score diff`, the saved result files) is sent
+to the server over HTTPS, and every scoring command needs sign-in. Tell the user
+this before running a score on a real applicant, and send only the fields the
+grid asks for. A score compares an applicant with a grid. It is not an
+eligibility finding and not a success rate.
 
 ## Order of work
 
@@ -31,8 +33,10 @@ a grid. It is not an eligibility finding and not a success rate.
    re-scores after changes. The changes file is a JSON list of
    `{"field": ..., "value": ...}` objects.
 7. `anycase score diff <old-result> <new-result>` compares two result files
-   saved earlier from `score evaluate --json`. It works offline and needs no
-   sign-in.
+   saved earlier from `score evaluate --json`. When signed in, the server
+   returns the full comparison (both files are sent to it); without sign-in or
+   a connection the command still runs but only says whether the two files are
+   identical.
 8. `anycase score draws <policy-id> [--stream <text>] [--since <YYYY-MM-DD>] --json`
    lists recent official invitation rounds for that grid, newest first: date,
    stream or category, lowest score invited and number invited. `--stream`

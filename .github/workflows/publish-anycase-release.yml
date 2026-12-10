@@ -1,0 +1,75 @@
+name: publish-anycase-release
+
+# Installed into jackyzhang69/plugins by the AnyCase publisher
+# (scripts/official-plugin/publish-official-plugin.py --publish-releases).
+# It reacts only to an anycase-vX.Y.Z tag pushed by that publisher after the
+# signed package commit is on main, or to an explicit retry dispatch. The Release
+# carries the three signed binaries named by plugins/anycase/runtime-manifest.json,
+# so the tag/Release that manifest and the dsh install line point at exist.
+on:
+  push:
+    tags:
+      - "anycase-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing anycase-v* marketplace tag to retry
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-anycase-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: [self-hosted, macOS, ARM64, plugins-release-69]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+      - name: Verify the tagged package against its manifest and stage assets
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          bash plugins/anycase/scripts/verify-package
+          python3 - "$RELEASE_TAG" plugins/anycase <<'PY'
+          import hashlib, json, pathlib, re, shutil, sys
+          tag, root = sys.argv[1], pathlib.Path(sys.argv[2])
+          if not re.fullmatch(r"anycase-v\d+\.\d+\.\d+", tag):
+              raise SystemExit("invalid AnyCase release tag")
+          manifest = json.loads((root / "runtime-manifest.json").read_text())
+          if manifest["release"].get("tag") != tag or manifest["version"] != tag.removeprefix("anycase-v"):
+              raise SystemExit("marketplace tag does not match the AnyCase manifest")
+          out = pathlib.Path("release-assets")
+          out.mkdir()
+          platforms = manifest["platforms"]
+          if set(platforms) != {"darwin-arm64", "linux-x64", "win32-x64"}:
+              raise SystemExit("manifest must pin darwin-arm64, linux-x64 and win32-x64")
+          for entry in platforms.values():
+              src = root / entry["entrypoint"]
+              data = src.read_bytes()
+              if hashlib.sha256(data).hexdigest() != entry["sha256"] or len(data) != entry["size"]:
+                  raise SystemExit(f"tagged binary disagrees with manifest: {entry['entrypoint']}")
+              shutil.copyfile(src, out / entry["asset"])
+          PY
+      - name: Create marketplace GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "release $RELEASE_TAG already exists; leaving it unchanged"
+            exit 0
+          fi
+          gh release create "$RELEASE_TAG" \
+            --verify-tag \
+            --title "AnyCase ${RELEASE_TAG#anycase-v}" \
+            --notes "AnyCase ${RELEASE_TAG#anycase-v}: macOS notarized, Windows Authenticode-signed, Linux unsigned. SHA-256 sums are in plugins/anycase/runtime-manifest.json." \
+            release-assets/*

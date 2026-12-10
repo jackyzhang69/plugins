@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.8`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.3.9`). Every public command is listed.
 
 ## Global options
 
@@ -269,7 +269,7 @@ Show the input contract (fields to collect) for one scoring grid
 
 ## `anycase score evaluate`
 
-Evaluate one scoring grid on this device from an inputs JSON file; prints the score breakdown, or the missing inputs with a resume token
+Evaluate one scoring grid from an inputs JSON file; the inputs are sent to the AnyCase server for scoring and need sign-in; prints the score breakdown, or the missing inputs with a resume token
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
@@ -312,7 +312,7 @@ Show recent official invitation rounds (cut-off scores) for one scoring grid; hi
 
 ## `anycase score diff`
 
-Compare two result files produced by `score evaluate`; fully offline
+Compare two result files produced by `score evaluate`; the AnyCase server computes the comparison when signed in, otherwise this only reports whether the two files are identical
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|

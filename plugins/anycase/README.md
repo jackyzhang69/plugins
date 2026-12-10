@@ -1,9 +1,9 @@
 <!-- generated-by: render_public_plugin_docs.py ; do not edit -->
 # anycase
 
-Version `1.3.8`.
+Version `1.3.9`.
 
-Canadian Immigration Intelligence via the anycase router: Federal Court precedents, IRCC policy & Q&A, and CLB statutory calculators.
+Canadian immigration intelligence for practitioners: Federal Court case law, IRCC policy and Program Delivery Instructions, provincial nominee programs, eligibility pre-screens, LMIA and wage lookups, points-grid scoring with invitation rounds, document lists and CLB conversion. Runs on the AnyCase server and needs sign-in.
 
 Platforms: macOS Apple Silicon (`darwin-arm64`), Windows x64 (`win32-x64`), Linux x64 (`linux-x64`).
 
