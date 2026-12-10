@@ -54,6 +54,13 @@ Converts language exam results (IELTS General, CELPIP-G, PTE Core, TEF Canada,
 TCF Canada) to official Canadian Language Benchmarks (CLB). Playbook:
 [clb](clb.md).
 
+## Occupation codes and wages (`noc`, `wages`)
+
+Finds candidate NOC 2021 occupations from a job title or the real duties, shows
+the official text of one occupation, and looks up Job Bank wages by city or
+economic region. The host agent compares the duties and recommends the best fit.
+Playbook: [noc](noc.md).
+
 ## Tool execution templates
 
 ```bash

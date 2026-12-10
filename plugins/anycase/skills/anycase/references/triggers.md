@@ -24,3 +24,5 @@
 - PNP
 - BCPNP
 - LMIA
+- NOC code
+- prevailing wage

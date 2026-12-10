@@ -1,7 +1,7 @@
 <!-- generated-by: render_public_plugin_docs.py ; do not edit -->
 # anycase
 
-Version `1.3.9`.
+Version `1.4.0`.
 
 Canadian immigration intelligence for practitioners: Federal Court case law, IRCC policy and Program Delivery Instructions, provincial nominee programs, eligibility pre-screens, LMIA and wage lookups, points-grid scoring with invitation rounds, document lists and CLB conversion. Runs on the AnyCase server and needs sign-in.
 

@@ -13,7 +13,7 @@ when_to_use: |-
   Program Delivery Instructions, coverage, field notes, private knowledge,
   my notes, personal notes, CLB, IELTS General,
   CELPIP-G, PTE Core, TEF Canada, TCF Canada, Provincial Nominee Program,
-  PNP, BCPNP, NSNP, LMIA, connect / log in, tell Jacky,
+  PNP, BCPNP, NSNP, LMIA, NOC code, prevailing wage, connect / log in, tell Jacky,
   connect with Jacky, pair session, join code from Jacky.
   Fill IMM5257 is not this product.
 ---
@@ -53,13 +53,13 @@ When signed in and the user asks about current corpora or supported streams, als
 
 Present **all** discovered capabilities ordered by practical importance (never omit capabilities or reduce AnyCase to search + CLB):
 1. **Legal, policy & PNP research** — Federal Court / FCA / SCC / IRB case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
-2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), and official pathway document-list resolution & local evaluation.
+2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), official pathway document-list resolution & local evaluation, NOC 2021 code finding, and Job Bank wages.
 3. **Local case files** — structured case folders and task packages for downstream tools.
 4. **Practitioner notes & private confirmed knowledge** — synthesized practitioner field notes and the user's own private confirmed knowledge.
 5. **Feedback, live support & account** — Tell Jacky feedback, live pair session with Jacky's assistant, and account connection.
 6. **CLB conversion (secondary)** — deterministic Canadian Language Benchmark conversion from IELTS, CELPIP, PTE, TEF, and TCF scores.
 
-If the user is not connected, note that connecting once ([connect](references/connect.md)) is required for almost everything: research, `clb`, programs, eligibility, LMIA, wages, document lists and all scoring commands run on the AnyCase server and need sign-in. Without it only `case` (local files), `documents evaluate --local-payload`, `commands`, `whoami`, `doctor` and `login` work; `score diff` without sign-in only reports whether two result files are identical. `documents evaluate` with a published list asks the server only for the list; the facts file stays on this machine. Scoring, eligibility and LMIA send the user's inputs file to the AnyCase server, so say so before running them on a real applicant.
+If the user is not connected, note that connecting once ([connect](references/connect.md)) is required for almost everything: research, `clb`, programs, eligibility, LMIA, NOC, wages, document lists and all scoring commands run on the AnyCase server and need sign-in. Without it only `case` (local files), `documents evaluate --local-payload`, `commands`, `whoami`, `doctor` and `login` work; `score diff` without sign-in only reports whether two result files are identical. `documents evaluate` with a published list asks the server only for the list; the facts file stays on this machine. Scoring, eligibility and LMIA send the user's inputs file to the AnyCase server, so say so before running them on a real applicant.
 
 ## Agent router — intents
 
@@ -77,6 +77,7 @@ If the user is not connected, note that connecting once ([connect](references/co
 | Read published document-list options for a pathway and stage | `documents list --json`, then `documents resolve --pathway-id <pathway-id> --document-list-id <listed-id> --stage <stage> --channel <channel> --json` (channel defaults to `default`); retain `program_release_id`, `document_list_revision_id`, and `payload_sha256` | Exact pathway, stage, channel, and listed document-list selector |
 | Evaluate document-list applicability against local case facts | `documents evaluate --pathway-id <pathway-id> --document-list-id <listed-id> --stage <stage> --channel <channel> --program-release-id <release-id> --revision-id <revision-id> --payload-sha256 <hash> --facts <local-json> --as-of <YYYY-MM-DD> --json` uses all three exact pin flags from the resolve result, then evaluates locally; facts are not sent upstream | Local fact profile and explicit evaluation date |
 | Program eligibility pre-screen / BC PNP / LMIA / NSNP / PNP streams | `check-eligibility --program <id> --profile <path>` or `lmia --profile <path>`: evaluate client facts against authoritative server rulesets | Profile JSON path and target program or LMIA stream |
+| Find or check a NOC code for a job | Follow [noc](references/noc.md): `noc find` returns candidates, then you compare the real duties with the official text, rule out neighbours and give a best fit, a runner-up and reasons. Never answer from the job title or the search order alone, and never pick a code because it is better for immigration | Actual duties when missing; one distinguishing question when two codes remain |
 | Points / policy-grid scoring, what-if, compare two score results | [score](references/score.md) | Applicant inputs and evaluation date |
 | Open or maintain a local case file (IMM 5708 intent, task plan) | [case](references/case.md) | Case id, program and template; each intent answer |
 | Tell Jacky / feedback | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft before send |
@@ -85,7 +86,7 @@ If the user is not connected, note that connecting once ([connect](references/co
 Playbooks: [connect](references/connect.md), [questions](references/questions.md), [caselaw](references/caselaw.md),
 [policy](references/policy.md), [manual](references/manual.md), [pnp](references/pnp.md),
 [notes](references/notes.md), [knowledge](references/knowledge.md), [clb](references/clb.md),
-[score](references/score.md), [case](references/case.md),
+[noc](references/noc.md), [score](references/score.md), [case](references/case.md),
 [tell-jacky](references/tell-jacky.md),
 [pair-session](references/pair-session.md).
 
@@ -127,7 +128,9 @@ Programs, eligibility and documents:
 - `programs describe <catalog-id> [--format <summary|json>]`: one program's requirements and metadata.
 - `check-eligibility --profile <file or -> [--program <id>] [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. The profile is JSON, `-` reads it from stdin; name the program with `--program`; `--policy-revision` pins a revision.
 - `lmia --profile <file or -> [--stream <high_wage|low_wage|global_talent|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds.
-- `wages <noc> [--province <code|name>] [--region <text>]`: live Job Bank prevailing wage lookup by NOC 2021 code (median, low, high, revision date, and LMIA wage tier).
+- `wages <noc> [--province <code|name>] [--region <text>]`: live Job Bank prevailing wage lookup by NOC 2021 code (median, low, high, revision date, and LMIA wage tier). `--region` takes a city or an economic region; pass `--province` with it. Tell the user which area the wage is for (`region_resolution`: the area's own figure, or a provincial or national fallback); when it lists choices instead of a wage, ask the user which area applies and never pick one yourself.
+- `noc find [--title <text>] [--duties <file or ->] [--top-k <n>]`: candidate NOC 2021 occupations for a job; give at least one of `--title` and `--duties`. Duties come only from a file or stdin, never as text in the command; `--top-k` defaults to 5 (1-20).
+- `noc show <code>`: one occupation's definition, main duties, employment requirements, exclusions and example titles.
 - `documents list`: published document lists per pathway.
 - `documents resolve --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>]`: the exact active document-list pin; `--stage` defaults to `eapr` and `--channel` to `default`; the three pin flags go together.
 - `documents evaluate --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>] [--local-payload <file>] --facts <file> --as-of <date> [--jurisdiction <code>] [--locale <locale>]`: evaluate a list against local facts; `--stage` and `--channel` default as for `documents resolve`; give the three pin flags from `documents resolve`, or `--local-payload` for an unpublished list, not both.

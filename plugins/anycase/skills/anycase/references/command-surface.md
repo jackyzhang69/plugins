@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.3.9`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.4.0`). Every public command is listed.
 
 ## Global options
 
@@ -420,3 +420,21 @@ Look up live Job Bank prevailing wages for a 5-digit NOC 2021 code
 | `<NOC>` | positional | yes |  | 5-digit NOC 2021 code (e.g. 21231) |
 | `--province` | option | no |  | Optional province filter (e.g. ON or Ontario) |
 | `--region` | option | no |  | Optional region/community filter (e.g. Toronto) |
+
+## `anycase noc find`
+
+Find candidate NOC 2021 occupations for a job title, a duties text, or both; give at least one; the text is sent to the AnyCase server and needs sign-in, so remove names first
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `--title` | option | no |  | Job title in English |
+| `--duties` | option | no |  | Text file of the job duties in English, or '-' for stdin; never the text itself |
+| `--top-k` | option | no |  | Maximum candidates to return (1-20) |
+
+## `anycase noc show`
+
+Show one NOC 2021 occupation: definition, main duties, employment requirements, exclusions and example titles; needs sign-in
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `<CODE>` | positional | yes |  | 5-digit NOC 2021 code (e.g. 73300) |

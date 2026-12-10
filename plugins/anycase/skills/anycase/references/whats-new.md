@@ -1,3 +1,9 @@
+# What's new in 1.4.0
+
+AnyCase can now find NOC codes. Give it a job title, a description of the duties, or both, and it returns the closest official NOC 2021 occupations with the reason each one matched; `anycase noc show <code>` prints the full official definition, duties, requirements and exclusions. Your assistant then compares the real duties with the official text and tells you the best fit, the runner-up and what is still unproven. It does not choose a code because it is better for immigration. The title and duties are sent to the AnyCase server, so names are removed first.
+
+Wage lookups now understand cities. Richmond, BC gives the Lower Mainland wage, and the answer says which area was used. When a name exists in several provinces you are asked which one, and when an area has no published wage you get the provincial figure, marked as such. LMIA checks now show the same regional wage; before, they could show the national figure.
+
 # What's new in 1.3.9
 
 Two corrections to what AnyCase told you before. First, scoring, eligibility, LMIA and CLB conversion are calculated on the AnyCase server, so the facts you give for them are sent there; earlier notes saying scoring inputs stay on your computer were wrong, and only the case folders and document-list evaluation (where your facts file never leaves your computer) stay local. Second, almost every command needs you to be signed in: `clb` does, and `score diff` without signing in only says whether two results are identical.

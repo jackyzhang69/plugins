@@ -1,6 +1,6 @@
 {
   "name": "dsh-anycase",
-  "version": "1.3.9",
+  "version": "1.4.0",
   "description": "AnyCase for DeepSeek Harness: Canadian immigration intelligence for practitioners: Federal Court case law, IRCC policy and Program Delivery Instructions, provincial nominee programs, eligibility pre-screens, LMIA and wage lookups, points-grid scoring with invitation rounds, document lists and CLB conversion. Runs on the AnyCase server and needs sign-in.",
   "license": "Proprietary",
   "author": {
