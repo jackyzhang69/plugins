@@ -132,7 +132,7 @@ Ask the live client for every argument of every command: `"$ANYPDF" commands --j
 - `whoami` shows which account this machine is signed in as.
 - `logout` removes the saved access key from this machine.
 - `doctor` checks, offline, that this machine is set up; `doctor --repair-install` installs this package as the only copy.
-- `read --input <absolute path> --mode content|structure` turns a local Office or PDF file into Markdown without uploading it.
+- `read --input <absolute path> --mode content` turns a local Office or PDF file into Markdown without uploading it.
 - `forms catalog` lists the forms available now; `forms resolve --query <text>` finds a form by name or number.
 - `forms schema --form-id <id>` shows what a form asks for, with its schema version and guidance.
 - `validate --form-id <id> --input <answers.json>` checks answers before anything is filled; add `--resolve-choice <field>` for choice fields.
@@ -169,8 +169,11 @@ are not dumped here.
 ```
 
 After a marketplace install or update, [connect](references/connect.md) repairs from this
-package into `~/.jackyzhang.app/plugins/anypdf/current`. Later agent commands
-use `$ANYPDF` at that `current` binary, not whichever `anypdf` is first on PATH.
+package into `~/.jackyzhang.app/plugins/anypdf/current` and maintains the canonical
+entry `~/.jackyzhang.app/bin/anypdf` (never `~/.local/bin`). Later agent commands
+resolve `$ANYPDF` in order: `$ANYPDF_BIN`, then `~/.jackyzhang.app/bin/anypdf`, then
+`~/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf` — never whichever
+`anypdf` happens to be first on PATH.
 
 ## Recovery before escalation
 

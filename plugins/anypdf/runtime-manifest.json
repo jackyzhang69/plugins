@@ -1,28 +1,51 @@
 {
+  "binary": {
+    "name": "anypdf",
+    "release": {
+      "host": "github-releases",
+      "repo": "jackyzhang69/plugins",
+      "tag": "anypdf-v0.7.42"
+    },
+    "version": "0.7.42"
+  },
+  "bootstrap": {
+    "schema": "jz.plugin.bootstrap.v1",
+    "stubs": {}
+  },
   "platforms": {
     "darwin-arm64": {
+      "asset": "anypdf-darwin-arm64",
       "checksum": "bin/darwin-arm64/anypdf.sha256",
       "entrypoint": "bin/darwin-arm64/anypdf",
-      "package_manifest_sha256": "683f42aa47b2ae0b427920d89fbd2e63110156f98b1b2c4ccc5700ca380512a1",
-      "sha256": "5fccb40394163e6a758d4ff7f361d179785479771d7c639cd89c34a227b2ac3d",
-      "size_bytes": 11265152
+      "package_manifest_sha256": "3dfdd685e994bc774c0f4a60b68581e04f4b19059d7a2e76d5a46ec8079424d8",
+      "path": "bin/darwin-arm64/anypdf",
+      "sha256": "54768c80484e89b2236e10490811864bdf9bf494e1c1939bbbef908709c79877",
+      "size": 10373136,
+      "size_bytes": 10373136
     },
     "linux-x64": {
+      "asset": "anypdf-linux-x64",
       "checksum": "bin/linux-x64/anypdf.sha256",
       "entrypoint": "bin/linux-x64/anypdf",
-      "package_manifest_sha256": "01ead174d954847675125cfd34bebf53f365cc42922462214dd58f4a410277d5",
-      "sha256": "e8e9ae0229b72460182e653d59f083286816c5887552c03c4e0155fe369f5bc3",
-      "size_bytes": 13007880
+      "package_manifest_sha256": "aaa243ee11d7269f81345b30c4e21132f67b1496ba9b655a00cf16e0922a3d43",
+      "path": "bin/linux-x64/anypdf",
+      "sha256": "9c78b4e90923734c0a4a8b8e7872786d16c64cedddf5ff5ff0b8ce5d332dd630",
+      "size": 12484528,
+      "size_bytes": 12484528
     },
     "win32-x64": {
+      "asset": "anypdf-win32-x64.exe",
       "checksum": "bin/win32-x64/anypdf.exe.sha256",
       "entrypoint": "bin/win32-x64/anypdf.exe",
-      "package_manifest_sha256": "a46a2cecc4417970b6cd69406bd799eb8d570b6ba337b2f2ae7ca8307c25654e",
-      "sha256": "ffe05ef54cd09e21efa7185f2164860bdd39e6c65633494a37372aa5bc02ae3d",
-      "size_bytes": 13655552
+      "package_manifest_sha256": "957ddb7e9f2742b4b8b8202f04f0d042c390f94122c0c8a2b0ffb5ce089564f3",
+      "path": "bin/win32-x64/anypdf.exe",
+      "sha256": "58655bed00845d9eefe9f14fce5880f6bd55434ec65e04dfa4d5f1b2dac228f7",
+      "size": 13918896,
+      "size_bytes": 13918896
     }
   },
+  "product": "anypdf",
   "schema_version": "3",
-  "source_sha": "7042a61fb45a8df7344540c0d28c8ff98f12835c",
-  "version": "0.7.41"
+  "source_sha": "26afa65368dbb965ca8147f91bbc5531c9597746",
+  "version": "0.7.42"
 }

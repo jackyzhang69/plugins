@@ -34,13 +34,15 @@ hosts included). Marketplace install commands are optional convenience.
    "$PACKAGE_BIN" doctor --repair-install
    ```
 
-2. Then use only the live copy:
+2. Then resolve `$ANYPDF` in canonical order (`$ANYPDF_BIN` → `~/.jackyzhang.app/bin/anypdf` → `~/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf`):
 
    ```bash
-   ANYPDF="$HOME/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf"
+   ANYPDF="${ANYPDF_BIN:-}"
+   [ -n "$ANYPDF" ] || [ ! -x "$HOME/.jackyzhang.app/bin/anypdf" ] || ANYPDF="$HOME/.jackyzhang.app/bin/anypdf"
+   [ -n "$ANYPDF" ] || ANYPDF="$HOME/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf"
    ```
 
-   Windows: `%USERPROFILE%\.jackyzhang.app\plugins\anypdf\current\bin\win32-x64\anypdf.exe`
+   Windows: `%ANYPDF_BIN%`, then `%USERPROFILE%\.jackyzhang.app\bin\anypdf.exe`, then `%USERPROFILE%\.jackyzhang.app\plugins\anypdf\current\bin\win32-x64\anypdf.exe`.
 
 **Skill-only attach:** if the host loaded only `skills/anypdf/` and there is no
 package-root `bin/`, require that the canonical CLI path above already exists

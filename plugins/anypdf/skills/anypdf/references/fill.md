@@ -35,8 +35,7 @@ tools unless the user asks for technical detail. Never show credentials.
 
 2. When the user's source materials are Office (docx/xlsx/pptx) or PDF, run
    `$ANYPDF read --input <absolute-path>` first (default `--mode content`) and
-   extract facts from that Markdown. Use `--mode structure` only when you need
-   the mechanical XFA/AcroForm field tree for fill mapping. `read` does not
+   extract facts from that Markdown. `read` does not
    upload the original file. Photos, screenshots, and scans: do not use
    `read`; look at the image or original yourself. Never upload those source
    files to AnyPDF fill or intake.

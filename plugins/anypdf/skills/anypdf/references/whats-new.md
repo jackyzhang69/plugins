@@ -1,3 +1,7 @@
+# AnyPDF — what changed in 0.7.42
+
+Local document reading now uses the updated unified conversion engine for more reliable offline Markdown conversion of Office documents and PDFs, while form filling, signing, intake, and sign-in workflows continue to work the same way.
+
 # AnyPDF — what changed in 0.7.41
 
 Asking what AnyPDF can do now checks live installed capabilities and the current supported forms list, and clearly covers form filling, blank-form intake requests, IMM5476 signing, local PDF reading, Tell Jacky feedback, and account sign-in.

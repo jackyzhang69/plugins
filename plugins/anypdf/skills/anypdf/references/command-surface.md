@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anypdf command reference
 
-Generated from `anypdf commands --json` (version `0.7.41`). Every public command is listed.
+Generated from `anypdf commands --json` (version `0.7.42`). Every public command is listed.
 
 ## Global options
 
@@ -48,12 +48,12 @@ Check that this machine is set up correctly, offline: returns the client version
 
 Turn a local Office or PDF file into Markdown on this machine; prints Markdown (not JSON), uploads nothing and refuses photos, screenshots and scanned pages.
 
-`--mode content` keeps meaningful filled facts without list-of-values catalogs or empty widgets; `--mode structure` dumps the mechanical PDF field tree for fill work. `--json` is refused here.
+`--mode content` keeps meaningful filled facts without list-of-values catalogs or empty widgets. `--json` is refused here.
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--input` | option | yes |  | Absolute path of the file to read. |
-| `--mode` | option | no | `content`, `structure` | What to extract; defaults to `content`. |
+| `--mode` | option | no | `content` | What to extract; defaults to `content`. |
 
 ## `anypdf forms catalog`
 
