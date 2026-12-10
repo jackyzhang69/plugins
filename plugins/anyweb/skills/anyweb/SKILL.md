@@ -178,12 +178,13 @@ The host loop for step status, resume, and saved-login cache is MCP:
 `task resume` as a Codex hang-restart or CLI-as-fallback path. Tool
 results never include passwords, passcodes, or security answers.
 
-Resolve `$ANYWEB_BIN` from the current plugin package for this host. On macOS
-Apple Silicon it is `bin/darwin-arm64/anyweb`; on Windows x64 it is
-`bin/win32-x64/anyweb.exe`; on Linux x64 it is `bin/linux-x64/anyweb`. If the canonical current install is absent, run the
-package binary's `doctor --repair-install --json`, then use
-`~/.jackyzhang.app/plugins/anyweb/current/...`. Never choose a random PATH
-binary over the package currently loaded by the host.
+Resolve `$ANYWEB_BIN` in this order (never trusting ambient `PATH` first):
+
+1. `$ANYWEB_BIN` (if explicitly set by the caller)
+2. `~/.jackyzhang.app/bin/anyweb` (or `%USERPROFILE%\.jackyzhang.app\bin\anyweb.exe` on Windows)
+3. `~/.jackyzhang.app/plugins/anyweb/current/bin/<platform>/anyweb` (where `<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64` with `anyweb.exe`)
+
+If the canonical current install is absent (for example on first run from a fresh host cache), run the packaged `bin/<platform>/anyweb` bootstrap stub (or `doctor --repair-install --json`) once to materialize `~/.jackyzhang.app/plugins/anyweb/current` and `~/.jackyzhang.app/bin/anyweb`, then use `~/.jackyzhang.app/bin/anyweb`. Never choose a random PATH binary over the canonical install or package currently loaded by the host.
 
 `runtime doctor` is read-only. If it reports `runtime_missing`, run the exact
 `runtime install --json` continuation, then run `runtime doctor --json` again.
