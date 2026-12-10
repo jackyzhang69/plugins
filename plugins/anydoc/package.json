@@ -1,6 +1,6 @@
 {
   "name": "dsh-anydoc",
-  "version": "0.3.24",
+  "version": "0.3.25",
   "description": "AnyDoc for DeepSeek Harness: inspect a messy local document folder and assemble an approved upload pack via the bundled AnyDoc CLI.",
   "license": "Proprietary",
   "author": {

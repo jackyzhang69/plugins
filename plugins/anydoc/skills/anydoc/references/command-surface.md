@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anydoc command reference
 
-Generated from `anydoc commands --json` (version `0.3.24`). Every public command is listed.
+Generated from `anydoc commands --json` (version `0.3.25`). Every public command is listed.
 
 ## `anydoc doctor`
 

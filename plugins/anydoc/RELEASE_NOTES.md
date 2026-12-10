@@ -1,3 +1,8 @@
+# AnyDoc 0.3.25
+
+- Completes the 0.3.24 release: 0.3.24 reached the marketplace but its GitHub
+  release assets were not created. Same changes as 0.3.24. No behavior changes.
+
 # AnyDoc 0.3.24
 
 - AnyDoc 0.3.22 and 0.3.23 were never published: 0.3.22's release was stopped
