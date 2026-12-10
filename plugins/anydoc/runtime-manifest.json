@@ -1,33 +1,72 @@
 {
-  "version": 1,
+  "schema": "jz.plugin.bootstrap.v1",
+  "schema_version": 1,
   "product": "anydoc",
+  "version": "0.3.24",
+  "source_sha": "031a4e7a3cf412867982c0d33a73bc07dd5b8ae3",
+  "platforms": {
+    "darwin-arm64": {
+      "path": "bin/darwin-arm64/anydoc",
+      "entrypoint": "bin/darwin-arm64/anydoc",
+      "asset": "anydoc-darwin-arm64",
+      "sha256": "cb392b36b89dc71937c748d8a9cfe4d0e0ce260ccde11cc58ebbe51f118aaee1",
+      "size": 11065680
+    },
+    "win32-x64": {
+      "path": "bin/win32-x64/anydoc.exe",
+      "entrypoint": "bin/win32-x64/anydoc.exe",
+      "asset": "anydoc-win32-x64.exe",
+      "sha256": "190d9312c1177f2bd581421d3ac568ba6c9b89dadf5b2cb48321ee8fc9b72f80",
+      "size": 15130280
+    },
+    "linux-x64": {
+      "path": "bin/linux-x64/anydoc",
+      "entrypoint": "bin/linux-x64/anydoc",
+      "asset": "anydoc-linux-x64",
+      "sha256": "9f19d1dba55529c31b59a20ace81457bcb5357737f27378815cc3899ce881710",
+      "size": 13424016
+    }
+  },
+  "bootstrap": {
+    "schema": "jz.plugin.bootstrap.v1",
+    "stubs": {}
+  },
   "binary": {
     "name": "anydoc",
-    "version": "0.3.21",
+    "version": "0.3.24",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anydoc",
-        "sha256": "a608123d7009a1c59336222b2188ef98a4b6ab776e1e78d66e2a925afe109430",
+        "path": "bin/darwin-arm64/anydoc",
+        "asset": "anydoc-darwin-arm64",
+        "sha256": "cb392b36b89dc71937c748d8a9cfe4d0e0ce260ccde11cc58ebbe51f118aaee1",
+        "size": 11065680,
         "pdfium": {
           "path": "bin/darwin-arm64/libpdfium.dylib",
-          "sha256": "1bc45b15466b34cef96641ce25c77a876e70010c6b114f909dda2f5325fc5bd7",
-          "signing": "unsigned"
+          "sha256": "35d2ac48297a8794c2920a3208cd0446049e41dd41a27ca3ff90866d5bf3cc49",
+          "signing": "signed_same_team_hardened_runtime"
         },
-        "signing": "unsigned"
+        "signing": "signed_same_team_hardened_runtime"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anydoc.exe",
-        "sha256": "a0b2f69a76c8c12d07a7b778421886f8b27fafe4c8142334203fcece4ee6b7d7",
+        "path": "bin/win32-x64/anydoc.exe",
+        "asset": "anydoc-win32-x64.exe",
+        "sha256": "190d9312c1177f2bd581421d3ac568ba6c9b89dadf5b2cb48321ee8fc9b72f80",
+        "size": 15130280,
         "pdfium": {
           "path": "bin/win32-x64/pdfium.dll",
-          "sha256": "79d4676b656cfb1abcea88f9ade3b4b0826c5200382db5f4ec72a636c598c118",
-          "signing": "unsigned"
+          "sha256": "534c47f9e8260e07aea3d8d6f1adc28902f278be090f902e6b6a304117bf6049",
+          "signing": "signed_azure_trusted_signing"
         },
-        "signing": "unsigned"
+        "signing": "signed_azure_trusted_signing"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anydoc",
-        "sha256": "f382dcafc274fc832ce4fe3b3fe4ddf8602d0e56624c2f42109faea08c258b13",
+        "path": "bin/linux-x64/anydoc",
+        "asset": "anydoc-linux-x64",
+        "sha256": "9f19d1dba55529c31b59a20ace81457bcb5357737f27378815cc3899ce881710",
+        "size": 13424016,
         "pdfium": {
           "path": "bin/linux-x64/libpdfium.so",
           "sha256": "f728930966f503652b92acc89b9374a2eeca00ce42e26dccd3e4b5c5161b2d64",
@@ -39,13 +78,11 @@
     "release": {
       "status": "published",
       "marketplace": "claimed",
-      "notarization": "not_done",
+      "notarization": "accepted",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anydoc-v0.3.21",
-      "source_commit": "eb2a7aef08e8b419fe5c320c38c93f84f2c82ffa",
-      "macos_signing_waiver": "apple_notarization_unavailable_owner_waiver_2026-11-21",
-      "windows_signing_waiver": "azure_trusted_signing_unavailable_owner_waiver_2026-10-24"
+      "tag": "anydoc-v0.3.24",
+      "source_commit": "031a4e7a3cf412867982c0d33a73bc07dd5b8ae3"
     },
     "resolutionOrder": [
       "${platform}-${arch}"
@@ -81,6 +118,5 @@
     "source": "https://github.com/bblanchon/pdfium-binaries",
     "packaged": true,
     "note": "Pinned Pdfium libraries are packaged per platform and verified by sha256."
-  },
-  "source_sha": "eb2a7aef08e8b419fe5c320c38c93f84f2c82ffa"
+  }
 }

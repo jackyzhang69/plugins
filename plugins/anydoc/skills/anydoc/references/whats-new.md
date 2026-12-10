@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.24
+
+AnyDoc on macOS is now signed and notarized by Apple, and on Windows it is signed with a trusted code-signing certificate, so the operating system recognizes it as coming from a verified publisher. Nothing else changed.
+
 # What's new in AnyDoc 0.3.21
 
 When an account connection is needed, AnyDoc now prompts your assistant to guide you through signing in or registering with email and password or a Portal token.

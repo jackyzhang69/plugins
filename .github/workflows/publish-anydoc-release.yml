@@ -42,35 +42,18 @@ jobs:
               raise SystemExit("marketplace tag does not match the AnyDoc manifest")
           mac = manifest["binary"]["platforms"]["darwin-arm64"]
           mac_signing = mac.get("signing")
-          mac_waiver = release.get("macos_signing_waiver")
-          mac_waived = (
-              mac_signing == "unsigned"
-              and release.get("notarization") == "not_done"
-              and isinstance(mac_waiver, str)
-              and mac_waiver.startswith(
-                  "apple_notarization_unavailable_owner_waiver"
-              )
-          )
           mac_signed = (
               mac_signing == "signed_same_team_hardened_runtime"
               and release.get("notarization") == "accepted"
           )
-          if not (mac_signed or mac_waived):
-              raise SystemExit("AnyDoc darwin-arm64 signing claim is incomplete")
+          if not mac_signed:
+              raise SystemExit("AnyDoc darwin-arm64 must be signed and notarized")
           if mac.get("pdfium", {}).get("signing") != mac_signing:
               raise SystemExit("AnyDoc darwin-arm64 Pdfium signing claim is incomplete")
           win = manifest["binary"]["platforms"]["win32-x64"]
           win_signing = win.get("signing")
-          waiver = release.get("windows_signing_waiver")
-          windows_waived = (
-              win_signing == "unsigned"
-              and isinstance(waiver, str)
-              and waiver.startswith(
-                  "azure_trusted_signing_unavailable_owner_waiver"
-              )
-          )
-          if not (win_signing == "signed_azure_trusted_signing" or windows_waived):
-              raise SystemExit("AnyDoc win32-x64 signing claim is incomplete")
+          if win_signing != "signed_azure_trusted_signing":
+              raise SystemExit("AnyDoc win32-x64 must be Authenticode-signed")
           if win.get("pdfium", {}).get("signing") != win_signing:
               raise SystemExit("AnyDoc win32-x64 Pdfium signing claim is incomplete")
           linux = manifest["binary"]["platforms"]["linux-x64"]

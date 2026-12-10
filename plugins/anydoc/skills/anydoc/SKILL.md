@@ -115,10 +115,11 @@ always JSON. For every argument of every command, ask the live CLI with
 
 Resolve the binary once per session, then export `ANYDOC_BIN`:
 
-1. `$ANYDOC_BIN` if already set.
-2. Canonical install under `$JACKYZHANG_APP_HOME/plugins/anydoc/current/bin/...`.
-3. If missing, run `"$PACKAGE_BIN" doctor --repair-install --json`, then use the canonical path.
-4. Do not prefer a random `anydoc` on PATH over the canonical tree.
+1. `$ANYDOC_BIN` if already set and executable.
+2. Canonical unified entry `~/.jackyzhang.app/bin/anydoc` (Windows: `%USERPROFILE%\.jackyzhang.app\bin\anydoc.exe`, or `$JACKYZHANG_APP_HOME/bin/anydoc`).
+3. Canonical current package binary `~/.jackyzhang.app/plugins/anydoc/current/bin/<platform>/anydoc` (Windows: `anydoc.exe`, or `$JACKYZHANG_APP_HOME/plugins/anydoc/current/bin/<platform>/anydoc`).
+4. If missing, run `"$PACKAGE_BIN" doctor --repair-install --json`, then use `~/.jackyzhang.app/bin/anydoc`.
+5. Never prefer an ambient `anydoc` on `PATH` ahead of the canonical tree, and never install or look for shims in `~/.local/bin/`.
 
 Runtime data is `~/.jackyzhang.app/anydoc/`. Credentials are
 `~/.jackyzhang.app/token/user.json`. Never a second product token file.

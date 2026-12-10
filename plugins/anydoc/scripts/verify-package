@@ -16,7 +16,7 @@ MANIFEST="$ROOT/runtime-manifest.json"
 test -f "$MANIFEST" || { echo "verify-package: missing runtime-manifest.json" >&2; exit 1; }
 test ! -L "$MANIFEST" || { echo "verify-package: runtime-manifest.json must not be a symlink" >&2; exit 1; }
 
-for rel in .claude-plugin/plugin.json .codex-plugin/plugin.json; do
+for rel in .claude-plugin/plugin.json .codex-plugin/plugin.json package.json cordis.patch.yml index.js; do
   test -f "$ROOT/$rel" || { echo "verify-package: missing $rel" >&2; exit 1; }
   test ! -L "$ROOT/$rel" || { echo "verify-package: $rel must not be a symlink" >&2; exit 1; }
 done
@@ -59,8 +59,8 @@ PDFIUM_ENTRY = {
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-if m.get("version") != 1:
-    errors.append(f"manifest.version is {m.get('version')!r}, expected 1")
+if m.get("schema") != "jz.plugin.bootstrap.v1":
+    errors.append(f"manifest.schema is {m.get('schema')!r}, expected 'jz.plugin.bootstrap.v1'")
 if m.get("product") != "anydoc":
     errors.append(f"manifest.product is {m.get('product')!r}, expected 'anydoc'")
 
@@ -77,10 +77,37 @@ if binary.get("name") != "anydoc":
     errors.append(f"binary.name is {binary.get('name')!r}, expected 'anydoc'")
 if binary.get("verifyChecksum") is not True:
     errors.append("binary.verifyChecksum must be true")
+if m.get("version") != binary.get("version"):
+    errors.append(f"manifest.version {m.get('version')!r} != binary.version {binary.get('version')!r}")
 if pkg_version and binary.get("version") != pkg_version:
     errors.append(
         f"binary.version is {binary.get('version')!r}, expected Cargo version {pkg_version!r}"
     )
+source_sha = m.get("source_sha")
+if not isinstance(source_sha, str) or len(source_sha) != 40 or any(
+    ch not in "0123456789abcdef" for ch in source_sha
+):
+    errors.append("manifest.source_sha must be a lowercase 40-character git commit")
+bootstrap = m.get("bootstrap")
+slim_stubs = {}
+if not isinstance(bootstrap, dict):
+    errors.append("manifest missing bootstrap section")
+else:
+    if bootstrap.get("schema") != "jz.plugin.bootstrap.v1":
+        errors.append(
+            f"bootstrap.schema is {bootstrap.get('schema')!r}, expected 'jz.plugin.bootstrap.v1'"
+        )
+    stubs_map = bootstrap.get("stubs") if isinstance(bootstrap.get("stubs"), dict) else bootstrap
+    for plat in ALLOWED:
+        b = stubs_map.get(plat)
+        if isinstance(b, dict):
+            if not b.get("path") or not b.get("sha256") or not isinstance(b.get("size"), int) or b["size"] <= 0:
+                errors.append(f"bootstrap.{plat} must declare path, sha256, and positive size")
+            else:
+                slim_stubs[plat] = b
+    if slim_stubs and set(slim_stubs) != set(ALLOWED):
+        errors.append(f"bootstrap stubs must cover all platforms {ALLOWED!r}, got {sorted(slim_stubs)!r}")
+is_slim = bool(slim_stubs)
 
 release = binary.get("release") if isinstance(binary.get("release"), dict) else {}
 notarization = release.get("notarization")
@@ -148,6 +175,17 @@ for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
     if binary.get("version") and doc.get("version") != binary.get("version"):
         errors.append(f"{rel} version {doc.get('version')!r} != binary.version")
 
+dsh_pkg_path = root / "package.json"
+try:
+    dsh_doc = json.loads(dsh_pkg_path.read_text())
+except Exception as exc:
+    errors.append(f"package.json: {exc}")
+else:
+    if dsh_doc.get("name") != "dsh-anydoc":
+        errors.append(f"package.json name is {dsh_doc.get('name')!r}, expected dsh-anydoc")
+    if binary.get("version") and dsh_doc.get("version") != binary.get("version"):
+        errors.append(f"package.json version {dsh_doc.get('version')!r} != binary.version")
+
 expected_bin_files = set()
 expected_native_libraries = set()
 for plat, entry in platforms.items():
@@ -168,17 +206,33 @@ for plat, entry in platforms.items():
         errors.append(f"{plat}: staged artifact missing or unsafe: {rel}")
         continue
     actual = sha256(artifact)
-    if actual != recorded:
-        errors.append(f"{plat}: sha256 drift for {rel}: manifest={recorded} actual={actual}")
-    sidecar = artifact.parent / (artifact.name + ".sha256")
-    if sidecar.is_symlink() or not sidecar.is_file():
-        errors.append(f"{plat}: sidecar missing or unsafe: {sidecar.name}")
+    if is_slim:
+        stub_rec = slim_stubs[plat]
+        if actual != stub_rec["sha256"]:
+            errors.append(
+                f"bootstrap.{plat}: sha256 drift for {rel}: manifest={stub_rec['sha256']} actual={actual}"
+            )
+        if artifact.stat().st_size != stub_rec["size"]:
+            errors.append(
+                f"bootstrap.{plat}: size drift for {rel}: manifest={stub_rec['size']} actual={artifact.stat().st_size}"
+            )
+        expected_bin_files.add(rel)
     else:
-        side_val = sidecar.read_text().strip().split()[0]
-        if side_val != recorded:
-            errors.append(f"{plat}: sidecar {sidecar.name}={side_val} != manifest {recorded}")
-    expected_bin_files.add(rel)
-    expected_bin_files.add(rel + ".sha256")
+        if actual != recorded:
+            errors.append(f"{plat}: sha256 drift for {rel}: manifest={recorded} actual={actual}")
+        if isinstance(entry.get("size"), int) and artifact.stat().st_size != entry["size"]:
+            errors.append(
+                f"{plat}: size drift for {rel}: manifest={entry['size']} actual={artifact.stat().st_size}"
+            )
+        sidecar = artifact.parent / (artifact.name + ".sha256")
+        if sidecar.is_symlink() or not sidecar.is_file():
+            errors.append(f"{plat}: sidecar missing or unsafe: {sidecar.name}")
+        else:
+            side_val = sidecar.read_text().strip().split()[0]
+            if side_val != recorded:
+                errors.append(f"{plat}: sidecar {sidecar.name}={side_val} != manifest {recorded}")
+        expected_bin_files.add(rel)
+        expected_bin_files.add(rel + ".sha256")
     native = entry.get("pdfium") if isinstance(entry.get("pdfium"), dict) else None
     signing = entry.get("signing")
     native_signing = native.get("signing") if isinstance(native, dict) else None
@@ -238,56 +292,23 @@ if pdfium_packaged:
         "darwin-arm64": "signed_same_team_hardened_runtime",
         "win32-x64": "signed_azure_trusted_signing",
     }
-    # Owner waiver (2026-10-24): macOS is still signed and notarized while the
-    # Windows payload ships unsigned because Azure Trusted Signing is
-    # unavailable. The manifest must name the waiver so this state is never
-    # mistaken for a broken mixed build.
-    windows_signing_waived = signing_core == {
-        "darwin-arm64": "signed_same_team_hardened_runtime",
-        "win32-x64": "unsigned",
-    }
-    waiver = release.get("windows_signing_waiver")
-    waiver_valid = isinstance(waiver, str) and waiver.startswith(
-        "azure_trusted_signing_unavailable_owner_waiver"
-    )
-    # Desktop signing waived (owner, 2026-11-21): a fully unsigned release names
-    # both waivers; a development package may carry neither.
-    mac_waiver = release.get("macos_signing_waiver")
-    mac_waiver_valid = isinstance(mac_waiver, str) and mac_waiver.startswith(
-        "apple_notarization_unavailable_owner_waiver"
-    )
+    # Desktop signing is required (plugin-policy, 2026-12-05): a package is
+    # either a fully unsigned development stage or a fully signed official
+    # release. Signing waivers are no longer accepted.
     fully_unsigned = set(signing_by_platform) == set(ALLOWED) and set(
         signing_by_platform.values()
     ) == {"unsigned"}
-    if not (official_release or windows_signing_waived or fully_unsigned):
+    if not (official_release or fully_unsigned):
         errors.append(
-            "package must be fully unsigned development, fully signed official release, "
-            "or a macOS-signed package with a Windows signing waiver"
+            "package must be fully unsigned development or a fully signed official release"
         )
     if official_release and notarization != "accepted":
         errors.append("official release requires macOS notarization=accepted")
-    if windows_signing_waived:
-        if not waiver_valid:
-            errors.append(
-                "unsigned Windows payload requires binary.release.windows_signing_waiver"
-            )
-        if notarization != "accepted":
-            errors.append("Windows signing waiver requires macOS notarization=accepted")
-    if fully_unsigned:
-        if notarization != "not_done":
-            errors.append("unsigned package requires notarization=not_done")
-        if (waiver is not None or mac_waiver is not None) and not (
-            waiver_valid and mac_waiver_valid
-        ):
-            errors.append(
-                "unsigned package must name both binary.release.macos_signing_waiver "
-                "and binary.release.windows_signing_waiver, or neither"
-            )
-    else:
-        if mac_waiver is not None:
-            errors.append("macos_signing_waiver is only valid for a macOS-unsigned package")
-        if waiver is not None and not windows_signing_waived:
-            errors.append("windows_signing_waiver is only valid for a Windows-unsigned package")
+    if fully_unsigned and notarization != "not_done":
+        errors.append("unsigned package requires notarization=not_done")
+    for key in ("macos_signing_waiver", "windows_signing_waiver"):
+        if key in release:
+            errors.append(f"binary.release.{key} is no longer accepted; desktop signing is required")
 elif notarization == "accepted":
     errors.append("notarization=accepted requires packaged Pdfium and signed platform artifacts")
 

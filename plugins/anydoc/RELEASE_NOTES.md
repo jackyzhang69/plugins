@@ -1,3 +1,16 @@
+# AnyDoc 0.3.24
+
+- AnyDoc 0.3.22 and 0.3.23 were never published: 0.3.22's release was stopped
+  to move the Windows build and signing off the Windows test machine, and
+  0.3.23's stopped at a Windows release check. 0.3.24 ships the changes listed
+  under 0.3.22 below. No behavior changes.
+
+# AnyDoc 0.3.22
+
+- macOS binaries (`anydoc`, `libpdfium.dylib`) are now Developer ID signed and
+  notarized, and Windows binaries (`anydoc.exe`, `pdfium.dll`) are
+  Authenticode-signed. No behavior changes.
+
 # AnyDoc 0.3.21
 
 - Unauthenticated connect prompts now guide agents to use email/password sign-in
