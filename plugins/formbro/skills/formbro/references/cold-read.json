@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "formbro",
-  "version": "1.9.19",
+  "version": "1.9.20",
   "capabilities": [
     {
       "goal": "Connect the CLI to the user's account using a token or email/password credentials supplied through stdin, or register/confirm a new Portal account.",
