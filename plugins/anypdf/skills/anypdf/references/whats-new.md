@@ -1,3 +1,7 @@
+# AnyPDF — what changed in 0.7.43
+
+The page that collects missing answers now shows readable names, such as "Passport number" and "Country of issue", instead of shortened field names like "Num".
+
 # AnyPDF — what changed in 0.7.42
 
 Local document reading now uses the updated unified conversion engine for more reliable offline Markdown conversion of Office documents and PDFs, while form filling, signing, intake, and sign-in workflows continue to work the same way.
