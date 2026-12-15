@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.44
+
+Local browser session locks on Windows now recover cleanly after interrupted or closed runs, avoiding repeated `lease_invalid` errors on retry. All supported sites now share consistent recovery after uncertain browser closes.
+
 # AnyWeb — what changed in 0.2.43
 
 The runtime download now follows GitHub's release redirect, so installing or updating AnyWeb fetches its runtime correctly. macOS binaries are Developer ID signed and notarized, and Windows binaries are Authenticode-signed.
