@@ -186,12 +186,13 @@ title, program, category and (for Family) the sub-category, fills the principal
 applicant's profile (language, names, date of birth, mailing address) and saves
 each spouse, partner or dependant entry, then stops on the new application's
 page. A new application cannot be undone by the product, so start it only after
-the user explicitly confirms, and never twice for one client. The product's
-reply does not carry the new application's number: ask the user to read it
-from the end of the address in the Chrome window, and give it to
-`fill-to-pre-submit` as the case number. If a create task fails or stops
-partway, do not start it again: first ask the user to look at the dashboard,
-because the application may already exist. Not supported: the Refugee and
+the user explicitly confirms, and never twice for one client. When the task
+completes, its notice carries `portal_case_number`: the new application's
+number (digits), read from the application just created. Keep it with the
+client's case and give it to `fill-to-pre-submit` as the case number. If a
+create task fails or stops partway (no `portal_case_number`), do not start it
+again: first ask the user to look at the dashboard, because the application
+may already exist. Not supported: the Refugee and
 Other programs, and a residential address different from the mailing address
 (the product stops before opening Chrome).
 
@@ -247,7 +248,9 @@ without opening Chrome:
     "register_submit": false,
     "after_fill": "complete",
     "role": "default",
-    "resume": "auto"
+    "resume": "auto",
+    "show_browser": true,
+    "page_pdf": { "path": "/absolute/folder/Client - PR Portal - 2026-12-17 1030.pdf" }
   },
   "local_inputs": {
     "input:<64-hex from the live requirements response>": "value from the files"
@@ -262,7 +265,17 @@ without opening Chrome:
 was saved under with `hosted-account set`. `resume` (optional, `"auto"` or
 `"fresh"`, default `"auto"`) controls checkpoint resume on PR Portal General
 fills; the CLI strips it before issuing the remote task and passes `"fresh"`
-only when overwriting manual portal edits after user confirmation. `local_inputs` holds at
+only when overwriting manual portal edits after user confirmation.
+`show_browser` (optional boolean, default `true`): `false` runs the browser
+without a window; then send `after_fill: "complete"` (`"review"` is refused,
+nothing could be reviewed). The login, email code and security answers still
+come back as `needs`. `page_pdf` (optional, exactly `{"path"}`): an absolute
+path ending in `.pdf` in a folder that exists, where no file exists yet; the
+product prints each page of the application it fills (never the sign-in, code,
+security or dashboard pages) and writes them as one PDF there, once, when the
+fill ends (at the review hold or at the task's end). The notice that reports it,
+and every later one, carries `page_pdf: {"path", "pages"}`; without it nothing
+was written. Tell the user where the file is. `local_inputs` holds at
 most 512 entries; each value is a string, number, boolean, date
 (`YYYY-MM-DD` or `{year,month,day}`), or an array/object of those up to six
 levels deep.
@@ -270,9 +283,11 @@ levels deep.
 When the input does not match this shape, the start fails before Chrome
 opens. The CLI itself rejects, with a plain message: an unknown top-level
 stdin field (`stdin invalid`), an unsupported `site` value (`task request
-site is invalid`), a non-boolean `register_submit`, an out-of-range
+site is invalid`), a non-boolean `register_submit` or `show_browser`, a
+`page_pdf` that is not an object with a `path`, an out-of-range
 `after_fill` or `resume`, or a `local_inputs` entry that is out of bounds (`local
-inputs invalid`). The `site`/`task` pair and the remaining `request`
+inputs invalid`). The executor rejects a `page_pdf` path it cannot use and a
+hidden browser with `after_fill: "review"` before opening Chrome. The `site`/`task` pair and the remaining `request`
 contents are checked by the product service at issue time; those failures
 surface as generic blocked outcomes (`unsupported` or `invalid_request`)
 without field-level detail. Rejections never open the browser and never

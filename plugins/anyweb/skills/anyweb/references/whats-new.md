@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.46
+
+A fill can now run with the browser hidden (`show_browser: false`, with `after_fill: "complete"`); sign-in, email codes and security answers still come back as needs. A fill can also save every page of the application it fills — never the sign-in, code, security or dashboard pages — as one PDF at a path you choose (`page_pdf`), written once when the fill ends, with nothing else left behind. Creating a PR Portal application (`create-application`) now returns the new application's number (`portal_case_number`) to use for the fill. A PR Portal General application whose principal applicant lived in other countries now fills those previous countries of residence on `IMM 0008` page 3, and adding a second previous country for a dependant stays on that dependant's page. Host contract 1.3.0. (0.2.45 was not published; its changes ship here.)
+
 # AnyWeb — what changed in 0.2.44
 
 Local browser session locks on Windows now recover cleanly after interrupted or closed runs, avoiding repeated `lease_invalid` errors on retry. All supported sites now share consistent recovery after uncertain browser closes.
