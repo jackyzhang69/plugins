@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.48
+
+Portal fills stopped because a draft holds more or fewer rows than the supplied data now report explicit structured failure codes (`draft_has_more_rows_than_bound_data` and `draft_has_fewer_rows_than_bound_data`) alongside their plain-language guidance.
+
 # AnyWeb — what changed in 0.2.47
 
 When a PR Portal application (`IMM 0008` dependants table) has fewer rows in the portal draft than in your applicant data, AnyWeb now stops right away before overwriting existing rows and tells you what to add on the portal. Stopped runs also report clearer failure details, Windows installs resolve their packaged runtime reliably, and PR Portal application creation covers Family, Other, and separate residential addresses.
