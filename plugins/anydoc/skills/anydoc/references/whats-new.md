@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.26
+
+AnyDoc on Windows now finds its installed PDF engine reliably even when launched from the shared command link.
+
 # What's new in AnyDoc 0.3.25
 
 AnyDoc on macOS is now signed and notarized by Apple, and on Windows it is signed with a trusted code-signing certificate, so the operating system recognizes it as coming from a verified publisher. Nothing else changed.

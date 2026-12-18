@@ -1,3 +1,7 @@
+# AnyDoc 0.3.26
+
+- Windows hard-linked installs (`bin\anydoc.exe`) now locate the packaged `pdfium.dll` and installed plugin root reliably.
+
 # AnyDoc 0.3.25
 
 - Completes the 0.3.24 release: 0.3.24 reached the marketplace but its GitHub
