@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.47
+
+When a PR Portal application (`IMM 0008` dependants table) has fewer rows in the portal draft than in your applicant data, AnyWeb now stops right away before overwriting existing rows and tells you what to add on the portal. Stopped runs also report clearer failure details, Windows installs resolve their packaged runtime reliably, and PR Portal application creation covers Family, Other, and separate residential addresses.
+
 # AnyWeb — what changed in 0.2.46
 
 A fill can now run with the browser hidden (`show_browser: false`, with `after_fill: "complete"`); sign-in, email codes and security answers still come back as needs. A fill can also save every page of the application it fills — never the sign-in, code, security or dashboard pages — as one PDF at a path you choose (`page_pdf`), written once when the fill ends, with nothing else left behind. Creating a PR Portal application (`create-application`) now returns the new application's number (`portal_case_number`) to use for the fill. A PR Portal General application whose principal applicant lived in other countries now fills those previous countries of residence on `IMM 0008` page 3, and adding a second previous country for a dependant stays on that dependant's page. Host contract 1.3.0. (0.2.45 was not published; its changes ship here.)
