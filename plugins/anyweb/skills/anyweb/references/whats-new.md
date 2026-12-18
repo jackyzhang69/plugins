@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.49
+
+Speeds up IRCC PR Portal fills (~2.6x faster end-to-end) by combining settle DOM/label/reaction checks into one in-page pass, cutting redundant field scroll/blur round-trips, printing page PDFs only on route leaves/navigates without reprinting on readback, and capping legacy sleep pauses once in-flight data requests complete.
+
 # AnyWeb — what changed in 0.2.48
 
 Portal fills stopped because a draft holds more or fewer rows than the supplied data now report explicit structured failure codes (`draft_has_more_rows_than_bound_data` and `draft_has_fewer_rows_than_bound_data`) alongside their plain-language guidance.
