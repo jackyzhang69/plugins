@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.50
+
+Runtime checks and repairs now also cover local saved-login audit files so retry runs do not fail after interrupted setups, and resuming a paused fill after fixing unrecognized fields no longer repeats the earlier correction error.
+
 # AnyWeb — what changed in 0.2.49
 
 Speeds up IRCC PR Portal fills (~2.6x faster end-to-end) by combining settle DOM/label/reaction checks into one in-page pass, cutting redundant field scroll/blur round-trips, printing page PDFs only on route leaves/navigates without reprinting on readback, and capping legacy sleep pauses once in-flight data requests complete.
