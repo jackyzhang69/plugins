@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anypdf command reference
 
-Generated from `anypdf commands --json` (version `0.7.43`). Every public command is listed.
+Generated from `anypdf commands --json` (version `0.7.44`). Every public command is listed.
 
 ## Global options
 
@@ -90,7 +90,7 @@ With `--resolve-choice` it also returns the certified values for that choice fie
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--form-id` | option | yes |  | Form id from `forms catalog` or `forms resolve`. |
-| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. |
+| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. Either write it as `{"schema_version": "<v>", "data": {...}}` with `schema_version` beside `data`, never inside it, or give raw answers plus `--schema-version`. |
 | `--schema-version` | option | no |  | Schema version the answers were written for, as returned by `forms schema`. |
 | `--version` | option | no |  | Form version; defaults to the current published version. |
 | `--locale` | option | no |  | Locale of the form text to use. |
@@ -103,7 +103,7 @@ Check answers and, when something is missing, return a short form to fill in (in
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--form-id` | option | yes |  | Form id from `forms catalog` or `forms resolve`. |
-| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. |
+| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. Either write it as `{"schema_version": "<v>", "data": {...}}` with `schema_version` beside `data`, never inside it, or give raw answers plus `--schema-version`. |
 | `--schema-version` | option | no |  | Schema version the answers were written for, as returned by `forms schema`. |
 | `--version` | option | no |  | Form version; defaults to the current published version. |
 | `--locale` | option | no |  | Locale of the form text to use. |
@@ -135,7 +135,7 @@ The job produces the interactive filled PDF. To fill with some answers intention
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--form-id` | option | yes |  | Form id from `forms catalog` or `forms resolve`. |
-| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. |
+| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. Either write it as `{"schema_version": "<v>", "data": {...}}` with `schema_version` beside `data`, never inside it, or give raw answers plus `--schema-version`. |
 | `--idempotency-key` | option | yes |  | Stable key for this request; reuse the same key when retrying so nothing is created twice. |
 | `--schema-version` | option | no |  | Schema version the answers were written for, as returned by `forms schema`. |
 | `--version` | option | no |  | Form version; defaults to the current published version. |
@@ -154,7 +154,7 @@ Check whether answers can be filled right now; returns the readiness assessment 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--form-id` | option | yes |  | Form id from `forms catalog` or `forms resolve`. |
-| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. |
+| `--input` | option | yes |  | Path to the JSON file holding the answers, shaped by the form's schema. Either write it as `{"schema_version": "<v>", "data": {...}}` with `schema_version` beside `data`, never inside it, or give raw answers plus `--schema-version`. |
 | `--schema-version` | option | no |  | Schema version the answers were written for, as returned by `forms schema`. |
 | `--version` | option | no |  | Form version; defaults to the current published version. |
 | `--locale` | option | no |  | Locale of the form text to use. |

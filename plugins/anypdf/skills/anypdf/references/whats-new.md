@@ -1,3 +1,7 @@
+# AnyPDF — what changed in 0.7.44
+
+Checking fill readiness with a wrong input shape now tells you both supported formats (`{ "answers": { ... } }` or direct fields) and names where `schema_version` belongs.
+
 # AnyPDF — what changed in 0.7.43
 
 The page that collects missing answers now shows readable names, such as "Passport number" and "Country of issue", instead of shortened field names like "Num".
