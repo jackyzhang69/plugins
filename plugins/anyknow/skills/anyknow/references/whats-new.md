@@ -1,3 +1,4 @@
-# What's new in AnyKnow 0.1.26
+# What's new in AnyKnow 0.1.27
 
-- Asking what AnyKnow can do (or invoking `@anyknow` directly) now checks the live installed capabilities and lists everything available in practical order instead of a partial menu.
+- Updated the shared feedback and diagnostics helpers used by Tell Jacky.
+- Improved rerank service networking when running behind a private container bridge.
