@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.51
+
+Pre-install runtime checks no longer report an expected missing-runtime state as an error before the runtime finishes downloading.
+
 # AnyWeb — what changed in 0.2.50
 
 Runtime checks and repairs now also cover local saved-login audit files so retry runs do not fail after interrupted setups, and resuming a paused fill after fixing unrecognized fields no longer repeats the earlier correction error.
