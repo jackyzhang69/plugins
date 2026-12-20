@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.52
+
+BC PNP Post-ITA invited applications can now fill available details even when some applicant information is missing, skipping blank fields while still checking your login, stream, and identity details.
+
 # AnyWeb — what changed in 0.2.51
 
 Pre-install runtime checks no longer report an expected missing-runtime state as an error before the runtime finishes downloading.
