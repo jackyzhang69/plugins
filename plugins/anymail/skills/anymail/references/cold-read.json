@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymail",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "capabilities": [
     {
       "goal": "Print the installed AnyMail version.",
