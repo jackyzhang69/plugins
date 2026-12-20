@@ -1,7 +1,7 @@
 {
   "product": "anywrite",
-  "version": "0.1.14",
-  "source_sha": "a6bc03b3ffa15456b30a2266f05ccb1e0704b69f",
+  "version": "0.1.15",
+  "source_sha": "520bdbb60c76a34fc58833fadf225239029acc3b",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anywrite",
     "linux": "${HOME}/.jackyzhang.app/anywrite",
@@ -10,29 +10,29 @@
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "anywrite-v0.1.14"
+    "tag": "anywrite-v0.1.15"
   },
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anywrite",
       "entrypoint": "bin/darwin-arm64/anywrite",
       "asset": "anywrite-darwin-arm64",
-      "sha256": "1e584fb9fe9eb1f39f13f5ec6b50a45e076afde603d97346ff6eb279bb88967c",
-      "size": 4965952
+      "sha256": "b3216b4ec4571908de132886e4f1fb4ea8b7a70dfd4735db5fe20dacbece2879",
+      "size": 4965968
     },
     "win32-x64": {
       "path": "bin/win32-x64/anywrite.exe",
       "entrypoint": "bin/win32-x64/anywrite.exe",
       "asset": "anywrite-win32-x64.exe",
-      "sha256": "6a510a480a2233cce00253226b19e5dad8a5c78cf411a5cdcfc27ae6aaee6c76",
-      "size": 6101288
+      "sha256": "44108203ce181c55ec6b4a819c8026029fcbb4a5eb07f242bfa2ad7ab965d66c",
+      "size": 6107816
     },
     "linux-x64": {
       "path": "bin/linux-x64/anywrite",
       "entrypoint": "bin/linux-x64/anywrite",
       "asset": "anywrite-linux-x64",
-      "sha256": "c956996a796832dd81c63f4ed9619220b3b4aa264acb930abdc037b2c880cf0b",
-      "size": 6415312
+      "sha256": "acbc6c5e9f8fac1897709a2286c4791aad4bed3512aedf460c45ea8ec5dde445",
+      "size": 6425424
     }
   }
 }
