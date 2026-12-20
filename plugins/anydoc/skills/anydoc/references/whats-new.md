@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.27
+
+AnyDoc no longer leaves working files inside your client folder. After verification finishes, cleanup wipes the entire temporary workspace (and abandoned runs auto-expire after 7 days), and delivered files now go straight into a single-level `anydoc-output` folder.
+
 # What's new in AnyDoc 0.3.26
 
 AnyDoc on Windows now finds its installed PDF engine reliably even when launched from the shared command link.

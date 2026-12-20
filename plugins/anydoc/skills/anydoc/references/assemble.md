@@ -173,11 +173,13 @@ The saved asset is an abstract model, never a case record. Do not upload the doc
 
 ## End-to-end
 
-Work inside the user’s folder. Keep local semantic artifacts under
-`<input>/.anydoc-work/`: `inspection.json`, `document-map.json`,
-`assembly-plan.json`, and `approval-receipt.json`. Final snapshots go only to
-`<input>/anydoc-output/v001`, then `v002`, `v003`, and so on. Never overwrite a
-snapshot or alter the user's originals.
+Work inside the user’s folder. Keep all local intermediate artifacts (`document-map.json`,
+`assembly-plan.json`, `approval-receipt.json`, and `scratch/`) inside the `work_dir`
+returned by `inspect` (under `~/.jackyzhang.app/anydoc/workspaces/<key>/`), never inside
+the client folder. Default `output_dir` to `suggested_output_dir` from `inspect`:
+`<input>/anydoc-output` first, then `anydoc-output-2`, `anydoc-output-3`, and so on
+(legacy `anydoc-output/v001` stays supported). Never overwrite a delivered folder or alter
+the user's originals.
 
 ### Source paths and roots
 
@@ -186,9 +188,9 @@ snapshot or alter the user's originals.
   A child `input_root` is relative to `--input` and must stay inside it after
   resolving filesystem links.
 - Without `--input`, `input_root` is relative to the **plan file's directory**,
-  not the shell cwd or workspace. A plan saved in `<input>/.anydoc-work/`
-  therefore needs `--input <input>` with `"input_root": "."`; never use `..`
-  to reach out of the plan directory.
+  not the shell cwd or workspace. Always pass `--input <input>` with
+  `"input_root": "."` when the plan lives in `work_dir`. Never use `..` to
+  reach out of the plan directory.
 - Every action `from`, photo item source, exclusion `from`, and exclusion
   `related_source` is relative to that resolved source root. Use the literal
   `path` reported by `inspect`, with `/` separators on every platform:
@@ -337,23 +339,24 @@ If assemble was interrupted: `resume --input …`.
 
 ### Scratch files and cleanup after delivery
 
-Put every throwaway file you create for this case under
-`<input>/.anydoc-work/scratch/` and nowhere else in the client folder: OCR text,
-rendered review images, and superseded plan or map drafts. Never keep the
-current inspection, document map, plan, or receipt there.
+Put every throwaway file you create for this case under `<work_dir>/scratch/`
+(inside the `work_dir` returned by `inspect`) and nowhere in the client folder:
+OCR text, rendered review images, and superseded plan or map drafts.
 
 After verify passes and you have told the human the result, run
-`clean --input …` once. It removes page previews, `scratch/`, staging and journal
-files. It preserves the inspection, document map, plans, receipts,
-output history, sources, and all `anydoc-output/vNNN` snapshots. Do not clean
+`clean --input …` once. It wipes the entire temporary `work_dir` and any
+staging files, leaving zero intermediate files in either the client folder or
+the local runtime workspace. Abandoned workspaces auto-expire after 7 days;
+tiny hash-only output history stays separate and auto-expires after 90 days.
+Sources and all delivered `anydoc-output*` folders are preserved. Do not clean
 while verify has not passed or the human is still reviewing pages.
-Re-inspection skips both AnyDoc roots and flags copied-back prior outputs.
+Re-inspection skips AnyDoc output roots and flags copied-back prior outputs.
 
 ## Plan actions this version can execute
 
 | op | Meaning |
 |---|---|
-| `copy` / `rename` / `copy_and_rename` | Preserve bytes into a new immutable snapshot such as `anydoc-output/v001` |
+| `copy` / `rename` / `copy_and_rename` | Preserve bytes into a new flat output folder such as `anydoc-output` (legacy `anydoc-output/v001` stays supported) |
 | `select_pdf_pages` / `split_pdf` / `merge_pdf` / `reorder_pages` / `rotate_pages` | Unencrypted, unsigned, non-form PDFs only |
 | `image_to_pdf` | JPEG, PNG, WebP, TIFF. JPEG is not recompressed. HEIC is refused |
 | `office_to_pdf` | DOC, DOCX, RTF, XLSX, PPTX, ODT when the Office converter is present. Macros and remote links are refused. Encrypted Office is copy-only. No text-reflow fallback. |

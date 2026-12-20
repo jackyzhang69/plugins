@@ -1,3 +1,9 @@
+# AnyDoc 0.3.27
+
+- Intermediate files now live in AnyDoc's local runtime workspace instead of inside the client folder.
+- `anydoc clean` removes the entire temporary workspace and staging files after verify passes, leaving zero intermediate files behind; abandoned workspaces auto-expire after 7 days.
+- Outputs now default to a single-level `anydoc-output` folder (`anydoc-output-2`, etc. on re-runs); legacy `anydoc-output/vNNN` stays supported.
+
 # AnyDoc 0.3.26
 
 - Windows hard-linked installs (`bin\anydoc.exe`) now locate the packaged `pdfium.dll` and installed plugin root reliably.

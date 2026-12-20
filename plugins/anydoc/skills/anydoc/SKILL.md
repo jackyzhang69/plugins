@@ -94,10 +94,10 @@ always JSON. For every argument of every command, ask the live CLI with
 - `plan validate --plan <file> --input <folder>` — check a Plan v4 and name any bad field path.
 - `plan show --plan <file> --input <folder>` — reviewable preview of the plan and its approval hash.
 - `plan approve --plan <file> --receipt <new file> --input <folder>` — record the user's yes as a receipt bound to that exact plan.
-- `assemble --input <folder> --plan <file> --receipt <file>` — write the approved outputs as a new `anydoc-output/vNNN` snapshot.
+- `assemble --input <folder> --plan <file> --receipt <file>` — write the approved outputs as a new `anydoc-output` folder (or `anydoc-output-2`, etc.; legacy `anydoc-output/vNNN` stays supported).
 - `verify --input <folder> --plan <file> --receipt <file>` — mechanically check the written outputs against the plan.
 - `resume --input <folder>` — finish an interrupted assemble from its journal.
-- `clean --input <folder>` — delete page previews, host scratch, staging and journal files only; run it once after verify passes.
+- `clean --input <folder>` — wipe the temporary workspace and any staging files after verify passes, leaving zero intermediate files behind.
 - `login --token-stdin` / `login --credentials-stdin` / `login --register --credentials-stdin` / `login --confirm-stdin` — connect using a Portal token or email+password read from stdin (create account + confirm email if needed); `--force` replaces an existing valid one.
 - `logout` — clear the local login. `whoami` — check the login and show a masked identity.
 - `guides list [--pathway-id <id> --stage <stage> --channel <channel>]` — bundled conventions, or scoped public guide revisions.

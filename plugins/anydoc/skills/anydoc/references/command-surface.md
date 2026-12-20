@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anydoc command reference
 
-Generated from `anydoc commands --json` (version `0.3.26`). Every public command is listed.
+Generated from `anydoc commands --json` (version `0.3.27`). Every public command is listed.
 
 ## `anydoc doctor`
 
@@ -78,7 +78,7 @@ Record the user's approval of exactly this plan by writing an approval receipt b
 
 ## `anydoc assemble`
 
-Execute an approved plan: write the planned copies, renames and PDF edits as a new immutable `anydoc-output/vNNN` snapshot under the input folder; refuses an unapproved or changed plan and never edits the sources
+Execute an approved plan: write the planned copies, renames and PDF edits into `anydoc-output` (or `anydoc-output-2`, etc.; legacy `anydoc-output/vNNN` stays supported) under the input folder; refuses an unapproved or changed plan and never edits the sources
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ Resume an interrupted assemble from its journal and finish the same snapshot
 
 ## `anydoc clean`
 
-Remove derived cache, host scratch, staging and journal files only; inspection, document map, plans, receipts, sources and every output snapshot are kept
+Wipe the temporary workspace and any staging files for this client folder after verify passes, leaving zero intermediate files behind; sources and every delivered `anydoc-output*` folder are kept
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
