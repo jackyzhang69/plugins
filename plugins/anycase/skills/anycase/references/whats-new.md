@@ -1,3 +1,7 @@
+# What's new in 1.4.1
+
+Updated the shared feedback and diagnostics helpers used by Tell Jacky. All research, NOC, wage, scoring, eligibility, and document-list features work the same as before.
+
 # What's new in 1.4.0
 
 AnyCase can now find NOC codes. Give it a job title, a description of the duties, or both, and it returns the closest official NOC 2021 occupations with the reason each one matched; `anycase noc show <code>` prints the full official definition, duties, requirements and exclusions. Your assistant then compares the real duties with the official text and tells you the best fit, the runner-up and what is still unproven. It does not choose a code because it is better for immigration. The title and duties are sent to the AnyCase server, so names are removed first.
