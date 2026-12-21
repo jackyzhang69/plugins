@@ -1,0 +1,303 @@
+{
+  "schema": "jz.plugin.cold_read.v1",
+  "plugin_id": "anymatch",
+  "version": "0.1.0",
+  "capabilities": [
+    {
+      "goal": "Discover every available command and its arguments.",
+      "command": [
+        "commands"
+      ],
+      "flags": [
+        "--json"
+      ]
+    },
+    {
+      "goal": "Check connection, service, and profile status.",
+      "command": [
+        "status"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Sign in with an existing token, account credentials, or email confirmation; optionally register an account.",
+      "command": [
+        "login"
+      ],
+      "flags": [
+        "--token-stdin",
+        "--credentials-stdin",
+        "--register",
+        "--confirm-stdin"
+      ]
+    },
+    {
+      "goal": "Remove the shared sign-in from this computer.",
+      "command": [
+        "logout"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Identify the connected plugin and account.",
+      "command": [
+        "whoami"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Retrieve the card taxonomy and allowed values.",
+      "command": [
+        "schema"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Repair or inspect the local package installation.",
+      "command": [
+        "doctor"
+      ],
+      "flags": [
+        "--repair-install"
+      ]
+    },
+    {
+      "goal": "View the consultant profile and verification status.",
+      "command": [
+        "me",
+        "show"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Set the consultant's contact methods.",
+      "command": [
+        "me",
+        "set"
+      ],
+      "flags": [
+        "--json-stdin"
+      ]
+    },
+    {
+      "goal": "Post a job-offer or client-need card and find matches.",
+      "command": [
+        "card",
+        "add"
+      ],
+      "flags": [
+        "--json-stdin"
+      ]
+    },
+    {
+      "goal": "List cards by lifecycle status.",
+      "command": [
+        "card",
+        "list"
+      ],
+      "flags": [
+        "--status"
+      ]
+    },
+    {
+      "goal": "View one card.",
+      "command": [
+        "card",
+        "show"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Update fields on a card and recalculate its matches.",
+      "command": [
+        "card",
+        "update"
+      ],
+      "flags": [
+        "--json-stdin"
+      ]
+    },
+    {
+      "goal": "Renew an eligible card and match it again.",
+      "command": [
+        "card",
+        "renew"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Permanently close a card and end its open matches.",
+      "command": [
+        "card",
+        "close"
+      ],
+      "flags": [
+        "--reason"
+      ]
+    },
+    {
+      "goal": "Read notifications, optionally marking them as read and limiting the number returned.",
+      "command": [
+        "inbox"
+      ],
+      "flags": [
+        "--ack",
+        "--limit"
+      ]
+    },
+    {
+      "goal": "List matches by state.",
+      "command": [
+        "match",
+        "list"
+      ],
+      "flags": [
+        "--state"
+      ]
+    },
+    {
+      "goal": "View a match, including its fit and introduction state.",
+      "command": [
+        "match",
+        "show"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Preview or accept an introduction, revealing contact details after both sides agree.",
+      "command": [
+        "match",
+        "accept"
+      ],
+      "flags": [
+        "--user-confirmed"
+      ]
+    },
+    {
+      "goal": "Decline an introduction with an optional reason.",
+      "command": [
+        "match",
+        "decline"
+      ],
+      "flags": [
+        "--reason"
+      ]
+    },
+    {
+      "goal": "Record or update the outcome of an introduction.",
+      "command": [
+        "match",
+        "outcome"
+      ],
+      "flags": [
+        "--result"
+      ]
+    },
+    {
+      "goal": "Preview or send a feedback note to Jacky.",
+      "command": [
+        "feedback"
+      ],
+      "flags": [
+        "--json-stdin",
+        "--user-confirmed"
+      ]
+    },
+    {
+      "goal": "List this account's Tell Jacky feedback notes and their statuses.",
+      "command": [
+        "feedback-list"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "View the status of one Tell Jacky feedback note.",
+      "command": [
+        "feedback-status"
+      ],
+      "flags": [
+        "--id"
+      ]
+    },
+    {
+      "goal": "Request a Jacky-approved support session after user confirmation.",
+      "command": [
+        "pair",
+        "request"
+      ],
+      "flags": [
+        "--request-key",
+        "--user-confirmed"
+      ]
+    },
+    {
+      "goal": "Check support-session request approval, optionally waiting.",
+      "command": [
+        "pair",
+        "request-status"
+      ],
+      "flags": [
+        "--request-id",
+        "--wait-seconds"
+      ]
+    },
+    {
+      "goal": "Inspect a support session, defaulting to the current open session.",
+      "command": [
+        "pair",
+        "status"
+      ],
+      "flags": [
+        "--session-id"
+      ]
+    },
+    {
+      "goal": "Send a message in a support session with a phase and optional reply reference.",
+      "command": [
+        "pair",
+        "send"
+      ],
+      "flags": [
+        "--session-id",
+        "--message-file",
+        "--idempotency-key",
+        "--phase",
+        "--reply-to"
+      ]
+    },
+    {
+      "goal": "Receive peer updates without acknowledging them.",
+      "command": [
+        "pair",
+        "receive"
+      ],
+      "flags": [
+        "--session-id",
+        "--timeout-seconds"
+      ]
+    },
+    {
+      "goal": "Acknowledge a peer update in a support session.",
+      "command": [
+        "pair",
+        "ack"
+      ],
+      "flags": [
+        "--session-id",
+        "--ack-ref"
+      ]
+    },
+    {
+      "goal": "Close a support session with a reason.",
+      "command": [
+        "pair",
+        "close"
+      ],
+      "flags": [
+        "--session-id",
+        "--reason"
+      ]
+    }
+  ],
+  "unclear": []
+}

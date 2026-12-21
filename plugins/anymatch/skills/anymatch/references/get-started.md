@@ -1,0 +1,3 @@
+# Get started (AnyMatch)
+
+AnyMatch is a private circle of verified immigration consultants. Tell your assistant about a job offer or a client need in one sentence and it becomes an anonymous card; when another consultant's card fits, you are told. Nobody learns who the other consultant is until both of you say yes, and you always see exactly what will be shared before you agree. AnyMatch does not call you: your assistant checks for new matches whenever you open it, so ask "有匹配吗？" any time. Cards expire after a few weeks unless you keep them, and your assistant will ask you before renewing or closing one. A good first step is to describe one job you can offer or one client who needs a job.

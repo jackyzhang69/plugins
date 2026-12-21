@@ -1,0 +1,26 @@
+# Router trigger phrases
+
+- post a job offer
+- post a client need
+- check my matches
+- answer an introduction
+- accept a match
+- decline a match
+- renew a card
+- close a card
+- report an outcome
+- my cards
+- tell Jacky
+- pair session
+- connect with Jacky
+- what can AnyMatch do
+- 有岗位
+- 有客户
+- 发布岗位
+- 发布客户需求
+- 有匹配吗
+- 有新消息吗
+- 要不要认识一下
+- 续期
+- 关掉这张卡
+- 联系 Jacky
