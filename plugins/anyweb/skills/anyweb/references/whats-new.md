@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.53
+
+Saved evidence PDFs now capture every filled form section in order across single-URL multi-step forms, repeated family members, checkbox-only sections, prefilled locked sections, and empty saved sections without overwriting earlier pages.
+
 # AnyWeb — what changed in 0.2.52
 
 BC PNP Post-ITA invited applications can now fill available details even when some applicant information is missing, skipping blank fields while still checking your login, stream, and identity details.
