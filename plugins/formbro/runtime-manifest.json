@@ -11,7 +11,7 @@
             "name": "webform-worker",
             "asset": "webform-worker-darwin-arm64.tar.gz",
             "archive": "tar.gz",
-            "sha256": "ceff2c04c562ab90de02b14d5b775a59ce742582e7214d0b1bf81ead12be29da"
+            "sha256": "e57f98a490f0d74112fbf9759ca82c1ef005497c413436f6ac4b165aa602d9a2"
           }
         ]
       },
@@ -22,7 +22,7 @@
             "name": "webform-worker.exe",
             "asset": "webform-worker-win32-x64.zip",
             "archive": "zip",
-            "sha256": "739579281e8a9133af4de5d98830b7044a197c23be64fa8457515cbc3e20a35d"
+            "sha256": "de98d2cb35ef50e54757b3dc223ff88aacc891e805d2846aa50d4380ceb99f6d"
           }
         ]
       },
@@ -33,7 +33,7 @@
             "name": "webform-worker",
             "asset": "webform-worker-linux-x64.tar.gz",
             "archive": "tar.gz",
-            "sha256": "57923dc355136eaff86bacf73717d304663f04a368802506d44b40fcf16aee7f"
+            "sha256": "089e73dd1e68b5a0a16fd7825e72a1a4c98a045a572cea639cd512969a319acf"
           }
         ]
       }
@@ -41,7 +41,7 @@
     "release": {
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "plugin-v1.9.20"
+      "tag": "plugin-v1.9.21"
     },
     "resolutionOrder": [
       "${platform}-${arch}"
@@ -62,5 +62,5 @@
   "configFile": "config.json",
   "tokenEnvVar": "FORMBRO_API_TOKEN",
   "defaultBaseUrl": "https://formbro-api.jackyzhang.app",
-  "source_sha": "a9eb779b407b2640ff560f68f0236369deccbd7e"
+  "source_sha": "5ed196c8f3b3cbf5ec137a2ba7d200380099cc67"
 }
