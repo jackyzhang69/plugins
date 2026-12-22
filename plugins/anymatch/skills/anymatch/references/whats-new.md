@@ -1,3 +1,7 @@
+# What's new in AnyMatch 0.1.3
+
+- On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+
 # What's new in AnyMatch 0.1.2
 
 - AnyMatch now has its own short terms. Your assistant shows you the full text once and asks whether you agree; posting and matches open when you do. You can read them again at any time.
