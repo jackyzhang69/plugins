@@ -1,34 +1,34 @@
 {
   "schema_version": "3",
   "product": "easybooks",
-  "version": "0.5.33",
-  "source_sha": "1a90a7c5876da70b8855d24e990c0ca732deded1",
+  "version": "0.5.34",
+  "source_sha": "b3509615019320c6a5ac6f0962597ef13e136e83",
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "easybooks-v0.5.33"
+    "tag": "easybooks-v0.5.34"
   },
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/easybooks",
       "entrypoint": "bin/darwin-arm64/easybooks",
       "asset": "easybooks-darwin-arm64",
-      "size": 5460512,
-      "sha256": "72fe14399c5c6e391f193ccf55cc0abbbe3f85781cd79d3555107a67f9bfdb84"
+      "size": 5460528,
+      "sha256": "5118f6bf60b4f1b728632e4486ec32bc81c876e51c397b9fd64a640380b6852d"
     },
     "win32-x64": {
       "path": "bin/win32-x64/easybooks.exe",
       "entrypoint": "bin/win32-x64/easybooks.exe",
       "asset": "easybooks-win32-x64.exe",
-      "size": 6347432,
-      "sha256": "2b8e45eddcfa726d2d0c58c317c01047d00427cd2e44880e4d5def3b44c58f64"
+      "size": 6357680,
+      "sha256": "2e470c3a60d157e44bdb989e8f792d33520c05f7329676ac71afbb8e248ddf60"
     },
     "linux-x64": {
       "path": "bin/linux-x64/easybooks",
       "entrypoint": "bin/linux-x64/easybooks",
       "asset": "easybooks-linux-x64",
-      "size": 6659368,
-      "sha256": "85ab2c651cf0513ec1e289505b2110999ea8d80f1d9bd66a255e81daa0dddf56"
+      "size": 6674776,
+      "sha256": "1b66bc46259756de504773f9f3c5596e85986293aac71f37e0c363f13c53a6e2"
     }
   },
   "binary": {
@@ -36,29 +36,29 @@
     "release": {
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "easybooks-v0.5.33"
+      "tag": "easybooks-v0.5.34"
     },
     "platforms": {
       "darwin-arm64": {
         "path": "bin/darwin-arm64/easybooks",
         "entrypoint": "bin/darwin-arm64/easybooks",
         "asset": "easybooks-darwin-arm64",
-        "size": 5460512,
-        "sha256": "72fe14399c5c6e391f193ccf55cc0abbbe3f85781cd79d3555107a67f9bfdb84"
+        "size": 5460528,
+        "sha256": "5118f6bf60b4f1b728632e4486ec32bc81c876e51c397b9fd64a640380b6852d"
       },
       "win32-x64": {
         "path": "bin/win32-x64/easybooks.exe",
         "entrypoint": "bin/win32-x64/easybooks.exe",
         "asset": "easybooks-win32-x64.exe",
-        "size": 6347432,
-        "sha256": "2b8e45eddcfa726d2d0c58c317c01047d00427cd2e44880e4d5def3b44c58f64"
+        "size": 6357680,
+        "sha256": "2e470c3a60d157e44bdb989e8f792d33520c05f7329676ac71afbb8e248ddf60"
       },
       "linux-x64": {
         "path": "bin/linux-x64/easybooks",
         "entrypoint": "bin/linux-x64/easybooks",
         "asset": "easybooks-linux-x64",
-        "size": 6659368,
-        "sha256": "85ab2c651cf0513ec1e289505b2110999ea8d80f1d9bd66a255e81daa0dddf56"
+        "size": 6674776,
+        "sha256": "1b66bc46259756de504773f9f3c5596e85986293aac71f37e0c363f13c53a6e2"
       }
     },
     "resolutionOrder": [
