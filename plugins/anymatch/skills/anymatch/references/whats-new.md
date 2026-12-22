@@ -1,3 +1,7 @@
+# What's new in AnyMatch 0.1.4
+
+- AnyMatch now tells Jacky, under your account, that you posted a card, checked your messages, were introduced or hit an error, so problems get fixed sooner. Only counts, error codes and your system version are sent: never card text, names, contact details or how you answered a match.
+
 # What's new in AnyMatch 0.1.3
 
 - On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.

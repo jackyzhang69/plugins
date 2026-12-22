@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymatch command reference
 
-Generated from `anymatch commands --json` (version `0.1.3`). Every public command is listed.
+Generated from `anymatch commands --json` (version `0.1.4`). Every public command is listed.
 
 ## `anymatch commands`
 
