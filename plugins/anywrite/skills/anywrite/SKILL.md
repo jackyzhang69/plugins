@@ -74,7 +74,7 @@ Every command prints one JSON result; the lines below say what each command is f
 - `anywrite doctor --repair-install`: make this package the only installed copy; used after an update.
 - `anywrite commands --json`: print the command surface of this build.
 
-This package is version 0.1.15. Use the readiness check to learn whether the current account can reach the service.
+This package is version 0.1.16. Use the readiness check to learn whether the current account can reach the service.
 
 ## Updates
 

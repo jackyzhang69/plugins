@@ -1,3 +1,3 @@
-# What's new in AnyWrite 0.1.15
+# What's new in AnyWrite 0.1.16
 
-- Updated the shared feedback and diagnostics helpers used by Tell Jacky.
+- On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
