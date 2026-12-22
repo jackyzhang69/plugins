@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.55
+
+Express Entry profile registration and form filling now covers British Columbia and every eligible Canadian province and territory across Canadian Experience Class, Federal Skilled Worker, Federal Skilled Trades, and bilingual English/French combinations—including applicants residing outside Canada, dual citizenship, provincial interest consents, optional research participation checkboxes, multi-page draft tables, and pausing cleanly when sign-in asks for a CAPTCHA challenge.
+
 # AnyWeb — what changed in 0.2.54
 
 - On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
