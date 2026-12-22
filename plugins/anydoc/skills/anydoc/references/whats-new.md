@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.28
+
+When a planned output exceeds a file-size cap, AnyDoc now treats that size refusal as normal packing feedback instead of recording a false automatic failure report.
+
 # What's new in AnyDoc 0.3.27
 
 AnyDoc no longer leaves working files inside your client folder. After verification finishes, cleanup wipes the entire temporary workspace (and abandoned runs auto-expire after 7 days), and delivered files now go straight into a single-level `anydoc-output` folder.

@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anydoc",
-  "version": "0.3.27",
+  "version": "0.3.28",
   "capabilities": [
     {
       "goal": "Discover the live command surface and its options.",
