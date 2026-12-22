@@ -2,29 +2,29 @@
   "schema": "jz.plugin.bootstrap.v1",
   "schema_version": 1,
   "product": "anychat",
-  "version": "0.1.114",
-  "source_sha": "23e79ea234b5877ace4b7bfd95a410d48bec5888",
+  "version": "0.1.115",
+  "source_sha": "12d31e93d4b9b13eb4072a15ff427a7850ec4969",
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anychat",
       "entrypoint": "bin/darwin-arm64/anychat",
       "asset": "anychat",
-      "sha256": "fed66cb98499c746461b4dbce2a1c4e6933fee55a47f042627834341d1d6ee49",
-      "size": 12420944
+      "sha256": "407cb3b53a1eeb72826dd2831e8a22541da6214d973a5fc90975d3b232bd593c",
+      "size": 12437392
     },
     "win32-x64": {
       "path": "bin/win32-x64/anychat.exe",
       "entrypoint": "bin/win32-x64/anychat.exe",
       "asset": "anychat.exe",
-      "sha256": "17bd02feca7f720b19a0e8bc0f51661413362cbf29cda1dd33cf2293eda2c0d0",
-      "size": 14191792
+      "sha256": "4acf61496080a64c8fdef1c41ad37c3ba8dff24469dbc4e67a68e02c5714ec25",
+      "size": 14224560
     },
     "linux-x64": {
       "path": "bin/linux-x64/anychat",
       "entrypoint": "bin/linux-x64/anychat",
       "asset": "anychat-linux-x64",
-      "sha256": "daec56b9ce1681694a2739be619424e1d3e964a3656a79823f2789faabd5bc08",
-      "size": 17533200
+      "sha256": "05cef72686828eb6de7c8911564ea391f8721366ecfc96c7dc004ce430e89679",
+      "size": 17567104
     }
   },
   "bootstrap": {
@@ -33,34 +33,34 @@
   },
   "binary": {
     "name": "anychat",
-    "version": "0.1.114",
+    "version": "0.1.115",
     "platforms": {
       "darwin-arm64": {
         "path": "bin/darwin-arm64/anychat",
         "entrypoint": "bin/darwin-arm64/anychat",
         "asset": "anychat",
-        "sha256": "fed66cb98499c746461b4dbce2a1c4e6933fee55a47f042627834341d1d6ee49",
-        "size": 12420944
+        "sha256": "407cb3b53a1eeb72826dd2831e8a22541da6214d973a5fc90975d3b232bd593c",
+        "size": 12437392
       },
       "win32-x64": {
         "path": "bin/win32-x64/anychat.exe",
         "entrypoint": "bin/win32-x64/anychat.exe",
         "asset": "anychat.exe",
-        "sha256": "17bd02feca7f720b19a0e8bc0f51661413362cbf29cda1dd33cf2293eda2c0d0",
-        "size": 14191792
+        "sha256": "4acf61496080a64c8fdef1c41ad37c3ba8dff24469dbc4e67a68e02c5714ec25",
+        "size": 14224560
       },
       "linux-x64": {
         "path": "bin/linux-x64/anychat",
         "entrypoint": "bin/linux-x64/anychat",
         "asset": "anychat-linux-x64",
-        "sha256": "daec56b9ce1681694a2739be619424e1d3e964a3656a79823f2789faabd5bc08",
-        "size": 17533200
+        "sha256": "05cef72686828eb6de7c8911564ea391f8721366ecfc96c7dc004ce430e89679",
+        "size": 17567104
       }
     },
     "release": {
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anychat-v0.1.114"
+      "tag": "anychat-v0.1.115"
     },
     "resolutionOrder": [
       "${platform}-${arch}"
@@ -70,19 +70,19 @@
   },
   "helper": {
     "name": "anychat-access",
-    "version": "0.1.114",
+    "version": "0.1.115",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anychat-access",
-        "sha256": "cc2a02d818312fb27977645be4ce5dc490fd37601d48fe7e60d605fe6fe514f1"
+        "sha256": "4c6ab7d2a6a391e63054bcffeea4751536387ee3ef9cc9484f87befcd890ff12"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anychat-access.exe",
-        "sha256": "4b12e07f2612de8c6211f98006b28c237fe2bc856a548d771bc82c4e505a0055"
+        "sha256": "21f4fb315398763ee0f910363047e42b336ee4c8174b36c228adb0770dd0811b"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anychat-access",
-        "sha256": "9f998c9d6080d992da5ad889b031c0a65cac167d454eda9042e0c28893587788"
+        "sha256": "f0a0124dd2631413e1175eb5a91ac91ce89ed065cd537f58ae10566b1ae89701"
       }
     },
     "verifyChecksum": true
