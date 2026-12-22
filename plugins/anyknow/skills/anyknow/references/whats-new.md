@@ -1,4 +1,4 @@
-# What's new in AnyKnow 0.1.27
+# What's new in AnyKnow 0.1.28
 
-- Updated the shared feedback and diagnostics helpers used by Tell Jacky.
-- Improved rerank service networking when running behind a private container bridge.
+- On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+- Live support now connects even when an old proxy setting is left behind in the operating system.
