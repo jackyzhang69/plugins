@@ -1,8 +1,8 @@
 {
   "schema_version": "3",
   "product": "anymail",
-  "version": "0.1.20",
-  "source_sha": "a432a540c9fc29cbe4317569ea32b1e87c22bc2b",
+  "version": "0.1.21",
+  "source_sha": "56ee9ea5aa64f3a90800e5b3212ebc5482340485",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anymail",
     "linux": "${HOME}/.jackyzhang.app/anymail",
@@ -11,7 +11,7 @@
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "anymail-v0.1.20"
+    "tag": "anymail-v0.1.21"
   },
   "platforms": {
     "darwin-arm64": {
@@ -19,9 +19,9 @@
       "entrypoint": "bin/darwin-arm64/anymail",
       "asset": "anymail-darwin-arm64",
       "checksum": "bin/darwin-arm64/anymail.sha256",
-      "sha256": "6d750dcd19f4ea0ee9fe10053b4d6c16aa4e40da6af9ead93914ca7c105a898b",
-      "size": 10107616,
-      "size_bytes": 10107616,
+      "sha256": "b7bf764f8ddb7bcc2ac0abb68a2a7c196431f7d4fc73ab0d2fc19f7f79dcb6cf",
+      "size": 10107632,
+      "size_bytes": 10107632,
       "signing": "signed_same_team_hardened_runtime"
     },
     "win32-x64": {
@@ -29,9 +29,9 @@
       "entrypoint": "bin/win32-x64/anymail.exe",
       "asset": "anymail-win32-x64.exe",
       "checksum": "bin/win32-x64/anymail.exe.sha256",
-      "sha256": "910b6612f68aff57220bcc58da9511c2a85354b149234a5e6750e73e0675c75c",
-      "size": 13917352,
-      "size_bytes": 13917352,
+      "sha256": "dc7d111d1d52a3d18317833dad5d17ed62a5f90e5892732f45efbbd61bbf357a",
+      "size": 13932200,
+      "size_bytes": 13932200,
       "signing": "signed_azure_trusted_signing"
     },
     "linux-x64": {
@@ -39,9 +39,9 @@
       "entrypoint": "bin/linux-x64/anymail",
       "asset": "anymail-linux-x64",
       "checksum": "bin/linux-x64/anymail.sha256",
-      "sha256": "dcc7daca99a70ec5471874af6c17d8a921de922807212a61d42cfb24b0305bc3",
-      "size": 9835488,
-      "size_bytes": 9835488,
+      "sha256": "64382cb592aad603f7bf036c493f056d1cabe062e0ef6a5591ae739ed7169043",
+      "size": 9846864,
+      "size_bytes": 9846864,
       "signing": "unsigned"
     }
   },
