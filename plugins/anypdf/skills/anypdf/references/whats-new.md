@@ -1,3 +1,7 @@
+# AnyPDF — what changed in 0.7.45
+
+On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+
 # AnyPDF — what changed in 0.7.44
 
 Checking fill readiness with a wrong input shape now tells you both supported formats (`{ "answers": { ... } }` or direct fields) and names where `schema_version` belongs.
