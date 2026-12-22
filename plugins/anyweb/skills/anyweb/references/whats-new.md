@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.54
+
+- On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+
 # AnyWeb — what changed in 0.2.53
 
 Saved evidence PDFs now capture every filled form section in order across single-URL multi-step forms, repeated family members, checkbox-only sections, prefilled locked sections, and empty saved sections without overwriting earlier pages.
