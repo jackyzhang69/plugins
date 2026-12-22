@@ -1,3 +1,7 @@
+# What's new in AnyMatch 0.1.2
+
+- AnyMatch now has its own short terms. Your assistant shows you the full text once and asks whether you agree; posting and matches open when you do. You can read them again at any time.
+
 # What's new in AnyMatch 0.1.1
 
 - Health and connection status checks now recognize the active installed package path right after local installation or update.

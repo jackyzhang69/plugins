@@ -114,7 +114,7 @@
       "description": "Post job offers and client needs, get matched with other verified immigration consultants, and be introduced once both sides agree.",
       "name": "anymatch",
       "source": "./plugins/anymatch",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   ]
 }

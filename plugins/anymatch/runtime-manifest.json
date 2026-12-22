@@ -1,7 +1,7 @@
 {
   "product": "anymatch",
-  "version": "0.1.1",
-  "source_sha": "d36986fcd5142396a37fb98188004988937cdfd8",
+  "version": "0.1.2",
+  "source_sha": "39aec8c62daf51f0c450ef2bb16cb3d0fb8e20bc",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anymatch",
     "linux": "${HOME}/.jackyzhang.app/anymatch",
@@ -10,29 +10,29 @@
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "anymatch-v0.1.1"
+    "tag": "anymatch-v0.1.2"
   },
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anymatch",
       "entrypoint": "bin/darwin-arm64/anymatch",
       "asset": "anymatch-darwin-arm64",
-      "sha256": "fa20222d080124d5c9d3f2b83a1e42959fd0cfe35bcf7640ee53deb7a27e7263",
+      "sha256": "c53b512601092cc1c61ba1187796f17ae362bb02c7b5627315eb969947427562",
       "size": 5249760
     },
     "win32-x64": {
       "path": "bin/win32-x64/anymatch.exe",
       "entrypoint": "bin/win32-x64/anymatch.exe",
       "asset": "anymatch-win32-x64.exe",
-      "sha256": "e9e9264019de6429e648bbeb3ce5b5ae35c81b853c69fa2dd39325f98a629a13",
-      "size": 6531760
+      "sha256": "d159b5a4ca275db6d5cc6a676d7d39939ac08caf2159b64dd4801b938a8137d8",
+      "size": 6544040
     },
     "linux-x64": {
       "path": "bin/linux-x64/anymatch",
       "entrypoint": "bin/linux-x64/anymatch",
       "asset": "anymatch-linux-x64",
-      "sha256": "eb2e824c70e42066700113160f225b3904042210085f912558d2434f67a2817c",
-      "size": 12514096
+      "sha256": "ea9f69daff6ef8727f717accda715821048a906d9c0dbc18df4ab3ff494d995b",
+      "size": 12524608
     }
   }
 }

@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymatch command reference
 
-Generated from `anymatch commands --json` (version `0.1.1`). Every public command is listed.
+Generated from `anymatch commands --json` (version `0.1.2`). Every public command is listed.
 
 ## `anymatch commands`
 
@@ -53,6 +53,21 @@ Reinstall this package as the only installed copy (local, no network)
 Print the card taxonomy and enums
 
 No arguments.
+
+## `anymatch terms show`
+
+Print the current terms (version, link, Chinese and English text) to show the human word for word
+
+No arguments.
+
+## `anymatch terms accept`
+
+Record that the human agreed to the terms they were just shown
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `--terms-version` | option | yes |  | Version of the text the human read, as printed by `terms show` |
+| `--user-confirmed` | flag | yes |  | Required: the human read the full text and said yes to it |
 
 ## `anymatch me show`
 
@@ -209,7 +224,7 @@ Request a support session with Jacky after explicit user consent; returns the re
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--request-key` | option | yes |  | Stable key for this request; reuse it when retrying |
-| `--user-confirmed` | flag | no |  | Required: the user agreed to the support request |
+| `--user-confirmed` | flag | yes |  | Required: the user agreed to the support request |
 
 ## `anymatch pair request-status`
 

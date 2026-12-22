@@ -21,10 +21,10 @@ A product command that needs the connection and finds none does not fail. It pri
 2. Run the exact `continue_args` from the result. A path argument in them appears as `-`; give the same content on stdin.
 3. Carry on with what the human originally asked. Do not ask them to repeat it and do not invent flags.
 
-The commands that work without the connection are `commands`, `login`, `logout`, `status`, `doctor`, `schema` and a Tell Jacky preview (`feedback` without `--user-confirmed`). Every other command needs it, `feedback-list` and `feedback-status` included.
+The commands that work without the connection are `commands`, `login`, `logout`, `status`, `doctor`, `schema`, `terms show` and a Tell Jacky preview (`feedback` without `--user-confirmed`). Every other command needs it, `feedback-list` and `feedback-status` included.
 
 ## After sign-in
 
-Check `anymatch status` once. If it reports the account as not yet a verified member, follow the member-not-verified steps in the router. If the profile has no contact yet, follow the profile-incomplete steps. Then read the inbox once, as the router says.
+Check `anymatch status` once. If it reports the account as not yet a verified member, follow the member-not-verified steps in the router. For a verified member whose `terms` show no `accepted_at`, follow the terms steps in the router. If the profile has no contact yet, follow the profile-incomplete steps. Then read the inbox once, as the router says.
 
 If AnyMatch says it cannot check the account right now, that is the service being unavailable, not a wrong password: say so and try again once later.

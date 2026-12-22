@@ -1,10 +1,10 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymatch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "capabilities": [
     {
-      "goal": "Discover every available command and its arguments.",
+      "goal": "List every command with its arguments.",
       "command": [
         "commands"
       ],
@@ -13,14 +13,7 @@
       ]
     },
     {
-      "goal": "Check connection, service, and profile status.",
-      "command": [
-        "status"
-      ],
-      "flags": []
-    },
-    {
-      "goal": "Sign in with an existing token, account credentials, or email confirmation; optionally register an account.",
+      "goal": "Connect this computer through the shared Portal connection, with secrets read from stdin only.",
       "command": [
         "login"
       ],
@@ -32,28 +25,28 @@
       ]
     },
     {
-      "goal": "Remove the shared sign-in from this computer.",
+      "goal": "Remove the shared connection from this computer.",
       "command": [
         "logout"
       ],
       "flags": []
     },
     {
-      "goal": "Identify the connected plugin and account.",
+      "goal": "Show which account this computer is connected as.",
       "command": [
         "whoami"
       ],
       "flags": []
     },
     {
-      "goal": "Retrieve the card taxonomy and allowed values.",
+      "goal": "Report connection, service health and your member profile in one check.",
       "command": [
-        "schema"
+        "status"
       ],
       "flags": []
     },
     {
-      "goal": "Repair or inspect the local package installation.",
+      "goal": "Reinstall this package as the only installed copy, locally without network.",
       "command": [
         "doctor"
       ],
@@ -62,7 +55,33 @@
       ]
     },
     {
-      "goal": "View the consultant profile and verification status.",
+      "goal": "Print the card taxonomy and every allowed value.",
+      "command": [
+        "schema"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Print the current terms with version, link and the full Chinese and English text to show the human word for word.",
+      "command": [
+        "terms",
+        "show"
+      ],
+      "flags": []
+    },
+    {
+      "goal": "Record that the human personally agreed to the terms version they were just shown.",
+      "command": [
+        "terms",
+        "accept"
+      ],
+      "flags": [
+        "--terms-version",
+        "--user-confirmed"
+      ]
+    },
+    {
+      "goal": "Show your profile and which terms version you agreed to and when.",
       "command": [
         "me",
         "show"
@@ -70,7 +89,7 @@
       "flags": []
     },
     {
-      "goal": "Set the consultant's contact methods.",
+      "goal": "Set the contact ways matched peers may reach you, from a JSON document on stdin.",
       "command": [
         "me",
         "set"
@@ -80,7 +99,7 @@
       ]
     },
     {
-      "goal": "Post a job-offer or client-need card and find matches.",
+      "goal": "Post a de-identified job-offer or client-need card built from JSON on stdin.",
       "command": [
         "card",
         "add"
@@ -90,7 +109,7 @@
       ]
     },
     {
-      "goal": "List cards by lifecycle status.",
+      "goal": "List your cards, active ones by default with an optional status filter.",
       "command": [
         "card",
         "list"
@@ -100,7 +119,7 @@
       ]
     },
     {
-      "goal": "View one card.",
+      "goal": "Show one card by its id.",
       "command": [
         "card",
         "show"
@@ -108,7 +127,7 @@
       "flags": []
     },
     {
-      "goal": "Update fields on a card and recalculate its matches.",
+      "goal": "Change fields of one card with partial JSON on stdin.",
       "command": [
         "card",
         "update"
@@ -118,7 +137,7 @@
       ]
     },
     {
-      "goal": "Renew an eligible card and match it again.",
+      "goal": "Extend a card's life from today and match it again.",
       "command": [
         "card",
         "renew"
@@ -126,7 +145,7 @@
       "flags": []
     },
     {
-      "goal": "Permanently close a card and end its open matches.",
+      "goal": "Close a card for good with a required reason of filled or withdrawn.",
       "command": [
         "card",
         "close"
@@ -136,7 +155,7 @@
       ]
     },
     {
-      "goal": "Read notifications, optionally marking them as read and limiting the number returned.",
+      "goal": "Read new notifications, optionally marking them as read.",
       "command": [
         "inbox"
       ],
@@ -146,7 +165,7 @@
       ]
     },
     {
-      "goal": "List matches by state.",
+      "goal": "List your matches, open ones by default with an optional state filter.",
       "command": [
         "match",
         "list"
@@ -156,7 +175,7 @@
       ]
     },
     {
-      "goal": "View a match, including its fit and introduction state.",
+      "goal": "Show one match by its id.",
       "command": [
         "match",
         "show"
@@ -164,7 +183,7 @@
       "flags": []
     },
     {
-      "goal": "Preview or accept an introduction, revealing contact details after both sides agree.",
+      "goal": "Say yes to an introduction; without --user-confirmed it only previews what would be revealed.",
       "command": [
         "match",
         "accept"
@@ -174,7 +193,7 @@
       ]
     },
     {
-      "goal": "Decline an introduction with an optional reason.",
+      "goal": "Say no to an introduction, with an optional reason.",
       "command": [
         "match",
         "decline"
@@ -184,7 +203,7 @@
       ]
     },
     {
-      "goal": "Record or update the outcome of an introduction.",
+      "goal": "Report what happened after an introduction, with a required result value.",
       "command": [
         "match",
         "outcome"
@@ -194,7 +213,7 @@
       ]
     },
     {
-      "goal": "Answer whether you would work with an introduced peer again; normal takes the answer back.",
+      "goal": "Record whether you would work with this introduced peer again, one answer per peer.",
       "command": [
         "match",
         "preference"
@@ -204,7 +223,7 @@
       ]
     },
     {
-      "goal": "Preview or send a feedback note to Jacky.",
+      "goal": "Preview a Tell Jacky draft from stdin, and send it with --user-confirmed.",
       "command": [
         "feedback"
       ],
@@ -214,14 +233,14 @@
       ]
     },
     {
-      "goal": "List this account's Tell Jacky feedback notes and their statuses.",
+      "goal": "List this account's Tell Jacky notes and their status.",
       "command": [
         "feedback-list"
       ],
       "flags": []
     },
     {
-      "goal": "View the status of one Tell Jacky feedback note.",
+      "goal": "Show one Tell Jacky note and its status by id.",
       "command": [
         "feedback-status"
       ],
@@ -230,7 +249,7 @@
       ]
     },
     {
-      "goal": "Request a Jacky-approved support session after user confirmation.",
+      "goal": "Request a support session with Jacky after the human explicitly agreed.",
       "command": [
         "pair",
         "request"
@@ -241,7 +260,7 @@
       ]
     },
     {
-      "goal": "Check support-session request approval, optionally waiting.",
+      "goal": "Read a support request's approval state, optionally waiting for it.",
       "command": [
         "pair",
         "request-status"
@@ -252,7 +271,7 @@
       ]
     },
     {
-      "goal": "Inspect a support session, defaulting to the current open session.",
+      "goal": "Read the current open support session or one exact session.",
       "command": [
         "pair",
         "status"
@@ -262,7 +281,7 @@
       ]
     },
     {
-      "goal": "Send a message in a support session with a phase and optional reply reference.",
+      "goal": "Send one reviewed message into a support session from a local UTF-8 file or stdin.",
       "command": [
         "pair",
         "send"
@@ -276,7 +295,7 @@
       ]
     },
     {
-      "goal": "Receive peer updates without acknowledging them.",
+      "goal": "Wait for peer updates in a support session without acknowledging them.",
       "command": [
         "pair",
         "receive"
@@ -287,7 +306,7 @@
       ]
     },
     {
-      "goal": "Acknowledge a peer update in a support session.",
+      "goal": "Acknowledge a peer update the host has already handled.",
       "command": [
         "pair",
         "ack"
@@ -298,7 +317,7 @@
       ]
     },
     {
-      "goal": "Close a support session with a reason.",
+      "goal": "Close a support session with a short reason when the user asks or the task ends.",
       "command": [
         "pair",
         "close"
