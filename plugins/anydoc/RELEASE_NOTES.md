@@ -1,3 +1,7 @@
+# AnyDoc 0.3.29
+
+- On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+
 # AnyDoc 0.3.28
 
 - Plan validation refusals when an output exceeds the caller's `max_file_bytes` size limit no longer emit false failure telemetry or auto bug-report signals.

@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.29
+
+On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
+
 # What's new in AnyDoc 0.3.28
 
 When a planned output exceeds a file-size cap, AnyDoc now treats that size refusal as normal packing feedback instead of recording a false automatic failure report.

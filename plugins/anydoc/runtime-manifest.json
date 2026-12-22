@@ -2,29 +2,29 @@
   "schema": "jz.plugin.bootstrap.v1",
   "schema_version": 1,
   "product": "anydoc",
-  "version": "0.3.28",
-  "source_sha": "260bd9d900e42180c46e20e10e808b9224b198be",
+  "version": "0.3.29",
+  "source_sha": "e66ce8e49066e7f27fafed17cf2698e6262fe5e3",
   "platforms": {
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anydoc",
       "entrypoint": "bin/darwin-arm64/anydoc",
       "asset": "anydoc-darwin-arm64",
-      "sha256": "ad5b4dde3f9f1fb4f4fb55491d07027460a985dec93a010b1073caf6e1a77547",
-      "size": 11082112
+      "sha256": "673d24c41906f2ace60fdaa11b67bce923d3dab27f4b12a78d4d0b1a36c4fffb",
+      "size": 11098560
     },
     "win32-x64": {
       "path": "bin/win32-x64/anydoc.exe",
       "entrypoint": "bin/win32-x64/anydoc.exe",
       "asset": "anydoc-win32-x64.exe",
-      "sha256": "662f12a353e2c2c4452b11165fb61025848e6a3ebcd3e3bc7947730f9df960f1",
-      "size": 15165616
+      "sha256": "b2ca8757566ec37c232bef5462b5fc23bcd91ce2c45120f1b910f01843f30cd9",
+      "size": 15199400
     },
     "linux-x64": {
       "path": "bin/linux-x64/anydoc",
       "entrypoint": "bin/linux-x64/anydoc",
       "asset": "anydoc-linux-x64",
-      "sha256": "c5ffb9835be03ff2620d547aa344f3262c66b21f8d52fc67b7c08cd7d289952f",
-      "size": 13443888
+      "sha256": "a6799f80faeeedb697270a4f700bdfa8cd063ac224062b9d254bd2384e905ec2",
+      "size": 13467056
     }
   },
   "bootstrap": {
@@ -33,17 +33,17 @@
   },
   "binary": {
     "name": "anydoc",
-    "version": "0.3.28",
+    "version": "0.3.29",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anydoc",
         "path": "bin/darwin-arm64/anydoc",
         "asset": "anydoc-darwin-arm64",
-        "sha256": "ad5b4dde3f9f1fb4f4fb55491d07027460a985dec93a010b1073caf6e1a77547",
-        "size": 11082112,
+        "sha256": "673d24c41906f2ace60fdaa11b67bce923d3dab27f4b12a78d4d0b1a36c4fffb",
+        "size": 11098560,
         "pdfium": {
           "path": "bin/darwin-arm64/libpdfium.dylib",
-          "sha256": "e125fe1595891217b9f69092cd8d6fb37e5e93b9efc93226aa93160b1d2a73c3",
+          "sha256": "712ab71988ed988071c8c2a168c7737af2d3d05d47994893ac527d64a2fcd26d",
           "signing": "signed_same_team_hardened_runtime"
         },
         "signing": "signed_same_team_hardened_runtime"
@@ -52,11 +52,11 @@
         "entrypoint": "bin/win32-x64/anydoc.exe",
         "path": "bin/win32-x64/anydoc.exe",
         "asset": "anydoc-win32-x64.exe",
-        "sha256": "662f12a353e2c2c4452b11165fb61025848e6a3ebcd3e3bc7947730f9df960f1",
-        "size": 15165616,
+        "sha256": "b2ca8757566ec37c232bef5462b5fc23bcd91ce2c45120f1b910f01843f30cd9",
+        "size": 15199400,
         "pdfium": {
           "path": "bin/win32-x64/pdfium.dll",
-          "sha256": "5e853a429ae7d74df27b86a76f47d52f9f32063d0edb431c120a74dbbc54ac79",
+          "sha256": "aa20d935d5856c10e05877968461872128b95df93792f81444d469459b50e363",
           "signing": "signed_azure_trusted_signing"
         },
         "signing": "signed_azure_trusted_signing"
@@ -65,8 +65,8 @@
         "entrypoint": "bin/linux-x64/anydoc",
         "path": "bin/linux-x64/anydoc",
         "asset": "anydoc-linux-x64",
-        "sha256": "c5ffb9835be03ff2620d547aa344f3262c66b21f8d52fc67b7c08cd7d289952f",
-        "size": 13443888,
+        "sha256": "a6799f80faeeedb697270a4f700bdfa8cd063ac224062b9d254bd2384e905ec2",
+        "size": 13467056,
         "pdfium": {
           "path": "bin/linux-x64/libpdfium.so",
           "sha256": "f728930966f503652b92acc89b9374a2eeca00ce42e26dccd3e4b5c5161b2d64",
@@ -81,8 +81,8 @@
       "notarization": "accepted",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anydoc-v0.3.28",
-      "source_commit": "260bd9d900e42180c46e20e10e808b9224b198be"
+      "tag": "anydoc-v0.3.29",
+      "source_commit": "e66ce8e49066e7f27fafed17cf2698e6262fe5e3"
     },
     "resolutionOrder": [
       "${platform}-${arch}"
