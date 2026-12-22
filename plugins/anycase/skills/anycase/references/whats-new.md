@@ -1,3 +1,7 @@
+# What's new in 1.4.2
+
+On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device. All research, NOC, wage, scoring, eligibility, and document-list features work the same as before.
+
 # What's new in 1.4.1
 
 Updated the shared feedback and diagnostics helpers used by Tell Jacky. All research, NOC, wage, scoring, eligibility, and document-list features work the same as before.
