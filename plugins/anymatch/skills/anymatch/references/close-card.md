@@ -6,6 +6,8 @@ Refer to cards by job and place ("温哥华那个厨师岗位"); never show ids.
 
 For a change ("时薪改成 25", "再招 3 个"), run `anymatch card update` with the card's id first and then `--json-stdin`, and no other flag; the changed fields go on stdin as partial JSON, never the kind. Use the same field rules as [post a card](post-card.md), including never putting names or contacts in. Open matches that no longer fit are cancelled and new ones may appear; say so in one sentence when `matches_voided` or `matches_created` is not zero.
 
+A preference or alternative is replaced as a whole. To remove both, send `{"preferred":null,"consider_if":null}` only when the person wants that change. Never widen a client's limits just to get results. After a material change, an earlier yes on an open match no longer applies. Check the current match before asking about a fresh introduction.
+
 ## Renew a card
 
 `anymatch card renew` takes only the card's id: no stdin, no flags, no fields. What it does depends on the card's state; these are all the states, from the service's rules:

@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymatch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "capabilities": [
     {
       "goal": "Discover every available command and its arguments.",
@@ -191,6 +191,16 @@
       ],
       "flags": [
         "--result"
+      ]
+    },
+    {
+      "goal": "Answer whether you would work with an introduced peer again; normal takes the answer back.",
+      "command": [
+        "match",
+        "preference"
+      ],
+      "flags": [
+        "--choice"
       ]
     },
     {

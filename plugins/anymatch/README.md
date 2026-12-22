@@ -1,7 +1,7 @@
 <!-- generated-by: render_public_plugin_docs.py ; do not edit -->
 # anymatch
 
-Version `0.1.0`.
+Version `0.1.1`.
 
 Post job offers and client needs, get matched with other verified immigration consultants, and be introduced once both sides agree.
 

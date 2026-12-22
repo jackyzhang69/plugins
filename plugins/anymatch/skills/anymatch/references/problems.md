@@ -12,8 +12,8 @@ Every failure prints a result with `status` `error` and an `error.code`. Say wha
 | `E_PII_DETECTED` | The card text carries a name, contact or number; `field` and `pattern` say where | See [post a card](post-card.md). |
 | `E_COMPLIANCE_GHOST_JOB` | The card text describes a job without real work | See [post a card](post-card.md): refuse, do not reword. |
 | `E_FORBIDDEN` | This account may not do that | Say it is not allowed for this account and stop. |
-| `E_NOT_FOUND` | The card or match is not this consultant's, or no longer exists | List again (`card list` or `match list`) and retry once. |
-| `E_CONFLICT` | The action is no longer possible (already answered, card already closed, or a card too long expired or closed to renew) or a repeat key was reused for a different card | Read the item again and tell the human the current state. For a repeated card key see [post a card](post-card.md). |
+| `E_NOT_FOUND` | The card or match is not this consultant's or no longer exists, or `match preference` is about a match that never became an introduction | List again (`card list` or `match list`) and retry once. |
+| `E_CONFLICT` | The action is no longer possible (already answered, card already closed, or a card too long expired or closed to renew), or a repeat key was reused for a different card | Read the item again and tell the human the current state. For a repeated card key see [post a card](post-card.md). |
 | `E_IDENTITY_UNAVAILABLE` | The account service could not identify this account right now | Say AnyMatch cannot check the account at the moment and try again once later. |
 | `E_NETWORK`, `E_INTERNAL`, or any other server failure | The service cannot be reached or failed | Say AnyMatch is unreachable for now, retry once, then stop and offer to try later. |
 | `E_USAGE`, `E_BAD_INPUT` | Your command or the stdin JSON was wrong | Fix your own command. Never bother the human. |

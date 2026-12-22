@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymatch command reference
 
-Generated from `anymatch commands --json` (version `0.1.0`). Every public command is listed.
+Generated from `anymatch commands --json` (version `0.1.1`). Every public command is listed.
 
 ## `anymatch commands`
 
@@ -169,6 +169,15 @@ Report what happened after an introduction
 |---|---|---|---|---|
 | `<ID>` | positional | yes |  | Match id |
 | `--result` | option | yes |  | connected \| deal \| no_deal \| filled \| no_response |
+
+## `anymatch match preference`
+
+Answer whether you would work with this introduced peer again (one answer per peer, yours alone)
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
+| `<ID>` | positional | yes |  | Match id |
+| `--choice` | option | yes |  | prefer \| normal \| avoid (normal takes your answer back) |
 
 ## `anymatch feedback`
 
