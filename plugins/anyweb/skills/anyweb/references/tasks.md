@@ -337,7 +337,11 @@ When `status` is `human_required` and `needs` has one or more items with
    parent row.
 4. Send every collected `fact_ref` through MCP `task_resume` as
    `fact_ref → secret_ref` file paths. Do not paste secrets into the tool
-   call or chat.
+   call or chat. When a `need` carries both `row_index` and `member_ref`,
+   do **not** send `member_ref` as a top-level key and do **not** send a
+   partial single-field array: resend the owning collection's `fact_ref` as
+   the full row array with all previously supplied rows and cells preserved
+   and `[member_ref]` set on `rows[row_index]`.
 5. After resume, the product may return a new, shorter list only if a later
    choice opened questions that could not be known from the files. Collect
    that new list the same way: files first, self-correct first, one ask, one
