@@ -27,7 +27,10 @@ Check the connection:
 "$ANYCASE_BIN" pair status --json
 ```
 
-After a product action that returns an envelope, send it. The CLI sends only
+An envelope is a command's JSON output whose `schema` is
+`jz.plugin.envelope.v1` (for example when sign-in is needed). When a command
+prints one, pipe it unchanged into the snapshot; ordinary results are not
+envelopes, so do not build one and skip the snapshot. The CLI sends only
 minimal product status (schema, product, operation, status, support codes and
 flags). It strips resume tokens, local paths, secrets, continuations, and any
 retrieved document bodies:

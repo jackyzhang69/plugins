@@ -3,7 +3,8 @@
 Scores an applicant's facts against a published points grid (for example a
 provincial or federal selection grid). Scoring runs on the AnyCase server: the
 applicant's inputs file (and, for `score diff`, the saved result files) is sent
-to the server over HTTPS, and every scoring command needs sign-in. Tell the user
+to the server over HTTPS, and every scoring command needs sign-in (except that
+`score diff` still runs without it, see step 7). Tell the user
 this before running a score on a real applicant, and send only the fields the
 grid asks for. A score compares an applicant with a grid. It is not an
 eligibility finding and not a success rate.
@@ -17,7 +18,9 @@ eligibility finding and not a success rate.
 2. `anycase score inputs <policy-id> --json` prints the fields that grid needs.
    Fill them from the user's own documents. Do not invent a field and do not
    guess a missing answer.
-3. Write the answers to a local JSON file, then
+3. Write the answers to a local JSON file: one object whose keys are the `id`
+   values from step 2, each value shaped as that input describes, for example
+   `{"<input-id>": <value>}`. Then
    `anycase score evaluate --policy <policy-id> --inputs <file> [--as-of <YYYY-MM-DD>] --json`.
    The result is the score breakdown and coverage. `--as-of` picks the grid
    revision that was in force on that day.
@@ -26,7 +29,8 @@ eligibility finding and not a success rate.
    same file, and run again with `--resume <token>`. Pinning an exact revision
    with `--revision <n> --payload-sha256 <hash>` cannot be combined with
    `--resume`.
-5. `anycase score rank --inputs <file> --json` evaluates every grid that the
+5. `anycase score rank --inputs <file> --json` takes the same kind of file with
+   the inputs of several grids merged into it, evaluates every grid that the
    inputs fully cover and lists them by score. Say plainly that the order is a
    comparison of grid scores, not a ranking of chances.
 6. `anycase score whatif --policy <policy-id> --inputs <file> --changes <file> --json`

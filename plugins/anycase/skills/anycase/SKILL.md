@@ -33,8 +33,9 @@ On the first session after install with no specific task, read [get-started](ref
 ordinary command first; when stdout is `jz.plugin.envelope.v1`, follow its
 exact `status` and `continue_args` until the product reports `ready`, then
 resume the sealed request. If `status` is `blocked`, say `say_to_user` to the
-human — they have used their lookups — and stop. Do not retry the search, and
+human — a lookup limit or a missing subscription ([limits](#lookup-limits-and-subscriptions)) — and stop. Do not retry the search, and
 do not offer Tell Jacky for the limit.
+The same applies when a command fails with a limit or subscription error instead.
 
 Speak clearly for consultants and applicants. Report legal conclusions and how
 they apply — not raw CLI steps, JSON fields, or backend volumes. Deliver
@@ -47,19 +48,19 @@ identities. Never output tokens, internal URLs, or raw system paths.
 ## When the user asks "what can you do?" (or bare invocation)
 
 Do not answer from memory of an older release or a hardcoded 3-item summary, and do not skip live CLI discovery.
-**Mandatory first step** on bare `/anycase` or "what can you do?": execute `<anycase_binary> commands --json` (using the `anycase` binary path provided in the environment or PATH, e.g. `"$ANYCASE_BIN" commands --json` only if `$ANYCASE_BIN` is set; never rely on an unset env var) and translate its output into plain product language.
+**Mandatory first step** on bare `/anycase` or "what can you do?": execute `<anycase_binary> commands --json` (resolve the binary as in the "Resolve `$ANYCASE_BIN`" steps below and set `$ANYCASE_BIN` before using it) and translate its output into plain product language.
 
 When signed in and the user asks about current corpora or supported streams, also run `<anycase_binary> coverage` and `<anycase_binary> programs list --json` so scope answers reflect live data.
 
 Present **all** discovered capabilities ordered by practical importance (never omit capabilities or reduce AnyCase to search + CLB):
 1. **Legal, policy & PNP research** — Federal Court / FCA / SCC / IRB case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
 2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), official pathway document-list resolution & local evaluation, NOC 2021 code finding, and Job Bank wages.
-3. **Local case files** — structured case folders and task packages for downstream tools.
+3. **Local case files** — case folders holding a program, a template name and the user's answers.
 4. **Practitioner notes & private confirmed knowledge** — synthesized practitioner field notes and the user's own private confirmed knowledge.
 5. **Feedback, live support & account** — Tell Jacky feedback, live pair session with Jacky's assistant, and account connection.
 6. **CLB conversion (secondary)** — deterministic Canadian Language Benchmark conversion from IELTS, CELPIP, PTE, TEF, and TCF scores.
 
-If the user is not connected, note that connecting once ([connect](references/connect.md)) is required for almost everything: research, `clb`, programs, eligibility, LMIA, NOC, wages, document lists and all scoring commands run on the AnyCase server and need sign-in. Without it only `case` (local files), `documents evaluate --local-payload`, `commands`, `whoami`, `doctor` and `login` work; `score diff` without sign-in only reports whether two result files are identical. `documents evaluate` with a published list asks the server only for the list; the facts file stays on this machine. Scoring, eligibility and LMIA send the user's inputs file to the AnyCase server, so say so before running them on a real applicant.
+If the user is not connected, note that connecting once ([connect](references/connect.md)) is required for almost everything: research, `clb`, programs, eligibility, LMIA, NOC, wages, document lists and all scoring commands run on the AnyCase server and need sign-in. Without it only `case` (local files), `documents evaluate --local-payload`, `commands`, `whoami`, `doctor`, `login` and `logout` work; `score diff` without sign-in only reports whether two result files are identical, and `feedback` sends nothing (what it does then: [tell-jacky](references/tell-jacky.md)). `pair` needs sign-in too. `documents evaluate` with a published list asks the server only for the list; the facts file stays on this machine. Scoring, eligibility and LMIA send the user's inputs file to the AnyCase server, so say so before running them on a real applicant.
 
 ## Agent router — intents
 
@@ -79,7 +80,7 @@ If the user is not connected, note that connecting once ([connect](references/co
 | Program eligibility pre-screen / BC PNP / LMIA / NSNP / PNP streams | `check-eligibility --program <id> --profile <path>` or `lmia --profile <path>`: evaluate client facts against authoritative server rulesets | Profile JSON path and target program or LMIA stream |
 | Find or check a NOC code for a job | Follow [noc](references/noc.md): `noc find` returns candidates, then you compare the real duties with the official text, rule out neighbours and give a best fit, a runner-up and reasons. Never answer from the job title or the search order alone, and never pick a code because it is better for immigration | Actual duties when missing; one distinguishing question when two codes remain |
 | Points / policy-grid scoring, what-if, compare two score results | [score](references/score.md) | Applicant inputs and evaluation date |
-| Open or maintain a local case file (IMM 5708 intent, task plan) | [case](references/case.md) | Case id, program and template; each intent answer |
+| Open or maintain a local case file | [case](references/case.md) | Case id, program and template name; each answer |
 | Tell Jacky / feedback | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft before send |
 | connect with Jacky / pair session / join code from Jacky | [pair-session](references/pair-session.md) | Confirm once that Jacky's assistant may look at this machine's AnyCase status |
 
@@ -104,6 +105,13 @@ Resolve `$ANYCASE_BIN` in this order:
 
 This list is the complete command surface of this version; `"$ANYCASE_BIN" commands --json` prints the same list and confirms it. Entries omit the `anycase` prefix: run an entry as `"$ANYCASE_BIN" <entry>`, and the command is the words before its first argument or flag. In an entry, `[--flag ...]` in brackets is optional and anything not in brackets is required; `<value>` is a value to fill in, and `"<query>"` is the search text. A flag is named by its long form; a short alias in parentheses, such as `(-l)`, is the same flag, not a separate one. Every command also accepts the optional `[--json]` (output raw JSON). Only coverage, program lists, document lists and scoring grids change between releases; read those live from the CLI.
 
+### Lookup limits and subscriptions
+
+A lookup is one case law, Help Centre, manual, provincial or practitioner-note search (also through `query`), including one that finds nothing.
+
+- **Subscriptions not switched on (today):** an account has 5 lookups in total, not per day; an account with an AnyForm subscription has 20 a day (UTC) instead. No other command is counted.
+- **Once switched on:** every command that needs sign-in for AnyCase research, calculations, lists or `knowledge` needs a subscription; AnyCase subscribers get 20 of these lookups a day (UTC). `case`, `documents evaluate --local-payload`, sign-in, `doctor`, updates, `feedback` and `pair` keep working without one. An AnyForm subscription does not cover AnyCase then.
+
 Account and install:
 - `login [--token-stdin] [--credentials-stdin] [--register] [--confirm-stdin]`: connect the shared platform account from stdin (token, email and password credentials, new-account registration, or email confirmation link/code — never pass secrets as arguments); see [connect](references/connect.md).
 - `logout`: remove the saved local credential.
@@ -112,28 +120,52 @@ Account and install:
 - `commands`: print this command list as JSON.
 - `feedback [--type <feature-request|bug-report|knowledge-tip>] --title "<text>" --description "<text>" --user-confirmed`: send Tell Jacky feedback; `--user-confirmed` is refused unless the user confirmed the draft, so always pass it only after they did; `--type` defaults to `feature-request`; see [tell-jacky](references/tell-jacky.md).
 
-Research, one search per question ([questions](references/questions.md) first). On every `caselaw`, `policy`, `manual`, `pnp`, `notes` and `knowledge` search pass `--questions <file>`, and omit it only if you cannot write the file; `query` and `coverage` take no `--questions`. `[--top <n>]` is optional everywhere, and `[--mode <keyword|semantic|hybrid>]` defaults to `hybrid`:
+Research, one search per question ([questions](references/questions.md) first). On every `caselaw`, `policy`, `manual`, `pnp`, `notes` and `knowledge` search pass `--questions <file>`, and omit it only if you cannot write the file; `query` and `coverage` take no `--questions`, so prefer the named commands and use `query` only when the host needs a single entry point (its hits are not checked against the question). `[--top <n>]` is optional everywhere, and `[--mode <keyword|semantic|hybrid>]` defaults to `hybrid`:
 - `caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <date>] [--until <date>] [--mode <mode>] [--top <n>] [--questions <file>]`: court decisions with legal ratio excerpts.
 - `policy "<query>" [--lang <en|zh>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Help Centre Q&As; `--lang` defaults to `en`.
 - `manual "<query>" [--policy-code <code>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Program Delivery Instructions; add `--policy-code` only when the user gave one.
 - `pnp "<query>" [--province <code>] [--stream <name>] [--mode <mode>] [--top <n>] [--questions <file>]`: Provincial Nominee Program guides and points grids.
 - `notes "<query>" [--top <n>] [--questions <file>]`: synthesized practitioner field notes.
-- `knowledge "<query>" [--top <n>] [--questions <file>]`: the user's own private confirmed knowledge.
+- `knowledge "<query>" [--top <n>] [--questions <file>]`: the user's own private confirmed knowledge (search only; see [knowledge](references/knowledge.md)).
 - `coverage`: what the corpora hold right now.
-- `query --action <caselaw|policy|notes|knowledge|clb|manual|pnp|coverage> [--input "<query or JSON>"] [--top <n>] [--lang <code>] [--policy-code <code>] [--province <code>] [--stream <name>] [--mode <mode>]`: one structured entry point for the actions above; `--policy-code` applies to manual, `--province` and `--stream` to pnp.
-- `clb [--test <ielts|celpip|pte|tef|tcf>] [--listening (-l) <n>] [--reading (-r) <n>] [--writing (-w) <n>] [--speaking (-s) <n>] [--skill <name>] [--score <n>]`: Canadian Language Benchmark levels. Give all four skill scores, or one `--skill` with its `--score`; `--test` defaults to `ielts`; see [clb](references/clb.md).
+- `query --action <caselaw|policy|notes|knowledge|clb|manual|pnp|coverage> [--input "<query or JSON>"] [--top <n>] [--lang <code>] [--policy-code <code>] [--province <code>] [--stream <name>] [--mode <mode>]`: one structured entry point for the actions above; `--policy-code` applies to manual, `--province` and `--stream` to pnp. `--input` is the search text; `coverage` needs none; for `clb` it is JSON, `{"test_type":"ielts","listening":8,"reading":7,"writing":7,"speaking":7.5}` or `{"test_type":"ielts","skill":"listening","score":8}`.
+- `clb [--test <ielts|celpip|pte|tef|tcf>] [--listening (-l) <n>] [--reading (-r) <n>] [--writing (-w) <n>] [--speaking (-s) <n>] [--skill <name>] [--score <n>]`: Canadian Language Benchmark levels. Give all four skill scores, or one `--skill` (`listening`, `reading`, `writing` or `speaking`) with its `--score`; `--test` defaults to `ielts`; see [clb](references/clb.md).
 
 Programs, eligibility and documents:
 - `programs list [--jurisdiction <code>] [--category <word>] [--format <summary|json>]`: supported programs.
-- `programs describe <catalog-id> [--format <summary|json>]`: one program's requirements and metadata.
-- `check-eligibility --profile <file or -> [--program <id>] [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. The profile is JSON, `-` reads it from stdin; name the program with `--program`; `--policy-revision` pins a revision.
-- `lmia --profile <file or -> [--stream <high_wage|low_wage|global_talent|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds.
+- `programs describe <catalog-id> [--format <summary|json>]`: one program's requirements and metadata; `<catalog-id>` is the same `pathway_id` that `programs list` and `documents list` print.
+- `check-eligibility --profile <file or -> --program <id> [--policy-revision <id>] [--format <summary|json>]`: three-state eligibility pre-screen of client facts. `<id>` is a `pathway_id` from `programs list`. The profile is a JSON object, `-` reads it from stdin; build it as in [Profile files](#profile-files); `--policy-revision` pins a revision.
+- `lmia --profile <file or -> [--stream <high_wage|low_wage|global_talent|pr_support>] [--program <id>] [--cap-inputs <file>]`: assess LMIA eligibility, advertising rules, live ESDC CMA unemployment, and Job Bank wage thresholds. The profile is a JSON object (`-` reads stdin), built as in [Profile files](#profile-files). `--stream` defaults to `high_wage`; `--program` (`lmia_high_wage`, `lmia_low_wage`, `lmia_global_talent`, `lmia_pr_support`) overrides it and is rarely needed. `--cap-inputs` adds the low-wage workforce cap check: a JSON inputs file for the grid `federal_lmia_lws_cap`, laid out as in [score](references/score.md).
 - `wages <noc> [--province <code|name>] [--region <text>]`: live Job Bank prevailing wage lookup by NOC 2021 code (median, low, high, revision date, and LMIA wage tier). `--region` takes a city or an economic region; pass `--province` with it. Tell the user which area the wage is for (`region_resolution`: the area's own figure, or a provincial or national fallback); when it lists choices instead of a wage, ask the user which area applies and never pick one yourself.
 - `noc find [--title <text>] [--duties <file or ->] [--top-k <n>]`: candidate NOC 2021 occupations for a job; give at least one of `--title` and `--duties`. Duties come only from a file or stdin, never as text in the command; `--top-k` defaults to 5 (1-20).
 - `noc show <code>`: one occupation's definition, main duties, employment requirements, exclusions and example titles.
 - `documents list`: published document lists per pathway.
 - `documents resolve --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>]`: the exact active document-list pin; `--stage` defaults to `eapr` and `--channel` to `default`; the three pin flags go together.
-- `documents evaluate --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>] [--local-payload <file>] --facts <file> --as-of <date> [--jurisdiction <code>] [--locale <locale>]`: evaluate a list against local facts; `--stage` and `--channel` default as for `documents resolve`; give the three pin flags from `documents resolve`, or `--local-payload` for an unpublished list, not both.
+- `documents evaluate --pathway-id <id> --document-list-id <id> [--stage <stage>] [--channel <channel>] [--program-release-id <id> --revision-id <id> --payload-sha256 <hash>] [--local-payload <file>] --facts <file> --as-of <date> [--jurisdiction <code>] [--locale <locale>]`: evaluate a list against local facts; `--stage` and `--channel` default as for `documents resolve`; give the three pin flags from `documents resolve`, or `--local-payload` for an unpublished list, not both. `--local-payload` is a JSON file of one list, shaped like `document_list.payload` in the `documents resolve --json` output, with the same `document_list_id`. `--jurisdiction` and `--locale` matter only when the list's `scope.jurisdictions` or `scope.locales` is not empty: pass one of those values (without it the report says the context is incomplete, with another value that the case is out of scope). The `--facts` file is described below.
+
+#### Profile files
+
+The field names depend on the program, so ask for them: run the command once with
+`{}` as the profile and `--json`. Every rule whose `reason` says
+`MISSING_MATERIAL: candidate.age is missing or null.` names one field; the part
+before the dot is an object, for example `{"candidate": {"age": 30}}`. Fill in only
+what the user's material shows, then run again: more fields may be named. A fact
+nobody has stays out and its rule stays `NEEDS_REVIEW`.
+
+#### Facts files
+
+The `--facts` file is JSON with all three top-level keys; take each fact name and type from `document_list.payload.inputs` in the resolved list, and never guess a value:
+
+```json
+{"completeness": "incomplete",
+ "case_facts": {
+   "<path>": {"state": "known", "value": {"type": "boolean", "value": true}},
+   "<path>": {"state": "unknown", "reason": "not_provided"}},
+ "repeat_axes": {
+   "<axis_id>": {"complete": false, "instances": [{"occurrence_key": "1", "facts": {}}]}}}
+```
+
+`completeness` is `complete` or `incomplete`; `type` is `boolean`, `integer`, `string` or `date` (`YYYY-MM-DD`); `reason` is `not_provided`, `not_confirmed`, `incomplete_source` or `unsupported`. An input whose scope is `case` goes in `case_facts`; one whose scope names an `axis_id` goes in `facts` under that axis (same shape as `case_facts`). Both may be `{}`.
 
 Scoring ([score](references/score.md)):
 - `score policies [--changed-since <revision or date>]`: list scoring grids.
@@ -154,8 +186,8 @@ Pair session ([pair-session](references/pair-session.md)):
 - `pair status`: whether a connection is open.
 - `pair inbox`: unread instructions from the assistant.
 - `pair read --message-id <id>`: mark one instruction read.
-- `pair snapshot --envelope-json <file or ->`: send a status envelope.
-- `pair result [--ok] [--error <text>] [--envelope-json <file or ->]`: report the outcome of a requested action: `--ok` for success or `--error <text>` for failure; `--envelope-json` attaches the product envelope.
+- `pair snapshot --envelope-json <file or ->`: send a status envelope (what that is: [pair-session](references/pair-session.md)).
+- `pair result [--ok] [--error <text>] [--envelope-json <file or ->]`: report the outcome of a requested action; give exactly one of `--ok` (success) or `--error <text>` (failure); `--envelope-json` attaches the product envelope.
 - `pair close [--reason <text>]`: end the session; `--reason` defaults to `done`.
 
 AnyCase provides deterministic access to official Canadian immigration

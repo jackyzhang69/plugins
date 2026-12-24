@@ -20,6 +20,10 @@ Before executing `anycase feedback`, always show the user:
 **Confidentiality Redlines:**
 - Never include active auth tokens, API keys, or credentials in feedback.
 - Never include local filesystem paths, environment variables, or private customer records.
-- All submissions are automatically scrubbed and mirrored locally at `~/.jackyzhang.app/anycase/feedback.json`.
+- When signed in, every submission is scrubbed, sent, and mirrored locally at `~/.jackyzhang.app/anycase/feedback.json`.
 
 Wait for the user's explicit go-ahead before running the command.
+
+Without sign-in nothing reaches Jacky: the draft is only saved on this machine.
+With `--json` it is not even saved: the command only asks you to connect first.
+Say so.

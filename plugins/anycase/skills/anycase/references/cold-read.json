@@ -1,12 +1,11 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "capabilities": [
     {
-      "goal": "Save a platform token, sign in with email and password, or register a new account from standard input to connect AnyCase.",
+      "goal": "Connect or register the shared platform account using credentials, a token or a confirmation link passed on stdin.",
       "command": [
-        "anycase",
         "login"
       ],
       "flags": [
@@ -18,9 +17,8 @@
       ]
     },
     {
-      "goal": "Remove the saved local credential.",
+      "goal": "Remove the saved local sign-in credential.",
       "command": [
-        "anycase",
         "logout"
       ],
       "flags": [
@@ -28,9 +26,8 @@
       ]
     },
     {
-      "goal": "Check masked sign-in status.",
+      "goal": "See masked sign-in status.",
       "command": [
-        "anycase",
         "whoami"
       ],
       "flags": [
@@ -38,9 +35,8 @@
       ]
     },
     {
-      "goal": "Check installation, sign-in, and backend, or repair the installation copy.",
+      "goal": "Check installation, sign-in and backend health, or make this package the only installed copy.",
       "command": [
-        "anycase",
         "doctor"
       ],
       "flags": [
@@ -49,9 +45,8 @@
       ]
     },
     {
-      "goal": "Print the available command list.",
+      "goal": "List the complete command surface of the installed version.",
       "command": [
-        "anycase",
         "commands"
       ],
       "flags": [
@@ -59,9 +54,8 @@
       ]
     },
     {
-      "goal": "Send user-confirmed feedback to Jacky.",
+      "goal": "Send confirmed feedback, a bug report or a knowledge tip to Jacky.",
       "command": [
-        "anycase",
         "feedback"
       ],
       "flags": [
@@ -73,9 +67,8 @@
       ]
     },
     {
-      "goal": "Search Canadian immigration court and tribunal decisions for legal ratios and case details.",
+      "goal": "Search Canadian immigration court and tribunal decisions for relevant excerpts.",
       "command": [
-        "anycase",
         "caselaw"
       ],
       "flags": [
@@ -89,9 +82,8 @@
       ]
     },
     {
-      "goal": "Search IRCC Help Centre question-and-answer guidance.",
+      "goal": "Search official IRCC Help Centre questions and answers in English or Chinese.",
       "command": [
-        "anycase",
         "policy"
       ],
       "flags": [
@@ -103,9 +95,8 @@
       ]
     },
     {
-      "goal": "Search IRCC Program Delivery Instructions and operational manuals.",
+      "goal": "Search IRCC Program Delivery Instructions (operational manuals).",
       "command": [
-        "anycase",
         "manual"
       ],
       "flags": [
@@ -117,9 +108,8 @@
       ]
     },
     {
-      "goal": "Search provincial nominee program guides, stream requirements, and points grids.",
+      "goal": "Search Provincial Nominee Program guides, stream requirements and points grids.",
       "command": [
-        "anycase",
         "pnp"
       ],
       "flags": [
@@ -132,9 +122,8 @@
       ]
     },
     {
-      "goal": "Search synthesized practitioner field notes about immigration workflows.",
+      "goal": "Search synthesized practitioner field notes for practical workflow guidance.",
       "command": [
-        "anycase",
         "notes"
       ],
       "flags": [
@@ -144,9 +133,8 @@
       ]
     },
     {
-      "goal": "Search the user's privately confirmed knowledge.",
+      "goal": "Search the user's own private confirmed knowledge (search only).",
       "command": [
-        "anycase",
         "knowledge"
       ],
       "flags": [
@@ -156,9 +144,8 @@
       ]
     },
     {
-      "goal": "Show what knowledge AnyCase currently covers.",
+      "goal": "See what the research corpora currently cover.",
       "command": [
-        "anycase",
         "coverage"
       ],
       "flags": [
@@ -166,9 +153,8 @@
       ]
     },
     {
-      "goal": "Run a structured research or CLB query using a selected action.",
+      "goal": "Run a search, CLB conversion or coverage check through one structured entry point.",
       "command": [
-        "anycase",
         "query"
       ],
       "flags": [
@@ -184,30 +170,24 @@
       ]
     },
     {
-      "goal": "Convert language test scores into Canadian Language Benchmark levels.",
+      "goal": "Convert IELTS, CELPIP, PTE, TEF or TCF scores to Canadian Language Benchmark levels.",
       "command": [
-        "anycase",
         "clb"
       ],
       "flags": [
         "--test",
         "--listening",
-        "-l",
         "--reading",
-        "-r",
         "--writing",
-        "-w",
         "--speaking",
-        "-s",
         "--skill",
         "--score",
         "--json"
       ]
     },
     {
-      "goal": "List supported immigration programs, optionally filtered by jurisdiction or category.",
+      "goal": "List the supported immigration programs.",
       "command": [
-        "anycase",
         "programs",
         "list"
       ],
@@ -219,9 +199,8 @@
       ]
     },
     {
-      "goal": "View a program's requirements and metadata.",
+      "goal": "See one program's requirements and metadata.",
       "command": [
-        "anycase",
         "programs",
         "describe"
       ],
@@ -231,9 +210,8 @@
       ]
     },
     {
-      "goal": "Run a three-state eligibility pre-screen against a server-governed program ruleset.",
+      "goal": "Pre-screen a client's eligibility for a program with a three-state result.",
       "command": [
-        "anycase",
         "check-eligibility"
       ],
       "flags": [
@@ -245,23 +223,55 @@
       ]
     },
     {
-      "goal": "Assess LMIA stream eligibility, advertising rules, live CMA unemployment, and Job Bank wages.",
+      "goal": "Assess LMIA eligibility, advertising rules, unemployment and wage thresholds, optionally with the low-wage cap check.",
       "command": [
-        "anycase",
         "lmia"
       ],
       "flags": [
+        "--profile",
         "--stream",
         "--program",
-        "--profile",
         "--cap-inputs",
         "--json"
       ]
     },
     {
-      "goal": "List published document lists for immigration pathways.",
+      "goal": "Look up the Job Bank prevailing wage for a NOC code by province or region.",
       "command": [
-        "anycase",
+        "wages"
+      ],
+      "flags": [
+        "--province",
+        "--region",
+        "--json"
+      ]
+    },
+    {
+      "goal": "Find candidate NOC 2021 occupations from a job title or duties.",
+      "command": [
+        "noc",
+        "find"
+      ],
+      "flags": [
+        "--title",
+        "--duties",
+        "--top-k",
+        "--json"
+      ]
+    },
+    {
+      "goal": "Read the official definition, duties, requirements and exclusions of one NOC occupation.",
+      "command": [
+        "noc",
+        "show"
+      ],
+      "flags": [
+        "--json"
+      ]
+    },
+    {
+      "goal": "List the published document lists for each pathway.",
+      "command": [
         "documents",
         "list"
       ],
@@ -270,9 +280,8 @@
       ]
     },
     {
-      "goal": "Resolve the active document-list pin for a pathway and stage.",
+      "goal": "Get the exact active pin and content of a pathway's document list.",
       "command": [
-        "anycase",
         "documents",
         "resolve"
       ],
@@ -288,9 +297,8 @@
       ]
     },
     {
-      "goal": "Evaluate a document list against local facts for a specified date.",
+      "goal": "Work out which documents apply to a case by evaluating a list against a local facts file.",
       "command": [
-        "anycase",
         "documents",
         "evaluate"
       ],
@@ -311,9 +319,8 @@
       ]
     },
     {
-      "goal": "List published scoring grids, optionally filtered by change date or revision.",
+      "goal": "List the published scoring grids and which have changed.",
       "command": [
-        "anycase",
         "score",
         "policies"
       ],
@@ -323,46 +330,8 @@
       ]
     },
     {
-      "goal": "Look up live Job Bank prevailing wages by NOC 2021 code, optionally filtered by province or region, and see which area the wage is for.",
+      "goal": "See the input fields a scoring grid needs.",
       "command": [
-        "anycase",
-        "wages"
-      ],
-      "flags": [
-        "--province",
-        "--region",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Find candidate NOC 2021 occupations for a job title, a duties text from a file or standard input, or both.",
-      "command": [
-        "anycase",
-        "noc",
-        "find"
-      ],
-      "flags": [
-        "--title",
-        "--duties",
-        "--top-k",
-        "--json"
-      ]
-    },
-    {
-      "goal": "Show one NOC 2021 occupation's definition, main duties, employment requirements, exclusions and example titles.",
-      "command": [
-        "anycase",
-        "noc",
-        "show"
-      ],
-      "flags": [
-        "--json"
-      ]
-    },
-    {
-      "goal": "Show the input fields required by a scoring grid.",
-      "command": [
-        "anycase",
         "score",
         "inputs"
       ],
@@ -371,9 +340,8 @@
       ]
     },
     {
-      "goal": "Evaluate an applicant's inputs against a scoring grid.",
+      "goal": "Score an applicant against one points grid.",
       "command": [
-        "anycase",
         "score",
         "evaluate"
       ],
@@ -388,9 +356,8 @@
       ]
     },
     {
-      "goal": "Score and rank grids fully covered by the supplied inputs.",
+      "goal": "Score an applicant against every fully covered grid and rank the results.",
       "command": [
-        "anycase",
         "score",
         "rank"
       ],
@@ -401,9 +368,8 @@
       ]
     },
     {
-      "goal": "Re-score a grid after applying supplied changes to applicant fields.",
+      "goal": "See how a score changes when some applicant facts change.",
       "command": [
-        "anycase",
         "score",
         "whatif"
       ],
@@ -416,9 +382,8 @@
       ]
     },
     {
-      "goal": "List recent official invitation rounds and cut-off scores for one scoring grid.",
+      "goal": "See recent official invitation rounds and cut-off scores for a grid.",
       "command": [
-        "anycase",
         "score",
         "draws"
       ],
@@ -429,9 +394,8 @@
       ]
     },
     {
-      "goal": "Compare two previously saved scoring results.",
+      "goal": "Compare two saved score results.",
       "command": [
-        "anycase",
         "score",
         "diff"
       ],
@@ -440,9 +404,8 @@
       ]
     },
     {
-      "goal": "Create a local case file from a program and template.",
+      "goal": "Open a new local case folder.",
       "command": [
-        "anycase",
         "case",
         "init"
       ],
@@ -456,7 +419,6 @@
     {
       "goal": "Print a local case document.",
       "command": [
-        "anycase",
         "case",
         "show"
       ],
@@ -466,9 +428,8 @@
       ]
     },
     {
-      "goal": "Record or merge answers in a local case file.",
+      "goal": "Record one answer or merge many into a local case.",
       "command": [
-        "anycase",
         "case",
         "update"
       ],
@@ -480,9 +441,8 @@
       ]
     },
     {
-      "goal": "Join a time-limited connection with Jacky's assistant after user confirmation.",
+      "goal": "Join a live support session with Jacky's assistant using a code, after the user agrees.",
       "command": [
-        "anycase",
         "pair",
         "join"
       ],
@@ -493,9 +453,8 @@
       ]
     },
     {
-      "goal": "Check whether a pair-session connection is open.",
+      "goal": "Check whether a pair session is open.",
       "command": [
-        "anycase",
         "pair",
         "status"
       ],
@@ -504,9 +463,8 @@
       ]
     },
     {
-      "goal": "Retrieve unread instructions from Jacky's assistant.",
+      "goal": "Read unread instructions from the paired assistant.",
       "command": [
-        "anycase",
         "pair",
         "inbox"
       ],
@@ -515,9 +473,8 @@
       ]
     },
     {
-      "goal": "Mark a pair-session instruction as read.",
+      "goal": "Mark one paired instruction as read.",
       "command": [
-        "anycase",
         "pair",
         "read"
       ],
@@ -527,9 +484,8 @@
       ]
     },
     {
-      "goal": "Send a product-status envelope in a pair session.",
+      "goal": "Send a minimal product status envelope to the paired assistant.",
       "command": [
-        "anycase",
         "pair",
         "snapshot"
       ],
@@ -539,9 +495,8 @@
       ]
     },
     {
-      "goal": "Report a requested action's success or failure in a pair session.",
+      "goal": "Report the success or failure of an action the paired assistant requested.",
       "command": [
-        "anycase",
         "pair",
         "result"
       ],
@@ -553,9 +508,8 @@
       ]
     },
     {
-      "goal": "Close a pair session.",
+      "goal": "End the pair session.",
       "command": [
-        "anycase",
         "pair",
         "close"
       ],
@@ -565,5 +519,14 @@
       ]
     }
   ],
-  "unclear": []
+  "unclear": [],
+  "could_be_clearer": [
+    "The reference files write commands as bare `anycase ...`, while SKILL.md says to run them as \"$ANYCASE_BIN\"; one line saying they mean the same would help.",
+    "Where to save the --questions JSON file and whether to delete it afterwards is not stated.",
+    "The allowed range of --top is given only in the playbooks (caselaw, policy, manual and pnp 1-20, knowledge 1-10, notes 1-5), not in the SKILL.md command list.",
+    "policy.md has no 'how to read the result' section like caselaw, manual and pnp, so it is unclear whether empty results, coverage and currency must be reported the same way.",
+    "The accepted values of `programs list --category` are not listed.",
+    "The shape of the jz.plugin.envelope.v1 output (status values and how to run continue_args) is only briefly described.",
+    "The value format for `score policies --changed-since <revision or date>` and `check-eligibility --policy-revision` is not shown."
+  ]
 }

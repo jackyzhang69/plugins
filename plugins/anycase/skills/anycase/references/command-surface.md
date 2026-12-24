@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.4.2`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.4.3`). Every public command is listed.
 
 ## Global options
 
@@ -52,7 +52,7 @@ Calculate Canadian Language Benchmark (CLB) level from exam scores
 | `--writing` | option | no |  | Writing score |
 | `--speaking` | option | no |  | Speaking score |
 | `--skill` | option | no |  | Single skill name (listening, reading, writing, speaking) |
-| `--score` | option | no |  | Single skill score |
+| `--score` | option | no |  | Single skill score (needs --skill) |
 
 ## `anycase caselaw`
 

@@ -1,3 +1,7 @@
+# What's new in 1.4.3
+
+Nothing changes in how AnyCase works for you today. AnyCase is now ready for subscriptions, which are not switched on. If they are switched on later, research, calculations and document lists will need an AnyCase subscription, and AnyCase will tell you and point you to https://jackyzhang.app/account/subscriptions. Local case files, signing in, health checks, updates and sending feedback will keep working without one.
+
 # What's new in 1.4.2
 
 On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device. All research, NOC, wage, scoring, eligibility, and document-list features work the same as before.

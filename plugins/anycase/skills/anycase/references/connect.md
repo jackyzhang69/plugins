@@ -3,7 +3,7 @@
 ## Shared platform account
 
 - Canonical durable user credential: `~/.jackyzhang.app/token/user.json` (`jz_` only; `credential_kind=user`, `slot=user`).
-- **One Portal account for the whole platform.** FormBro, AnyChat, AnyPDF, AnyWeb, EasyBooks, AnyDoc, and AnyCase share this file. If it already exists from any official plugin, do **not** ask the human to log in again and do **not** say AnyCase needs a different Portal token.
+- **One Portal account for the whole platform.** AnyForm, AnyChat, AnyPDF, AnyWeb, EasyBooks, AnyDoc, and AnyCase share this file. If it already exists from any official plugin, do **not** ask the human to log in again and do **not** say AnyCase needs a different Portal token.
 - AnyCase exchanges the saved credential for a short-lived product session in memory; raw durable tokens are never used as product bearers.
 - Never print or log raw credentials. Confirm with `anycase doctor --json` or a masked `anycase whoami --json`.
 - Do not create a product-local durable token file. Runtime stays under `~/.jackyzhang.app/anycase/`.
