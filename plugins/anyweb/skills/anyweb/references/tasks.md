@@ -53,8 +53,25 @@ security questions, clicks, and filling are executor work.
    or ask once for missing facts; business end state → explain and stop (not a
    successful fill); graph insufficient → stop this fill (repair is a separate
    product path, not something you invent here); ready → only then may Chrome
-   open for the supported fill. If materials or the published schema change,
-   compile and preflight again — do not reuse an earlier ready result.
+   open for the supported fill. If materials, AnyWeb version, or the published
+   schema change, recompile cleanly from the original files against the live
+   `compile_schema` / `needs` — never reuse an earlier `local_inputs` pack or
+   ready result.
+   - **Structured facts over free text:** decide boolean branches (such as
+     current residence, immigration status, or previous residence) from
+     structured fields (`immigration_status`, `canada_entry`), never by guessing
+     from a free-text address line. When structured fields and free text
+     contradict, ask the user instead of opening a branch.
+   - **Optional branches & disabled-button triage:** leave absent optional
+     groups `null` or omitted (for example, no fax → `fax.na: null`, not
+     `false`). When a portal button stays disabled or validation fails, check
+     your own `local_inputs` for a mis-triggered branch before blaming source
+     exports.
+   - **Pre-run self-check:** (1) clean compile against the live schema,
+     (2) matching `profile.dependants` and `dependants` counts plus each
+     dependant's `current_residence`, (3) absent fax/phone/marital-date
+     optionals left `null`/omitted, (4) `case_id` omitted for create or set for
+     update.
 4. If the result lists `needs` with `obtain=host_self_correct`, the JSON
    does not match the schema. Fix those items yourself from the files and
    resume. Do not stop silent, and do not ask the human to retype a value
@@ -63,12 +80,20 @@ security questions, clicks, and filling are executor work.
    `runtime_active` is false, Chrome is still closed: ask once for what the
    files cannot supply, then resume. Batch known asks; do not re-ask facts
    already supplied from the files.
-   A need with `optional: true` is shown by the website but not required: answer
-   it with the value from the files, or with JSON `null` when the files do not
-   have it (never invent one). `null` is recorded as declined, is never filled,
-   and the need does not return; a need without `optional` cannot be `null`.
-   A `host_self_correct` need for a value hidden by another answer is fixed by
-   sending `null` for that field or by correcting the answer it names.
+   JSON `null` semantics:
+   - An `optional: true` scalar need answered with `null` is recorded as declined,
+     never filled, and will not return.
+   - A `host_self_correct` need for a value hidden by another answer is cleared
+     by sending `null` (or correcting the answer it names).
+   - A required scalar or required row cell cannot be `null` (preflight returns
+     `host_self_correct`).
+   - A `row_collection` (top-level or nested) cannot be `null`: send `[]` if
+     confirmed empty, or omit if unknown.
+   - An optional row cell may be `null` (omitted, or cleared in
+     overwrite+partial-fill mode); `[null]` and `null` nested inside non-row
+     objects are rejected as `invalid_request`.
+   - On MCP `task_resume`, pass `null` directly in `inputs` (no `secret_ref`
+     file needed for `null`).
 6. For a task that needs website sign-in, the executor uses the Portal identity in
    `~/.jackyzhang.app/token/user.json` to look up the saved website login
    and security answers for this user. If a login is missing, ask for a
@@ -93,6 +118,9 @@ Start the fill with `task start --request-stdin --json`. If stdout is a
 `continue_args` until `ready`, then resume the same start. If it is
 `needs_human` asking to install Google Chrome, tell the human that one
 sentence, then resume the same start after they confirm Chrome is installed.
+If Chrome cannot start because no graphical display is available
+(`display_unavailable`), tell the user to run inside an active desktop session
+(with `DISPLAY` or `WAYLAND_DISPLAY` set) and retry.
 Do not ask the human to install a runtime or run doctor.
 
 Supported requests are:
@@ -167,8 +195,11 @@ provided, the executor opens and updates that existing application (never
 creates a new one) and checks on the dashboard that the row for that case
 number shows the applicant's family and given name; on any mismatch, a missing
 row, or missing names it stops without writing. The dependants list holds only
-family members other than the principal applicant. Verified with these family
-shapes: a principal applicant with one accompanying common-law partner; and a
+family members other than the principal applicant. In create mode (when
+`pr.case_id` is omitted or empty), you must send **both** `profile.dependants`
+(added on the PA Profile page) and `dependants` (IMM 0008 Page 9) with the
+exact same row count — send `[]` for both when there are no dependants.
+Verified with these family shapes: a principal applicant with one accompanying common-law partner; and a
 principal applicant whose spouse does not accompany, with an adult and a minor
 child who do.
 
