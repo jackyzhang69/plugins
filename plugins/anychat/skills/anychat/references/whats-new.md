@@ -1,3 +1,7 @@
+# AnyChat — what changed in 0.1.116
+
+- Clarified in the plugin documentation and marketplace listing that local chat archives are supported on macOS (Apple Silicon) and Windows x64, and not on Linux.
+
 # AnyChat — what changed in 0.1.115
 
 - On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.

@@ -96,6 +96,9 @@ Check these once, before the first real request. They are the difference between
 - **Windows: one supported chat-app build, UAC allowed, chat app signed in.**
   Install only the build the product lists, approve the UAC prompt when setup
   asks, and keep the chat app signed in and running during setup.
+- **Linux: not supported for local chat archives.** Local archive setup and
+  reading require macOS (Apple Silicon) or Windows x64. Tell Linux users this
+  plainly instead of retrying setup.
 
 When setup still fails, map the support code to the first action instead of
 guessing:

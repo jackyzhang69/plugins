@@ -1,7 +1,7 @@
 {
   "name": "anychat",
-  "version": "0.1.115",
-  "description": "Search and export your own local chat archive via the AnyChat CLI. Answers 'what can AnyChat do' from the anychat router; Tell Jacky feedback goes to Portal after user confirm.",
+  "version": "0.1.116",
+  "description": "Search and export your own local chat archive via the AnyChat CLI (macOS Apple Silicon and Windows x64; Linux not supported for local archives). Answers 'what can AnyChat do' from the anychat router; Tell Jacky feedback goes to Portal after user confirm.",
   "author": {
     "name": "Jacky Zhang"
   }
