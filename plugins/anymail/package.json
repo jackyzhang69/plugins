@@ -1,6 +1,6 @@
 {
   "name": "dsh-anymail",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "AnyMail for DeepSeek Harness: agent-native Gmail and Microsoft mail client via the bundled AnyMail CLI.",
   "license": "Proprietary",
   "author": {

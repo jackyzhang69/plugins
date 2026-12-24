@@ -20,8 +20,10 @@ Never put mailbox secrets in argv, environment, or chat.
 
 ## Notes
 
-- Conversation listing and reading are Gmail-ready operations.
-- Prefer `format":"metadata"` unless the human needs full message bodies.
+- Conversation listing and reading work on Gmail only. No command reads an
+  Outlook conversation: [search](search.md) by subject and `mail fetch` each
+  message.
+- `format` is `minimal`, `metadata` or `full`. Prefer `"format":"metadata"` unless the human needs full message bodies.
 - Ready payloads may include `handling.effect` (`pin` / `quiet`) from confirmed
   server rules; surface pin first and de-emphasize quiet unless asked.
 - Low-level `mail thread-search` / `mail thread-get` exist for tooling; host

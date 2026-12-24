@@ -25,8 +25,10 @@ how to read or send mail.
 Speak in everyday words. Say what you can do and what happens next. Do not
 lead with binary paths, `--help`, or raw JSON. Keep CLI and JSON between
 tools. Never show credentials, OAuth client ids, tokens, challenge tokens, or
-refresh material. Never ask the human to create an OAuth app, paste a token,
-or type a mailbox password into chat. Run the intended ordinary command first;
+refresh material. Never ask the human to create an OAuth app, or to paste a
+token or any password into chat; secrets go to the CLI on stdin only. If they
+paste a Portal sign-in anyway, or need to confirm a new Portal account, follow [tell-jacky](references/tell-jacky.md).
+Run the intended ordinary command first;
 when stdout is `jz.plugin.envelope.v1`, follow its exact `status` and
 `continue_args` until the product reports `ready`, then resume the sealed
 request.
@@ -36,6 +38,10 @@ request.
 - Organize only: summaries may pin or quiet senders from confirmed server rules.
 - Short remember-me text may guide tone and when to offer a draft.
 - Create drafts only when the human asks.
+- Change or delete something (mail, flags, labels, folders, filters, vacation
+  replies, signature, drafts, accounts, access) only when the human asked for
+  that exact action. If the target or the wording is not clear, ask first.
+  A vacation reply or a filter is never your own idea.
 - Never send without the ordinary exact-preview confirm path.
 - Never invent send, auto-reply, or unconfirmed remember/forget.
 
@@ -44,7 +50,9 @@ request.
 Use this as a runtime answer harness. The answer is valid only after live
 discovery.
 
-1. Run:
+1. Run the commands below. On Linux, `account list` and every command that reads or sends mail fail in
+   this release ([Platform limits](references/open-account.md#platform-limits)):
+   leave out `account list` and tell the user.
 
 ```bash
 $ANYMAIL doctor
@@ -66,15 +74,20 @@ $ANYMAIL account list --json
 |---|---|---|
 | "what can AnyMail do" | Live `doctor` + `commands` + `account list` | Connect/open once if no mailbox is ready |
 | Open Gmail / Outlook / standard mailbox | [open-account](references/open-account.md); app-password providers use [app-password](references/app-password.md) | Official browser consent for Gmail and Outlook. A standard IMAP/SMTP mailbox cannot be opened in the published plugin; tell the user and offer Gmail or Outlook |
-| Reauthorize an existing mailbox | [open-account](references/open-account.md) | Official OAuth consent, or replacement credentials through a secure local stdin path |
+| Reauthorize an existing mailbox | [open-account](references/open-account.md) | Gmail and Microsoft: official OAuth consent. A standard mailbox password cannot be renewed through you |
 | Search / find mail | [search](references/search.md) via `mail search-intent` | Which account, only when coverage is `one` and several are ready |
-| Read a conversation thread | [thread](references/thread.md) via `mail thread-intent` | Which Gmail account, only when several are ready |
-| Check for new mail changes | [history](references/history.md) via `mail history-intent` | Which Gmail account, only when several are ready |
+| Read a conversation thread (Gmail only) | [thread](references/thread.md) via `mail thread-intent` | Which Gmail account, only when several are ready |
+| Check for new mail | Gmail: [history](references/history.md) via `mail history-intent`; Outlook: [search](references/search.md) with `filter` `unseen` | Which Gmail account, only when several are ready |
 | Pin or quiet a sender/domain | [handling](references/handling.md) via `mail handling-*` | Confirm the exact draft text before remember/forget |
 | Remember a short mail preference | [remember-me](references/remember-me.md) via `mail memory-*` | Confirm the exact draft text before remember/forget |
-| Read message / attachment | `mail fetch` / `mail attachment` / `mail export` with exact ids from search | Nothing technical |
-| Draft and send | [draft-send](references/draft-send.md); reply/forward via `mail draft reply|forward` | Confirm the exact preview before send |
-| Tell Jacky | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft; only when the feedback gate is live |
+| Read message / attachment | `mail fetch` / `mail attachment` with `--message-id` from search | Nothing technical |
+| Draft, reply, forward and send | [draft-send](references/draft-send.md) | Confirm the exact preview before send |
+| Archive, junk, move, delete | `mail archive` / `mail junk` / `mail move`; see [by account type](#by-account-type) | Only what they asked; which message if unclear |
+| Labels or folders | Gmail `mail label-*`; Outlook `mail folder-*` | Exact name and target; before deleting |
+| Gmail filters | `mail filters` / `mail filter-*` | Exact rule, only on request |
+| Gmail vacation reply | `mail vacation-get` / `mail vacation-set` | Exact on/off and wording, only on request |
+| Signature | `mail signature-*` (local only) | Exact text |
+| Tell Jacky | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft |
 
 Triggers: [triggers](references/triggers.md).
 
@@ -91,6 +104,7 @@ Playbooks: [get-started](references/get-started.md),
 Resolve the `anymail` binary in this order (never trusting ambient `PATH` first):
 `$ANYMAIL_BIN` -> `~/.jackyzhang.app/bin/anymail` -> `~/.jackyzhang.app/plugins/anymail/current/bin/<platform>/anymail`
 (`anymail.exe` on `win32-x64`; `<platform>` is `darwin-arm64`, `linux-x64`, or `win32-x64`).
+In the playbooks, `anymail` means this resolved binary.
 On first run from a fresh host cache, run the packaged `bin/<platform>/anymail` bootstrap stub once so it materializes `current` and `~/.jackyzhang.app/bin/anymail`. Export `ANYMAIL` / `ANYMAIL_BIN` once per session.
 
 ## Live CLI discovery (fail-closed)
@@ -103,9 +117,37 @@ Ask the live CLI, never from memory of an older release.
 
 The list below names every command of this release with its key flags, and it is complete. The live `commands` output adds every argument's meaning and confirms that the installed version matches this list.
 
+## By account type
+
+- **Gmail and Outlook** (all that can be newly opened): take message ids from
+  search and use `--message-id`. Commands that require `--uid-validity` and
+  `--uid` (`mail draft reply`, `mail draft forward`, `mail export`, `mail copy`,
+  `mail flag`, `mail trash`, `mail batch-trash`, `mail restore`,
+  `mail permanently-delete`) work only on an existing standard mailbox. To reply
+  or forward, see [draft-send](references/draft-send.md).
+- **Gmail only:** `mail thread-*`, `mail history-*`, `mail profile-get`,
+  labels, filters, vacation. There is no Gmail trash, restore or delete command.
+  Pin/quiet rules show up only in thread and history results, so they have no
+  effect on Outlook.
+- **Outlook only:** `mail folder-*` and `mail move --message-id`. To delete, move
+  to the Deleted Items folder; to restore, move back to Inbox. Folder ids are
+  the `id` values from `mail mailboxes`.
+
+Extra permission, requested with `account upgrade-...` when a command needs it
+(reading, `mail labels`, `mail label-get`, `mail mailboxes` and signatures need
+none beyond opening):
+
+| For | Upgrade |
+|---|---|
+| Gmail send | `account upgrade-google-send` |
+| Gmail `label-create`/`-update`/`-delete`/`-modify`, archive, junk, cloud drafts | `account upgrade-google-modify` |
+| Gmail filters (also ones that add a label) and vacation, including reading them | `account upgrade-google-settings-basic` |
+| Outlook send | `account upgrade-microsoft-send` |
+| Outlook move, archive, junk, folder changes, cloud drafts | `account upgrade-microsoft-readwrite` |
+
 ## Every command, one line each
 
-Each line is the command path with its key flags. Mail commands take `--account ACCOUNT_ID` from `account list`. Every command prints JSON. The optional `--json` flag is accepted by `version`, `commands`, `doctor`, `login`, `logout`, `whoami`, every `feedback` command, every `account` command, and `mail receipt-candidates`; other `mail` commands take no `--json`.
+Each line is the command path with its key flags. Commands shown with `--account` need `--account ACCOUNT_ID` from `account list`; the `-intent` commands take the account inside their stdin JSON, and the others need none. Every command prints JSON. The optional `--json` flag is accepted by `version`, `commands`, `doctor`, `login`, `logout`, `whoami`, every `feedback` command, every `account` command, and `mail receipt-candidates`; other `mail` commands take no `--json`.
 
 ### Install, identity and discovery
 
@@ -139,17 +181,17 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `account upgrade-microsoft-readwrite --account` — grant Microsoft folder and cloud-draft permission.
 - `account reauthorize-google --account` — refresh an existing Gmail grant.
 - `account reauthorize-microsoft --account` — refresh an existing Microsoft grant.
-- `account reauthorize-imap --account` — replace a standard mailbox's credentials. `--credential-kind` is `password` or `app-password`; stdin carries two lines, IMAP credential first and SMTP credential second. Optional: `--credential-kind`.
+- `account reauthorize-imap --account` — replace a standard mailbox's credentials. `--credential-kind` is `password` (default) or `app-password`; stdin carries two lines, IMAP credential first and SMTP credential second. Do not run it yourself: you may not collect those credentials (see [app-password](references/app-password.md)). Optional: `--credential-kind`.
 - `account revoke-google --account` — revoke Gmail access and delete local credentials.
 - `account revoke-microsoft --account` — revoke Microsoft access and delete local credentials.
 - `account remove --account` — remove a standard mailbox locally.
 
 ### Search, read and track
 
-- `mail mailboxes --account` — list folders of a standard mailbox.
+- `mail mailboxes --account` — list folders (Outlook, standard) or labels (Gmail), with their ids.
 - `mail search-intent` — search through the typed envelope; the default search entry. Stdin JSON such as `{"mailbox","filter","query","account","coverage"}`; see [search](references/search.md).
 - `mail search --account` — low-level folder search. `--filter` is all, seen, unseen, from, subject or text; `--page-token` and `--page-size` (1 to 50) page the results. Optional: `--mailbox`, `--filter`, `--query`, `--page-token`, `--page-size`.
-- `mail receipt-candidates` — read-only projection of receipt and invoice candidate messages with bounded inline base64 attachments; defaults to the sole active Gmail account, `INBOX`, and query `receipt OR invoice`; see [search](references/search.md). Optional: `--account`, `--mailbox`, `--query`, `--limit`, `--page-token`, `--max-attachment-bytes`, `--json`.
+- `mail receipt-candidates` — read-only projection of receipt and invoice candidate messages with bounded inline base64 attachments; works on Gmail, Outlook (`INBOX` only) and standard mailboxes; defaults to the sole active Gmail account, `INBOX`, and query `receipt OR invoice`; see [search](references/search.md). Optional: `--account`, `--mailbox`, `--query`, `--limit`, `--page-token`, `--max-attachment-bytes`, `--json`.
 - `mail thread-intent` — list or read Gmail threads through the typed envelope; the default thread entry. Stdin JSON with `action` (`list` or `get`), `query` or `thread_id`, `format` and `account`; see [thread](references/thread.md).
 - `mail thread-search --account` — low-level Gmail thread list. `--label` repeats; `--include-spam-trash` widens the search to Spam and Trash. Optional: `--query`, `--label`, `--page-token`, `--page-size`, `--include-spam-trash`.
 - `mail thread-get --account --thread-id` — low-level Gmail thread read. `--format` is minimal, metadata or full; `--header` names headers and repeats. Optional: `--format`, `--header`.
@@ -157,9 +199,9 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail history-list --account --start-history-id` — low-level Gmail change list. `--history-type` is messageAdded, messageDeleted, labelAdded or labelRemoved and repeats. Optional: `--label-id`, `--history-type`, `--page-token`, `--page-size`.
 - `mail profile-get --account` — read the Gmail profile and current history id.
 - `mail fetch --account` — read one message, identified by `--message-id` or by `--mailbox --uid-validity --uid`. Optional: `--message-id`, `--mailbox`, `--uid-validity`, `--uid`.
-- `mail attachment --account --index` — download one attachment of a message. `--index` is the zero-based attachment number; identify the message as for `mail fetch`. Optional: `--message-id`, `--mailbox`, `--uid-validity`, `--uid`.
+- `mail attachment --account --index` — download one attachment of a message. It saves no file: the JSON result carries `filename`, `content_type` and `data_base64`, the same names `mail draft attach` takes. `--index` is the zero-based attachment number; identify the message as for `mail fetch`. Optional: `--message-id`, `--mailbox`, `--uid-validity`, `--uid`.
 - `mail export --account --mailbox --uid-validity --uid` — export one message as raw MIME.
-- `mail import --account` — import raw MIME as a local draft. Raw MIME bytes on stdin.
+- `mail import --account` — create a local draft from stdin JSON with `from`, `to`, `body` and optional `cc`, `bcc`, `subject`, `signature`. It does not accept raw MIME and does less than `mail draft create`; use that instead.
 
 ### Handling rules and memories
 
@@ -177,7 +219,7 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail draft forward --account --mailbox --uid-validity --uid` — create a forward draft. Draft JSON on stdin; see [draft-send](references/draft-send.md).
 - `mail draft read --account --draft-id` — show a draft and its frozen preview.
 - `mail draft update --account --draft-id --expected-revision` — replace a draft. Draft JSON on stdin; see [draft-send](references/draft-send.md).
-- `mail draft attach --account --draft-id --expected-revision` — add an attachment. Stdin JSON object with `id`, `filename`, `data_base64` and optional `content_type`.
+- `mail draft attach --account --draft-id --expected-revision` — add an attachment. Stdin JSON object with `id` (any short text you choose, unique in the draft), `filename`, `data_base64` and optional `content_type`.
 - `mail draft detach --account --draft-id --expected-revision --attachment-id` — remove an attachment.
 - `mail draft delete --account --draft-id --expected-revision` — delete a draft.
 - `mail draft prepare --account --draft-id` — freeze the draft; returns the preview and a one-time challenge.
@@ -185,8 +227,8 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail draft dispatch-confirmed --operation-id` — resume a confirmed send that has not started dispatching.
 - `mail draft status --operation-id` — show the state of one send.
 - `mail draft push-cloud --account --draft-id` — upload a local draft to the provider's drafts folder. `--mailbox` defaults to Drafts. Optional: `--mailbox`.
-- `mail draft cloud-list --account` — list Gmail cloud drafts.
-- `mail draft cloud-delete --account --cloud-draft-id` — delete a Gmail cloud draft.
+- `mail draft cloud-list --account` — list Gmail or Outlook cloud drafts.
+- `mail draft cloud-delete --account --cloud-draft-id` — delete a Gmail or Outlook cloud draft.
 - `mail signature-get --account` — show the local signature.
 - `mail signature-set --account` — set the local signature. UTF-8 signature text on stdin.
 - `mail signature-clear --account` — clear the local signature.
@@ -199,7 +241,7 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail archive --account --message-id` — archive a Gmail or Microsoft message.
 - `mail junk --account --message-id` — move a Gmail or Microsoft message to Junk.
 - `mail trash --account --mailbox --uid-validity --uid` — move a message to Trash. `--to` defaults to Trash. Optional: `--to`.
-- `mail batch-trash --account --mailbox --uid-validity` — move many messages to Trash. `--uid` repeats once per message; `--to` defaults to Trash. Optional: `--uid`, `--to`.
+- `mail batch-trash --account --mailbox --uid-validity` — move many messages to Trash. `--uid` repeats once per message; `--to` defaults to Trash. Give at least one `--uid`. Optional: `--to`.
 - `mail restore --account --uid-validity --uid` — move a message out of Trash. `--mailbox` defaults to Trash and `--to` to INBOX. Optional: `--mailbox`, `--to`.
 - `mail permanently-delete --account --mailbox --uid-validity --uid --confirm` — delete a message for good. `--confirm` must be `permanent-delete`.
 
@@ -210,10 +252,10 @@ Each line is the command path with its key flags. Mail commands take `--account 
 - `mail label-create --account --name` — create a label.
 - `mail label-update --account --label-id --name` — rename a label.
 - `mail label-delete --account --label-id --confirm` — delete a label. `--confirm` must be `label-delete`.
-- `mail label-modify --account --message-id` — add or remove labels on a message. Optional: `--add`, `--remove`.
+- `mail label-modify --account --message-id` — add or remove labels on a message. `--add` and `--remove` take label ids from `mail labels`, not names; give at least one. Optional: `--add`, `--remove`.
 - `mail filters --account` — list filters.
 - `mail filter-get --account --filter-id` — show one filter.
-- `mail filter-create --account` — create a filter. Optional: `--subject`, `--query`, `--add-label`.
+- `mail filter-create --account` — create a filter. Needs `--subject` or `--query`, and `--add-label` with a label id (not a name).
 - `mail filter-delete --account --filter-id --confirm` — delete a filter. `--confirm` must be `filter-delete`.
 - `mail vacation-get --account` — show vacation auto-reply settings.
 - `mail vacation-set --account` — change vacation settings. Stdin JSON `{"enable_auto_reply"}` (required true or false) with optional `response_subject` and `response_body_plain_text`; unknown fields are rejected.

@@ -1,8 +1,10 @@
 # Remember pin / quiet handling rules
 
 Server-side confirmed rules only (`anymail-handling-v0`). They change how
-thread and history summaries are annotated (`handling.effect` = `pin` or
+Gmail thread and history summaries are annotated (`handling.effect` = `pin` or
 `quiet`). They never send mail and never create reply drafts.
+
+These commands need the Portal sign-in ([tell-jacky](tell-jacky.md)).
 
 First ship kinds:
 

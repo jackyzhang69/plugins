@@ -22,7 +22,8 @@ Never put mailbox secrets in argv, environment, or chat.
 
 ## Notes
 
-- Incremental change checks are Gmail-ready operations.
+- Incremental change checks work on Gmail only. For Outlook,
+  [search](search.md) with `"filter":"unseen"`.
 - Ready payloads may include `handling.effect` (`pin` / `quiet`) from confirmed
   server rules; treat quiet items as lower priority unless the human asks.
 - Low-level `mail profile-get` / `mail history-list` exist for tooling; host

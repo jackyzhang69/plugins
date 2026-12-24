@@ -5,6 +5,8 @@ binding). They guide how future mail work is handled (tone, when to offer a
 draft). They never store mailbox content, never pin/mute by themselves, and
 never authorize send.
 
+These commands need the Portal sign-in ([tell-jacky](tell-jacky.md)).
+
 First ship scope: `global` only.
 
 ## List
@@ -44,4 +46,4 @@ anymail mail memory-forget --memory-id MEMORY_UUID --confirm forget
 - Text may guide presentation and whether the agent offers to draft.
 - Create drafts only when the human asks.
 - Never send without the ordinary exact-preview confirm path.
-- Pin/mute/archive still use [handling](handling.md), not free text.
+- Pin and quiet still use [handling](handling.md), not free text.

@@ -50,9 +50,10 @@ paste secrets.
 Use reauthorization for an account that is already configured. It refreshes
 that account's authorization or credentials without opening a second account.
 
-For an existing Microsoft / Outlook OAuth account:
+For an existing Gmail or Microsoft / Outlook OAuth account:
 
 ```bash
+anymail account reauthorize-google --account ACCOUNT_ID --json
 anymail account reauthorize-microsoft --account ACCOUNT_ID --json
 ```
 
@@ -70,22 +71,23 @@ Use `--credential-kind app-password` when the replacement credentials are an
 app password / authorize-code. The command reads exactly two fresh,
 newline-terminated UTF-8 lines from nonterminal stdin, with the read (IMAP)
 credential first and send (SMTP) credential second, followed by EOF. It rejects
-interactive terminal input and credentials on argv. Pass both values only via
-a secure local stdin path. Never ask for them in chat or place them in shell
-arguments or logs. If secure stdin is unavailable, stop and request an approved
-secure input path. The command rediscovers the provider endpoints and proceeds
+interactive terminal input and credentials on argv. There is no way for you
+to collect these two values: never ask for them in chat, write them to a file,
+or put them in shell arguments or logs. So do not run this command yourself.
+Tell the user that the password of a standard mailbox cannot be renewed through
+you in this release, and offer Gmail or Outlook, or removing the account
+(`account remove`). For reference, the command rediscovers the provider endpoints and proceeds
 only if they still match the saved account.
 
-6. Remove a standard IMAP/SMTP account locally:
+## Remove or revoke
 
-```bash
-anymail account remove --account ACCOUNT_ID --json
-```
-
-Gmail revoke:
+Only when the user asks for it. Gmail and Microsoft access is revoked and local
+credentials deleted; a standard mailbox is only removed locally.
 
 ```bash
 anymail account revoke-google --account ACCOUNT_ID --json
+anymail account revoke-microsoft --account ACCOUNT_ID --json
+anymail account remove --account ACCOUNT_ID --json
 ```
 
 ## Talk to the human
@@ -202,4 +204,6 @@ Linux client, commands that need local account or draft state stop with
 status commands) or "state directory unavailable" (mail commands such as draft
 read), and `account open` stops with "account state storage is unavailable".
 Say in everyday words that mail features are not available on Linux in this
-release.
+release. Only the saved rules and preferences (`mail handling-*`,
+`mail memory-*`) still work there: they are kept with the Portal account and
+need the Portal sign-in on every system.

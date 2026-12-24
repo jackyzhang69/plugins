@@ -7,6 +7,19 @@ printf '%s' '{"mailbox":"INBOX","filter":"subject","query":"...","account":"ACCO
   | anymail mail search-intent
 ```
 
+## Request fields
+
+No other fields are accepted (besides those an envelope tells you to send back).
+
+- `filter`: `all` (default), `seen`, `unseen`, `from`, `subject` or `text`;
+  the last three need `query`.
+- `mailbox`: default `INBOX`. On Gmail, `anywhere` searches all mail, spam and
+  trash included. Outlook accepts only `INBOX`, although a search
+  with a `query` there covers all mail.
+- No paging or limit: Gmail and Outlook return one page of at most 50 messages.
+  For more, use `mail search --account ACCOUNT_ID` with `--page-token` and
+  `--page-size` (1 to 50).
+
 ## Coverage
 
 - Default `coverage` is `one`: search exactly one account. If several accounts
@@ -35,7 +48,7 @@ anymail mail receipt-candidates --json
 Options:
 
 - `--account ACCOUNT_ID` — local account id from `account list`. Omit to use
-  the sole active Gmail account.
+  the sole active Gmail account; for Outlook or a standard mailbox, always give it.
 - `--mailbox MAILBOX` — folder or label scope; defaults to `INBOX` (use `ALL`
   to search across all Gmail folders).
 - `--query QUERY` — provider search query; defaults to `receipt OR invoice`.

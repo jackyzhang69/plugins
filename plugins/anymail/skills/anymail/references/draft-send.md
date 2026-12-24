@@ -1,6 +1,7 @@
 # Draft and confirm-send
 
-Local drafts never create cloud drafts.
+Local drafts never create cloud drafts by themselves; `mail draft push-cloud`
+uploads one when the user asks for it.
 
 ## Draft JSON input
 
@@ -14,13 +15,33 @@ Required fields:
 - `to`: array of strings
 - `body`: string
 
+`from` is the account's own email address: `email_address` from the result of
+opening the account (Gmail: also `mail profile-get`), which is also the
+`account_id` unless a custom `--account-id` was chosen.
+
+No command lists local drafts, so keep the draft id that `mail draft create`
+returns.
+
+A saved signature is not added automatically: read it with
+`mail signature-get` and pass it as `signature`.
+
+## Reply and forward on Gmail and Outlook
+
+`mail draft reply` and `mail draft forward` work only on standard mailboxes.
+For Gmail and Outlook, `mail fetch` the message and use `mail draft create`
+with your own recipients, `Re:` or `Fwd:` subject and quoted text; add files
+with `mail attachment` then `mail draft attach`. Tell the user it goes out as a
+new message, not inside the original conversation; leave out `in_reply_to` and
+`references`, because no command returns the header they need for these accounts.
+
 Optional fields:
 
 - `cc`, `bcc`, `references`: arrays of strings
 - `subject`, `in_reply_to`, `signature`: string or `null`
 - `attachments`: array of attachment objects
 
-Each attachment requires string fields `id`, `filename`, and `data_base64`;
+Each attachment requires string fields `id` (any short text you choose, unique in
+the draft), `filename`, and `data_base64`;
 `data_base64` contains the attachment bytes encoded as Base64. Optional
 `content_type` is a string and defaults to `application/octet-stream`.
 

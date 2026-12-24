@@ -24,7 +24,8 @@ the user this plainly and offer Gmail or Outlook instead
   credential lines from nonterminal stdin (IMAP first, SMTP second), but it
   only replaces the credentials of a standard account that already exists
   and whose saved endpoints and logins still match. It cannot create an
-  account.
+  account. Do not run it yourself: you have no permitted way to collect those
+  two lines.
 
 Optional flags of `account open`, for reference: `--read-login` and
 `--send-login` are the IMAP and SMTP login names (not secrets) and replace

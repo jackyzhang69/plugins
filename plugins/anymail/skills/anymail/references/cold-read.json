@@ -1,10 +1,10 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymail",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "capabilities": [
     {
-      "goal": "Print the installed AnyMail version.",
+      "goal": "See which AnyMail version is installed.",
       "command": [
         "version"
       ],
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "goal": "Show the live command surface and capabilities.",
+      "goal": "See the live command surface and capability list.",
       "command": [
         "commands"
       ],
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "goal": "Check installation and runtime state, or repair the canonical installation.",
+      "goal": "Check install, runtime and running-client health, and optionally repair the canonical install.",
       "command": [
         "doctor"
       ],
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "goal": "Connect the shared Portal credential from stdin (token, email/passphrase, registration, or email confirmation), optionally replacing an existing credential.",
+      "goal": "Sign in to or register a Portal account by token, credentials or confirmation link.",
       "command": [
         "login"
       ],
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "goal": "Clear the saved Portal credential.",
+      "goal": "Clear the saved Portal sign-in.",
       "command": [
         "logout"
       ],
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "goal": "Show the masked Portal identity.",
+      "goal": "See the masked Portal identity in use.",
       "command": [
         "whoami"
       ],
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "goal": "Preview a feedback report, then submit it after the user approves the exact draft.",
+      "goal": "Preview and then send feedback to Jacky.",
       "command": [
         "feedback",
         "create"
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "goal": "List feedback reports that have been sent.",
+      "goal": "List feedback already sent.",
       "command": [
         "feedback",
         "list"
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "goal": "Show the status of one feedback report.",
+      "goal": "Check the status of one feedback report.",
       "command": [
         "feedback",
         "status"
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "goal": "List unread updates from Jacky.",
+      "goal": "Read the list of unread updates from Jacky.",
       "command": [
         "feedback",
         "inbox"
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "goal": "Mark one Jacky update as read.",
+      "goal": "Mark one update as read.",
       "command": [
         "feedback",
         "read"
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "goal": "List local mailbox accounts without contacting providers.",
+      "goal": "List the local mailbox accounts.",
       "command": [
         "account",
         "list"
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "goal": "Show the status of one local mailbox account.",
+      "goal": "Show the state of one local account.",
       "command": [
         "account",
         "status"
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "goal": "Check what a standard IMAP/SMTP mailbox would use without changing anything or needing credentials.",
+      "goal": "Check what a standard IMAP/SMTP mailbox would use, without changing anything.",
       "command": [
         "account",
         "discover"
@@ -152,23 +152,23 @@
       ]
     },
     {
-      "goal": "Attempt to open a standard IMAP/SMTP mailbox; published builds reject this command.",
+      "goal": "Open a standard IMAP/SMTP mailbox (always fails in the published plugin).",
       "command": [
         "account",
         "open"
       ],
       "flags": [
         "--email",
-        "--credential-kind",
         "--account-id",
         "--read-login",
         "--send-login",
         "--from",
+        "--credential-kind",
         "--json"
       ]
     },
     {
-      "goal": "Open a Gmail account through browser OAuth.",
+      "goal": "Connect a Gmail account through browser consent.",
       "command": [
         "account",
         "open-google"
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "goal": "Open a Microsoft mail account through browser OAuth.",
+      "goal": "Connect a Microsoft or Outlook account through browser consent.",
       "command": [
         "account",
         "open-microsoft"
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "goal": "Grant an existing Gmail account send permission.",
+      "goal": "Grant permission to send from Gmail.",
       "command": [
         "account",
         "upgrade-google-send"
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "goal": "Grant an existing Gmail account label and cloud-draft permission.",
+      "goal": "Grant Gmail permission for labels, archive, junk and cloud drafts.",
       "command": [
         "account",
         "upgrade-google-modify"
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "goal": "Grant an existing Gmail account filter and vacation-setting permission.",
+      "goal": "Grant Gmail permission for filters and vacation replies.",
       "command": [
         "account",
         "upgrade-google-settings-basic"
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "goal": "Grant an existing Microsoft account send permission.",
+      "goal": "Grant permission to send from Outlook.",
       "command": [
         "account",
         "upgrade-microsoft-send"
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "goal": "Grant an existing Microsoft account folder and cloud-draft permission.",
+      "goal": "Grant Outlook permission for moving mail, folder changes and cloud drafts.",
       "command": [
         "account",
         "upgrade-microsoft-readwrite"
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "goal": "Refresh an existing Gmail account's authorization.",
+      "goal": "Renew an existing Gmail authorization.",
       "command": [
         "account",
         "reauthorize-google"
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "goal": "Refresh an existing Microsoft account's authorization.",
+      "goal": "Renew an existing Microsoft authorization.",
       "command": [
         "account",
         "reauthorize-microsoft"
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "goal": "Replace credentials for an existing standard mailbox using two lines from stdin.",
+      "goal": "Replace a standard mailbox's passwords (the agent must not run this).",
       "command": [
         "account",
         "reauthorize-imap"
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "goal": "Revoke Gmail access and delete the account's local credentials.",
+      "goal": "Revoke Gmail access and delete local credentials.",
       "command": [
         "account",
         "revoke-google"
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "goal": "Revoke Microsoft access and delete the account's local credentials.",
+      "goal": "Revoke Microsoft access and delete local credentials.",
       "command": [
         "account",
         "revoke-microsoft"
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "goal": "Remove a standard mailbox account locally.",
+      "goal": "Remove a standard mailbox from this computer.",
       "command": [
         "account",
         "remove"
@@ -312,7 +312,7 @@
       ]
     },
     {
-      "goal": "List folders in a standard mailbox.",
+      "goal": "List mail folders or labels with their ids.",
       "command": [
         "mail",
         "mailboxes"
@@ -322,7 +322,7 @@
       ]
     },
     {
-      "goal": "Search mail through the typed request envelope, with optional single-account or all-ready-account coverage.",
+      "goal": "Search mail across one or all ready accounts.",
       "command": [
         "mail",
         "search-intent"
@@ -330,7 +330,7 @@
       "flags": []
     },
     {
-      "goal": "Search a mailbox folder using a filter and paginated results.",
+      "goal": "Search one folder with paging.",
       "command": [
         "mail",
         "search"
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "goal": "List read-only receipt and invoice candidate messages with bounded inline base64 attachments.",
+      "goal": "Collect receipt and invoice candidate messages with their attachments.",
       "command": [
         "mail",
         "receipt-candidates"
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "goal": "List or read Gmail conversation threads through the typed request envelope.",
+      "goal": "List or read Gmail conversations.",
       "command": [
         "mail",
         "thread-intent"
@@ -369,7 +369,7 @@
       "flags": []
     },
     {
-      "goal": "List Gmail threads at the low level, optionally including Spam and Trash.",
+      "goal": "List Gmail threads with low-level filters.",
       "command": [
         "mail",
         "thread-search"
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "goal": "Read one Gmail thread with a selected format and headers.",
+      "goal": "Read one Gmail thread at low level.",
       "command": [
         "mail",
         "thread-get"
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "goal": "Check incremental Gmail changes using a locally maintained cursor, optionally reseeding it.",
+      "goal": "Check what has changed in Gmail since the last check.",
       "command": [
         "mail",
         "history-intent"
@@ -405,7 +405,7 @@
       "flags": []
     },
     {
-      "goal": "List Gmail history changes from a supplied history ID, with optional type and label filters.",
+      "goal": "List Gmail changes from a given history id.",
       "command": [
         "mail",
         "history-list"
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "goal": "Read the Gmail profile and current history ID.",
+      "goal": "Read the Gmail profile and current history id.",
       "command": [
         "mail",
         "profile-get"
@@ -430,7 +430,7 @@
       ]
     },
     {
-      "goal": "Read one message by message ID or by mailbox, UID validity, and UID.",
+      "goal": "Read one message.",
       "command": [
         "mail",
         "fetch"
@@ -444,7 +444,7 @@
       ]
     },
     {
-      "goal": "Download one attachment from a message.",
+      "goal": "Download one attachment as base64 data.",
       "command": [
         "mail",
         "attachment"
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "goal": "Export one message as raw MIME.",
+      "goal": "Export one standard-mailbox message as raw MIME.",
       "command": [
         "mail",
         "export"
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "goal": "Import raw MIME from stdin as a local draft.",
+      "goal": "Create a local draft from simple JSON.",
       "command": [
         "mail",
         "import"
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "goal": "List confirmed sender and domain pin/quiet rules.",
+      "goal": "List confirmed pin and quiet rules.",
       "command": [
         "mail",
         "handling-list"
@@ -490,7 +490,7 @@
       "flags": []
     },
     {
-      "goal": "Preview a pin or quiet rule, then save it after approval of the exact wording.",
+      "goal": "Preview and save a pin or quiet rule.",
       "command": [
         "mail",
         "handling-remember"
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "goal": "Forget a confirmed pin or quiet rule.",
+      "goal": "Delete a pin or quiet rule.",
       "command": [
         "mail",
         "handling-forget"
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "goal": "List saved remember-me instructions.",
+      "goal": "List saved mail preferences.",
       "command": [
         "mail",
         "memory-list"
@@ -519,7 +519,7 @@
       "flags": []
     },
     {
-      "goal": "Preview a short mail instruction, then save it after approval of the exact wording.",
+      "goal": "Preview and save a short mail preference.",
       "command": [
         "mail",
         "memory-remember"
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "goal": "Forget a saved remember-me instruction.",
+      "goal": "Delete a saved mail preference.",
       "command": [
         "mail",
         "memory-forget"
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "goal": "Create a local draft from JSON on stdin.",
+      "goal": "Create a local draft.",
       "command": [
         "mail",
         "draft",
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "goal": "Create a reply draft for a message.",
+      "goal": "Create a reply draft on a standard mailbox.",
       "command": [
         "mail",
         "draft",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "goal": "Create a forward draft for a message.",
+      "goal": "Create a forward draft on a standard mailbox.",
       "command": [
         "mail",
         "draft",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "goal": "Replace a draft using JSON on stdin and an expected revision.",
+      "goal": "Replace a draft's content.",
       "command": [
         "mail",
         "draft",
@@ -605,7 +605,7 @@
       ]
     },
     {
-      "goal": "Add an attachment to a draft using JSON on stdin.",
+      "goal": "Add an attachment to a draft.",
       "command": [
         "mail",
         "draft",
@@ -632,7 +632,7 @@
       ]
     },
     {
-      "goal": "Delete a draft using an expected revision.",
+      "goal": "Delete a local draft.",
       "command": [
         "mail",
         "draft",
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "goal": "Freeze a draft and return its exact preview and one-time send challenge.",
+      "goal": "Freeze a draft and get its exact preview and one-time send challenge.",
       "command": [
         "mail",
         "draft",
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "goal": "Send a prepared draft once using its one-time challenge token from stdin.",
+      "goal": "Send a previewed draft once after the user confirms.",
       "command": [
         "mail",
         "draft",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "goal": "Resume dispatch of an already confirmed send that has not started dispatching.",
+      "goal": "Resume a confirmed send that has not started dispatching.",
       "command": [
         "mail",
         "draft",
@@ -679,7 +679,7 @@
       ]
     },
     {
-      "goal": "Show the state of one send operation.",
+      "goal": "Check the state of a send.",
       "command": [
         "mail",
         "draft",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "goal": "List Gmail cloud drafts.",
+      "goal": "List Gmail or Outlook cloud drafts.",
       "command": [
         "mail",
         "draft",
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "goal": "Delete a Gmail cloud draft.",
+      "goal": "Delete a Gmail or Outlook cloud draft.",
       "command": [
         "mail",
         "draft",
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "goal": "Show the local signature for an account.",
+      "goal": "Show the local signature.",
       "command": [
         "mail",
         "signature-get"
@@ -736,7 +736,7 @@
       ]
     },
     {
-      "goal": "Set the local signature from UTF-8 text on stdin.",
+      "goal": "Set the local signature.",
       "command": [
         "mail",
         "signature-set"
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "goal": "Clear the local signature for an account.",
+      "goal": "Clear the local signature.",
       "command": [
         "mail",
         "signature-clear"
@@ -756,7 +756,7 @@
       ]
     },
     {
-      "goal": "Add, remove, or replace flags on a message.",
+      "goal": "Change message flags on a standard mailbox.",
       "command": [
         "mail",
         "flag"
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "goal": "Copy a message to another folder.",
+      "goal": "Copy a standard-mailbox message to another folder.",
       "command": [
         "mail",
         "copy"
@@ -822,7 +822,7 @@
       ]
     },
     {
-      "goal": "Move a message to Trash.",
+      "goal": "Move a standard-mailbox message to Trash.",
       "command": [
         "mail",
         "trash"
@@ -836,7 +836,7 @@
       ]
     },
     {
-      "goal": "Move multiple messages to Trash.",
+      "goal": "Move many standard-mailbox messages to Trash.",
       "command": [
         "mail",
         "batch-trash"
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "goal": "Move a message out of Trash, defaulting to INBOX.",
+      "goal": "Restore a standard-mailbox message from Trash.",
       "command": [
         "mail",
         "restore"
@@ -864,7 +864,7 @@
       ]
     },
     {
-      "goal": "Permanently delete a message with the required confirmation phrase.",
+      "goal": "Permanently delete a standard-mailbox message.",
       "command": [
         "mail",
         "permanently-delete"
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "goal": "Delete a Gmail label with the required confirmation phrase.",
+      "goal": "Delete a Gmail label.",
       "command": [
         "mail",
         "label-delete"
@@ -968,7 +968,7 @@
       ]
     },
     {
-      "goal": "Create a Gmail filter.",
+      "goal": "Create a Gmail filter that adds a label.",
       "command": [
         "mail",
         "filter-create"
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "goal": "Delete a Gmail filter with the required confirmation phrase.",
+      "goal": "Delete a Gmail filter.",
       "command": [
         "mail",
         "filter-delete"
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "goal": "Change Gmail vacation auto-reply settings using JSON on stdin.",
+      "goal": "Turn the Gmail vacation auto-reply on or off and set its wording.",
       "command": [
         "mail",
         "vacation-set"
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "goal": "Create a Microsoft mail folder.",
+      "goal": "Create an Outlook folder.",
       "command": [
         "mail",
         "folder-create"
@@ -1024,7 +1024,7 @@
       ]
     },
     {
-      "goal": "Rename a Microsoft mail folder.",
+      "goal": "Rename an Outlook folder.",
       "command": [
         "mail",
         "folder-rename"
@@ -1036,7 +1036,7 @@
       ]
     },
     {
-      "goal": "Move a Microsoft mail folder under another parent.",
+      "goal": "Move an Outlook folder under another parent.",
       "command": [
         "mail",
         "folder-move"
@@ -1048,7 +1048,7 @@
       ]
     },
     {
-      "goal": "Delete a Microsoft mail folder with the required confirmation phrase.",
+      "goal": "Delete an Outlook folder.",
       "command": [
         "mail",
         "folder-delete"
@@ -1060,5 +1060,16 @@
       ]
     }
   ],
-  "unclear": []
+  "unclear": [],
+  "could_be_clearer": [
+    "The output field names of `mail draft prepare` are not fully listed. The send steps need an operation id and `challenge_token`, but the docs do not say outright that `prepare` returns the operation id.",
+    "The `jz.plugin.envelope.v1` format has no example showing its `status` values, `needs`, `continue_args`, or how protected continuation fields go back on stdin.",
+    "The result fields of `mail search-intent` and `mail fetch` are not described, including where the message id and attachment indexes appear.",
+    "For Outlook, search-intent accepts only `INBOX`, and it is not said whether `mail search --mailbox` accepts a folder id. That would help when finding a message in Deleted Items to restore it.",
+    "`from` in a draft must be the account's email address. It is not said whether `account list` or `account status` returns that address for an existing account opened with a custom `--account-id`.",
+    "The location of the packaged `bin/<platform>/anymail` bootstrap stub relative to the skill folder is not stated.",
+    "For hosts other than Claude Code and Codex, the update steps say to attach the new `plugins/anymail/` tree but not where to get it or where the new binary will be.",
+    "The allowed `--type` values are given for `feedback create`, but there are no length limits for the title or description.",
+    "The router table says to run `account list` for \"what can AnyMail do\" without repeating the Linux exception given in the section above it."
+  ]
 }

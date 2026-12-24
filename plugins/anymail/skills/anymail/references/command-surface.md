@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anymail command reference
 
-Generated from `anymail commands --json` (version `0.1.21`). Every public command is listed.
+Generated from `anymail commands --json` (version `0.1.22`). Every public command is listed.
 
 ## `anymail version`
 
@@ -688,7 +688,7 @@ Export one IMAP UID as bounded base64 raw MIME
 
 ## `anymail mail import`
 
-Import one bounded raw MIME message as a local draft
+Create one local draft from a JSON message on stdin; raw MIME is not accepted
 
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
