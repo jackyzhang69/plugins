@@ -10,17 +10,24 @@
 
 Auth: CLI exchanges the owner Portal token for an `aud=anydoc` JWT before POST. Do not call HTTP yourself.
 
-Resolve the binary: `$ANYDOC_BIN` if set, otherwise `anydoc` on PATH.
+Resolve `ANYDOC_BIN` as described in [SKILL.md](../SKILL.md#live-cli-discovery-fail-closed).
 
 ## Already connected
 
-If `anydoc doctor --json` reports `credential.configured=false`, load [connect](connect.md) first. If `user.json` already exists, do not ask for another token.
+If `"$ANYDOC_BIN" doctor --json` reports `credential.configured=false`, load [connect](connect.md) first. If `user.json` already exists, do not ask for another token.
 
 ## Talk to the human
 
 Show the draft in plain language. After submit say it was sent (or saved only on this machine) and give the `id`. Do not paste full CLI JSON unless they ask.
 
-**Cardinal rule:** every submission goes through `anydoc feedback create` with `--user-confirmed`. Never send without showing the exact type/title/description first.
+**Cardinal rule:** every submission goes through `"$ANYDOC_BIN" feedback create` with `--user-confirmed`. Never send without showing the exact type/title/description first.
+
+Separate from feedback, and not a submission you make: when the computer is
+signed in, AnyDoc itself sends Jacky a short usage and failure report after a
+command. It holds the account id, the command, whether it worked, timing, counts
+and sizes, the AnyDoc version and system, and the error text with document, file,
+folder and case names removed. It never holds document content. If the user asks,
+say this plainly; setting `ANYDOC_PRODUCT_SIGNALS_ENABLED=0` turns it off.
 
 ## Data structure
 

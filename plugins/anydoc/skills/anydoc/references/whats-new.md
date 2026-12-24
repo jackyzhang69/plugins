@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.30
+
+Nothing changes in how AnyDoc works for you today. AnyDoc is now ready for subscriptions, which are not switched on. If they are switched on later, document commands will need an AnyForm or AnyCase subscription, and AnyDoc will tell you and point you to https://jackyzhang.app/account/subscriptions. Signing in, health checks and sending feedback will keep working without one.
+
 # What's new in AnyDoc 0.3.29
 
 On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.

@@ -10,40 +10,8 @@ The complete executable examples below use synthetic data only. Their shared
 source fixture is one local text file named `source.txt`; each example copies it
 to `Source.txt`.
 
-## Root cause and gap inventory
-
-The concrete pre-fix local reproducer was a `manual_private_list` plan whose
-embedded `authority.list` omitted `contract`. The typed draft requires that
-field, so local plan loading failed with `invalid_plan` before validating its
-actions. The contract belongs inside `authority.list` or `authority.model`, not
-at the plan root. The local plan loader now derives the literal
-`anydoc-assembly-model-v2` only when that embedded field is omitted; an explicit
-wrong value remains invalid. `models validate` / `models save` / `models replace`
-are separate draft APIs and still require the field explicitly. The plan digest
-is calculated from the original JSON, before this local decode default, so the
-omitted field is not silently added to the approval hash.
-
-The documentation gap was that the authority kinds were described in workflow
-prose without a single field-by-field contract for nested model/list data,
-Public Guide evaluation integrity, exclusions, output limits, and actions. Two
-common schema omissions are also easy to miss: `excluded_sources` is a required
-array, and a plan must explicitly set `constraints.max_file_bytes` to a cited
-integer or `null` (no cited cap). No other contract fields are supplied by the
-local embedded-contract default.
-
-An `invalid_plan` diagnostic names JSON field paths and expected structure,
-not supplied case values, source filenames, person names, or model hash values.
-Unknown property names are shown only as escaped JSON field paths.
-
-Telemetry was not changed. `plan validate` emits the existing `plan_prepared`
-signal and `plan approve` emits `plan_approved`; `plan show` currently has no
-signal. Existing event properties are `outcome` and optional `duration_bucket`,
-with the CLI error `code` carried separately as `error_code`; error text is not
-sent. Use the local CLI error for diagnosis, not telemetry.
-The reporting path is `src/cli.rs::signal` →
-`src/signals.rs::emit_for_exit` → `emit_named`; assembly failures use
-`src/assemble.rs::assemble` → `src/signals.rs::emit_assembly_completed` →
-`emit_named`. A future redacted-message change belongs at this boundary.
+An `invalid_plan` diagnostic names JSON field paths and expected structure, not
+supplied case values.
 
 ## Plan v4 contract
 
@@ -54,7 +22,7 @@ The reporting path is `src/cli.rs::signal` →
 | `version` | Required | Integer exactly `4`. This reference does not describe historical v3 plans. |
 | `authority` | Required | Tagged object with exactly one `kind`: `manual_plan`, `manual_private_list`, `public_guide`, or `private_model`. See [Authority shapes](#authority-shapes). |
 | `input_root` | Required | Relative directory used as the source root; `.` is valid. It must stay inside the selected input directory. |
-| `output_dir` | Required | Intended new immutable version directory exactly `anydoc-output/vNNN`, where `NNN` is three digits and is not `000` (for example `anydoc-output/v001`). Assembly refuses to overwrite an existing snapshot. |
+| `output_dir` | Required | New output folder under the input folder: `anydoc-output`, `anydoc-output-N` (`N` is 2 or higher, no leading zero), or legacy `anydoc-output/vNNN` (three digits, not `000`). Use `suggested_output_dir` from `inspect`. Assembly refuses to overwrite an existing folder. |
 | `actions` | Required | Array of strict action objects. Each source path is relative to `input_root`; each `to` is a relative path inside `output_dir`. See [Action shapes](#action-shapes). |
 | `excluded_sources` | Required | Array of source-exclusion objects; use `[]` when nothing is excluded. See [Source accounting](#source-accounting-and-exclusions). |
 | `constraints` | Optional syntactically; required semantically | If present, it is an object with required `max_file_bytes`. Omitting the key or omitting `max_file_bytes` is refused. |
@@ -84,6 +52,29 @@ its selected clarity floor.
 
 AnyDoc checks the reference and digest during validate, approve, assemble, and
 verify. This field remains outside `authority` and the Public Guide evaluation.
+The referenced file does not count as a source document, so it needs neither an
+action nor an exclusion. It is the one working file that belongs in the client
+folder: create it only when the user wants these prompts recorded, with a name
+they recognize, and leave it there after delivery.
+
+The file itself is JSON (`jz.anydoc.case_checklist_overlay.v1`); unknown fields
+are refused:
+
+| Field | Presence | Shape and rules |
+|---|---|---|
+| `schema` | Required | `jz.anydoc.case_checklist_overlay.v1` |
+| `source_kind` | Required | `user_provided_local_observation` for what the user tells you |
+| `evidence_class` | Required | `user_provided_case_specific_local_observation` |
+| `synthetic` | Required | `false` |
+| `notice` | Required | Label text: a sentence saying this is the user's own observation, not an official rule |
+| `case_label` | Optional | Label text |
+| `upload_slots` | Required, may be empty | At most 128 of `{slot_id, label, state}`; `state` is `shown`, `awaiting_upload` or `unknown` |
+| `additional_requests` | Optional | At most 128 of `{request_id, label, state}` plus optional `slot_id` (one listed above) and `content_id`; `request_id` starts with `local_`; `state` is `pending` or `unknown` |
+
+Label text is 1 to 240 characters without control characters. Ids are unique,
+at most 64 characters, letters, digits, `_` and `-` only. `content_id` is
+allowed only with a `private_model` plan, and must name a content of that model
+that the plan's `action_mappings` use.
 
 ### Authority shapes
 
@@ -139,7 +130,7 @@ The same draft definition is used by the saved model and local private list;
 | `model_id` | UUID-format server-owned identity in a saved model. |
 | `revision` | Positive integer server-owned revision in a saved model. |
 | `model_hash` | SHA-256 over RFC 8785 JCS bytes of the complete saved model after removing only `model_hash`; no domain prefix. |
-| `list_sha256` | `SHA-256("jz.anydoc.unsaved_private_list.v1\0" || JCS(authority.list))`, where the entire draft including `contract` is hashed. Do not substitute a plain JCS hash or a `models validate` draft hash. |
+| `list_sha256` | `SHA-256("jz.anydoc.unsaved_private_list.v1\0" || JCS(authority.list))`, where the entire draft including `contract` is hashed. No command prints it on its own; compute it locally as [below](#computing-list_sha256). It is not the `draft_sha256` that `models validate` prints. |
 
 The compact serialized draft payload (the six draft fields, including
 `contract`) is limited to 256 KiB; a saved model's `draft()` is checked against
@@ -215,7 +206,57 @@ file type.
 `public_guide` is a separate top-level object, not authority detail. It is
 required with `authority.kind = "public_guide"`; for comparison it must match
 the selected private authority. The facts file stays local: the plan stores its
-digest, the exact guide/revision pin, and the evaluation report.
+digest, the exact guide/revision pin, and the evaluation report. Do not write it
+by hand: `guides evaluate` returns it.
+
+#### Running `guides evaluate`
+
+It fetches the guide (needs [connect](connect.md)) and reads these local JSON
+files, which are never uploaded. Unknown keys are refused.
+
+| Flag | File content |
+|---|---|
+| `--facts` | Object with `completeness` (`complete`/`incomplete`), `case_facts` and `repeat_axes` (both required, may be `{}`). Max 1 MiB. |
+| `--private-list-model` | The draft object in [models](models.md#draft-json-the-only-accepted-shape), including `contract`. Max 256 KiB. |
+| `--bindings` | Array of `{requirement_id, deliverable_id, content_id}`, linking a guide requirement to one of your model's contents; optional `instance_key`, `person_id`, `private_condition` (boolean: your answer whether that content applies; omitted stays pending). Max 256 KiB. |
+| `--decisions` | Array of `{"finding_id": "...", "decision": "include"}`; `decision` is `include`, `exclude`, `defer` or `use_private_model`. Max 64 KiB. |
+
+Fact and repeat-axis names, and requirement ids, come from the guide returned by
+`guides show`. A facts file:
+
+```json
+{
+  "completeness": "incomplete",
+  "case_facts": {
+    "example_flag": { "state": "known", "value": { "type": "boolean", "value": true } },
+    "example_date": { "state": "unknown", "reason": "not_provided" }
+  },
+  "repeat_axes": {
+    "example_axis": {
+      "complete": false,
+      "instances": [
+        { "local_subject_id": null, "local_subject_role": null, "occurrence_key": "1", "facts": {} }
+      ]
+    }
+  }
+}
+```
+
+Value `type` is `boolean`, `integer`, `string` or `date` (`YYYY-MM-DD`). Unknown
+`reason` is `not_provided`, `not_confirmed`, `incomplete_source` or
+`unsupported`.
+
+`finding_id` values are in `public_guide_context.comparison.differences` of a
+first run without `--decisions`; rerun with the decisions file.
+
+Into the plan:
+
+- Copy `public_guide_context` unchanged to the plan's top-level `public_guide`;
+  it already holds the pin, facts digest, evaluation and comparison.
+- The result's `authority` names the plan's `authority.kind`. For
+  `public_guide` write `{"kind":"public_guide"}`; for `manual_private_list` copy
+  `private_list_authority` as `authority`; for `private_model` build `authority`
+  from the saved model as below.
 
 | Context field | Presence | Shape and rules |
 |---|---|---|
@@ -334,9 +375,10 @@ context; `evaluation_sha256` must equal `evaluation.result_sha256`. The tagged
 - `{"kind":"saved_model","case_type":"...","model_id":"...","revision":1,"model_hash":"...","draft_sha256":"..."}` for `private_comparison`; or
 - `{"kind":"unsaved_private_list","list_sha256":"..."}` for `unsaved_private_list`.
 
-All basis digests are lowercase SHA-256. `draft_sha256` is the domain-separated
-private-list digest of the saved model's `draft()` (excluding server-owned
-identity fields). `bindings_sha256` is
+All basis digests are lowercase SHA-256 and are filled in by `guides evaluate`.
+Here `draft_sha256` is the `list_sha256` calculation applied to the saved model
+without its server-owned identity fields, not the `models validate` value of the
+same name. `bindings_sha256` is
 `SHA-256("jz.anydoc.public_guide_bindings.v1\0" || JCS(bindings sorted by
 requirement_id, instance_key, deliverable_id, content_id, person_id, and
 private_condition))`. A binding has required `requirement_id`, `deliverable_id`,
@@ -364,7 +406,7 @@ referenced. Symlinks in the scanned source tree are refused.
 
 | `reason` | Required condition |
 |---|---|
-| `information_collection` | Requires `evidence`; forbids `related_source`. Native-text evidence must actually exist. Intake questionnaires and collection material stay out of every output, regardless of format. |
+| `information_collection` | Requires `evidence`; forbids `related_source`. Native-text evidence must actually exist. Intake questionnaires and collection material stay out of every output, regardless of format, unless the user explicitly asks for that specific file. |
 | `superseded_editable_source` | Requires evidence and `related_source`. `from` must be an Office document; `related_source` must directly identify an included final PDF. |
 | `duplicate` | Requires `related_source`; forbids `evidence`. The target must be a different, directly included source with identical SHA-256. |
 | `user_excluded` | Requires `evidence: "user_confirmed"`; forbids `related_source`. |
@@ -434,8 +476,19 @@ provided; substitute a cited cap only when the real portal/guide states one.
 
 ### Example: manual_private_list
 
-`list_sha256` below is `SHA-256("jz.anydoc.unsaved_private_list.v1\0" ||
-JCS(list))` over the entire embedded draft, including `contract`.
+#### Computing list_sha256
+
+Hash the embedded `list` (with `contract`, optional fields left out rather than
+`null`) with any local tool, for example Python:
+
+```python
+import hashlib, json
+draft = json.load(open("list.json", encoding="utf-8"))
+body = json.dumps(draft, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+print(hashlib.sha256(b"jz.anydoc.unsaved_private_list.v1\0" + body.encode()).hexdigest())
+```
+
+`plan validate` refuses a wrong value. The example's digest was made this way.
 
 ```json
 {

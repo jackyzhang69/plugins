@@ -5,9 +5,9 @@
 - Canonical durable user credential: `~/.jackyzhang.app/token/user.json` (`jz_` only; `credential_kind=user`, `slot=user`).
 - **One Portal user token for the whole platform.** FormBro, AnyChat, AnyPDF, AnyWeb, EasyBooks, AnyDoc, and AnyImmi share this file. If it already exists from any official plugin, do **not** ask the human to log in again and do **not** say AnyDoc needs a different Portal token.
 - AnyDoc is **exchange mode**: the CLI calls `POST /v1/token/exchange` with `aud=anydoc` and keeps a short-lived JWT in memory. Raw `jz_` is not a product bearer.
-- Never print or log the raw token. Confirm with `anydoc doctor --json` (`credential.configured`) or a masked `anydoc whoami --json`.
+- Never print or log the raw token. Confirm with `"$ANYDOC_BIN" doctor --json` (`credential.configured`) or a masked `"$ANYDOC_BIN" whoami --json`.
 - Do not create a product-local durable token file. Runtime stays under `~/.jackyzhang.app/anydoc/`. The public package lives at `~/.jackyzhang.app/plugins/anydoc/current`.
-- After a marketplace install or update, run `"$PACKAGE_BIN" doctor --repair-install --json` from this plugin package, then use `~/.jackyzhang.app/plugins/anydoc/current/bin/<platform>/anydoc`.
+- After a marketplace install or update, run `"$PACKAGE_BIN" doctor --repair-install --json`, then resolve `ANYDOC_BIN` as in [SKILL.md](../SKILL.md#live-cli-discovery-fail-closed).
 
 ## Already connected
 
@@ -19,11 +19,11 @@ Run:
 
 If `credential.configured` is true, stop. Do not ask for another token. `login` will return `already_configured` and will not overwrite `user.json` unless the human explicitly asks to replace it (`--force`).
 
-`whoami` may return `unknown_audience` until accountd has `anydoc` deployed. That is an exchange fact, not a reason to collect a second token.
+`whoami` may return `unknown_audience`. That is an exchange fact, not a reason to collect a second token: say the account features are not available right now, continue with what works offline, and offer [Tell Jacky](tell-jacky.md).
 
 ## Manual assemble does not need login
 
-`doctor` / `inspect` and an explicitly approved `manual_plan` work without connect. Resolving, saving, replacing, exporting, or forgetting the user's private assembly model uses accountd and therefore requires connect. Never collect a second token.
+`doctor` / `inspect` and an explicitly approved `manual_plan` work without connect. Resolving, saving, replacing, exporting, or forgetting the user's private assembly model, and fetching a Public Guide, require connect. Never collect a second token.
 
 ## Credential delivery (host agent — mandatory)
 

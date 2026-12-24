@@ -17,8 +17,8 @@ execution plans never go to accountd.
    open an export.
 4. **Never tell the human to run a command.** Never send them to a terminal.
 
-When stdout is `jz.plugin.envelope.v1`, follow its exact `status` and
-`continue_args` until the product reports `ready`, then resume this request.
+When stdout is `jz.plugin.envelope.v1`, handle its `status` and `continue_args`
+as [SKILL.md](../SKILL.md) says.
 `needs_agent` is silent by default: satisfy the declared need (usually
 [connect](connect.md)), then re-invoke the continuation. Do not assign doctor
 homework.
@@ -27,7 +27,7 @@ homework.
 
 Never ask the human to open, edit, or paste JSON. Never tell the human to run a
 command. Drafts live only in host scratch (an OS temporary directory the human
-does not see). Never write them to the Desktop, Downloads, or the client
+does not see, not the case's `work_dir`). Never write them to the Desktop, Downloads, or the client
 folder. After save, replace, forget, a refused run, or a stop, delete every
 scratch draft and export immediately.
 
@@ -130,9 +130,8 @@ This minimal draft is valid as written:
 ```
 
 Adapt the shape to the user's confirmed rule; never paste this JSON into chat.
-`models validate` prints `valid: true` plus `draft_sha256`; the digest stays in
-the host's confirmation receipt. The human confirms the plain-language readback
-only.
+`models validate` prints `valid: true` plus `draft_sha256`; do not show the
+digest to the human, who confirms the plain-language readback only.
 
 ## Change a saved model
 
@@ -146,7 +145,8 @@ Teach Me because the current folder looks different.
    JSON to the human. On `model_unavailable` / `model_invalid` / ambiguous
    case type, stop the model flow as assemble.md requires.
 3. Read the current model with
-   `"$ANYDOC_BIN" models show --id <model-id> --json`.
+   `"$ANYDOC_BIN" models show --id <model-id> --json`. The record is in `model`,
+   the same as in `models resolve`.
 4. In scratch, write a draft that matches the user's request. Keep only
    reusable structure: ordered deliverables, contents, roles, and named
    conditions. No customer names, paths, or this-case facts.

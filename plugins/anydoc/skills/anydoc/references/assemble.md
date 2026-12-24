@@ -15,12 +15,7 @@ The binary does not classify documents or run OCR. The host records the semantic
 decision and its evidence basis; AnyDoc then enforces exact source accounting,
 person/claim consistency, and approval freshness.
 
-Resolve the binary once per session, then export `ANYDOC_BIN`:
-
-1. `$ANYDOC_BIN` if already set.
-2. Canonical install: `$JACKYZHANG_APP_HOME/plugins/anydoc/current/bin/darwin-arm64/anydoc` on macOS Apple Silicon, or `%USERPROFILE%\.jackyzhang.app\plugins\anydoc\current\bin\win32-x64\anydoc.exe` on Windows x64. Never use a binary for a different platform.
-3. If that tree is missing, run `"$PACKAGE_BIN" doctor --repair-install --json` from this marketplace package, then use the canonical path.
-4. Do not prefer a random `anydoc` on PATH over the canonical tree.
+Resolve `ANYDOC_BIN` once per session as described in [SKILL.md](../SKILL.md#live-cli-discovery-fail-closed): the canonical tree (`~/.jackyzhang.app/plugins/anydoc/current`, restored with `doctor --repair-install`), never an `anydoc` on PATH ahead of it.
 
 Runtime data is `~/.jackyzhang.app/anydoc/`. Credentials are `~/.jackyzhang.app/token/user.json`. Never a second product token file.
 
@@ -38,8 +33,8 @@ When speaking to the person in the chat (not when writing tool args):
 ## Non-negotiable rules
 
 1. **All packing goes through the AnyDoc CLI.** Do not copy files yourself to “help.”
-2. **Workflow commands are only AnyDoc.** Do not resolve or execute another product's binary. Use only the active host's already-authorized reading/vision/OCR capability to understand files; do not delegate customer content to another model or agent.
-3. **Login follows the chosen authority.** Inspect and an explicitly user-provided `manual_plan` stay offline. Resolving or changing a saved private model requires [connect](connect.md). If `token/user.json` already exists from any official plugin, do not ask them to log in again.
+2. **Workflow commands are only AnyDoc.** Do not resolve or execute another product's binary. (Looking up public guide ids with the AnyCase plugin is a separate request under that plugin's own skill: finish it before packing starts and give it no client files or facts. Without those ids, say a public guide cannot be looked up here.) Use only the active host's already-authorized reading/vision/OCR capability to understand files; do not delegate customer content to another model or agent.
+3. **Login follows the chosen authority.** Inspect and an explicitly user-provided `manual_plan` stay offline. Resolving or changing a saved private model, or fetching a Public Guide, requires [connect](connect.md). If `token/user.json` already exists from any official plugin, do not ask them to log in again.
 4. **Approve before assemble.** Unapproved plans are refused. A file added,
    removed, renamed, or replaced after approval invalidates the old approval.
 5. **Plan must be fully expanded.** Concrete `from` / `to` / page lists. No “merge the important ones.”
@@ -67,10 +62,11 @@ exactly four `authority.kind` values: `private_model`, `manual_private_list`,
    may suggest saving a reusable model, but saving requires a separate explicit
    confirmation and never happens automatically.
 3. **A Public Guide chosen for public-only use** — the human explicitly opts in
-   with `--public-only-confirmed`. Resolve it with its exact pathway, stage,
-   channel, and revision pin. The plan's `authority.kind` is `public_guide`.
+   with `--public-only-confirmed`. Name its exact pathway, stage and
+   document list; the result pins the revision. The plan's `authority.kind` is `public_guide`.
    For `pilot_partial` status or incomplete/unknown evaluated scope, also get
-   the human's explicit `--partial-scope-acknowledged` confirmation. A Guide
+   the human's explicit confirmation, passed to `guides evaluate` as
+   `--partial-scope-acknowledged`. A Guide
    chosen for comparison does not become authority: the saved private model or
    unsaved private list remains the plan authority.
 4. **A complete manual plan** — the user directly supplies or explicitly
@@ -129,8 +125,8 @@ Treat the returned state literally:
 
 | State | Required host action |
 |---|---|
-| `model_found` | Show its name and revision. Use that exact model, and bind its `model_id`, `revision`, and `model_hash` into the plan. Only here may you say the work follows the user's saved habit. Do not Teach Me, and do not replace the model because this folder looks different. |
-| `model_absent` | Start **Teach Me** below. This is the only state that permits Teach Me. |
+| `model_found` | Show its name and revision. Use that exact model: copy the `model` object of this output unchanged into the plan as `authority.model`, and bind its `model_id`, `revision`, and `model_hash`. Only here may you say the work follows the user's saved habit. Do not Teach Me, and do not replace the model because this folder looks different. |
+| `model_absent` | Ask for the user's document list. If they want it remembered for this case type, start **Teach Me** below; this is the only state that permits Teach Me. If they want it for this case only, use the list as `manual_private_list` and save nothing. |
 | `model_unavailable` | Stop the model flow. Say the saved model cannot be checked now. Do not call it absent, do not Teach Me, and do not silently switch to another authority. |
 | `model_invalid` | Stop. Say the saved model response failed validation. Do not use it or Teach Me. |
 | exact case type is ambiguous | This is the host state `model_ambiguous`: show the concrete choices and ask the human. Do not guess and do not Teach Me. |
@@ -167,7 +163,7 @@ in that order:
 3. Remove RCIC receipt/check marks, provided/missing status, customer names, file paths, current-case facts, role bindings, condition results, and execution actions. These never go to accountd.
 4. In host scratch, build a strict `anydoc-assembly-model-v2` draft — the first required field is `"contract": "anydoc-assembly-model-v2"`, and the complete draft shape plus a minimal valid example are in [models](models.md#draft-json-the-only-accepted-shape) — and run `"$ANYDOC_BIN" models validate --model <scratch-draft.json> --json` offline. Explicitly choose `single|per_person`, the exact filename template, `shared|per_person` content ownership, and `case|subject` condition scope. Never hand that file to the human.
 5. Show the **entire** model to the human in plain language: every ordered output filename pattern, included content, role, and named condition. Ask for explicit confirmation; partial summaries are not confirmation.
-6. Only after that yes, run `"$ANYDOC_BIN" models save --model <scratch-draft.json> --user-confirmed --json`. Report the returned `model_id`, `revision`, and `model_hash` in one sentence, then delete scratch. Later full replacements and forget follow [models](models.md).
+6. Only after that yes, run `"$ANYDOC_BIN" models save --model <scratch-draft.json> --user-confirmed --json`. The plan needs the whole saved model: read it back with `models resolve` as in the table above. Then tell the human in one plain sentence that the model is saved and which revision it is, then delete scratch. Later full replacements and forget follow [models](models.md).
 
 The saved asset is an abstract model, never a case record. Do not upload the document list itself or any client document.
 
@@ -178,7 +174,8 @@ Work inside the user’s folder. Keep all local intermediate artifacts (`documen
 returned by `inspect` (under `~/.jackyzhang.app/anydoc/workspaces/<key>/`), never inside
 the client folder. Default `output_dir` to `suggested_output_dir` from `inspect`:
 `<input>/anydoc-output` first, then `anydoc-output-2`, `anydoc-output-3`, and so on
-(legacy `anydoc-output/v001` stays supported). Never overwrite a delivered folder or alter
+(legacy `anydoc-output/v001` stays supported; allowed forms are in
+[plan-v4](plan-v4.md#root-fields)). Never overwrite a delivered folder or alter
 the user's originals.
 
 ### Source paths and roots
@@ -221,7 +218,8 @@ not proof the source is absent. These errors do not authorize dropping a file.
 ```
 
 Read the inspection JSON first. For a page with usable native text, use that
-evidence directly. Open/render only unresolved pages. For every per-person
+evidence directly. Open/render only unresolved pages (`render-page`, or
+`extract-existing-text` for a full text layer). For every per-person
 source, record the stable local `person_id` actually supported by the content
 and `subject_evidence=native_text|host_vision_ocr|user_confirmed`. A filename is
 not proof of ownership. Office text produced through the sandboxed converter is
@@ -229,7 +227,8 @@ reported as converted native evidence with the converter identity. Conversion
 failure stays unreadable/pending; it never becomes permission to exclude.
 
 Write `document-map.json` (`generated_by=host_agent`) with summaries, suggested
-splits, and observed subjects. For new plans, write a fully expanded Plan v4.
+splits, and observed subjects. It is your own working note: AnyDoc never reads it,
+so it has no required structure. For new plans, write a fully expanded Plan v4.
 Plan v3 is a historical format that remains readable for existing
 `private_model` and `manual_plan` plans; it cannot carry `public_guide` or
 `manual_private_list` authority or Plan v4 Public Guide context.
@@ -341,7 +340,8 @@ If assemble was interrupted: `resume --input …`.
 
 Put every throwaway file you create for this case under `<work_dir>/scratch/`
 (inside the `work_dir` returned by `inspect`) and nowhere in the client folder:
-OCR text, rendered review images, and superseded plan or map drafts.
+OCR text, rendered review images, and superseded plan or map drafts. Packing-model
+drafts are the exception: they go where [models](models.md) says.
 
 After verify passes and you have told the human the result, run
 `clean --input …` once. It wipes the entire temporary `work_dir` and any
@@ -362,7 +362,7 @@ Re-inspection skips AnyDoc output roots and flags copied-back prior outputs.
 | `office_to_pdf` | DOC, DOCX, RTF, XLSX, PPTX, ODT when the Office converter is present. Macros and remote links are refused. Encrypted Office is copy-only. No text-reflow fallback. |
 | `compress_to_explicit_budget` | Unencrypted, unsigned, non-form PDFs only. Requires `max_bytes`. Optional `clarity_tier`: `clarity_priority` (default), `balanced`, or `max_shrink`. No unlimited tier. Rewrites embedded rasters using the longest edge (the longer of width and height) plus JPEG quality, and never crosses that tier's floor (clarity_priority: longest edge ≥ 1280 / JPEG ≥ 70; balanced: ≥ 768 / ≥ 55; max_shrink: ≥ 512 / ≥ 40). Already under the budget is copied as-is. Before approval, read `expected_quality_loss` and say that worst case. If the floor is reached but the size is met, `delivery_status` is `at_clarity_floor` (`clarity_floor_reached`). If the floor file is still over the budget, deliver it with `delivery_status` `over_budget_at_floor` (`compress_floor_over_budget`) and do not split. |
 | `normalize_page_size` | Unencrypted, unsigned, non-form PDFs only. Requires `width_pt` and `height_pt`, or `paper` (`letter` = 612×792, `a4` = 595.28×841.89). Fits each page into that box, keeps aspect ratio, letterbox, no crop, no auto-rotate. |
-| `render_photo_document` | Photo sheet. `layout` is 1, 2, or 4 cells; extra photos wrap to the next page with the same grid. `fit` is `fit` only (keep aspect ratio, letterbox, no crop). Order and captions as written. Caption overflow is a preview warning; it does not change the approved cell count. JPEG/PNG/WebP/TIFF. HEIC is refused. PDFs are not photo items. Same approve hash as any other action. A standalone `photo-plan.json` with this op at the top level is also accepted. |
+| `render_photo_document` | Photo sheet. `layout` is 1, 2, or 4 cells; extra photos wrap to the next page with the same grid. `fit` is `fit` only (keep aspect ratio, letterbox, no crop). Order and captions as written. Caption overflow is a preview warning; it does not change the approved cell count. JPEG/PNG/WebP/TIFF. HEIC is refused. PDFs are not photo items. Same approve hash as any other action. |
 
 `constraints.max_file_bytes` is required, and AnyDoc never supplies a number of its own. Cite the byte cap the portal or guide states, or write `null` to record that no cap is cited; a plan without the key is refused as `missing_max_file_bytes`. With a cited cap, a result over it fails unless the overage came from `compress_to_explicit_budget` (then it is a warning, not a hard stop). With `null`, no output size limit is checked and every preview says so. Compression defaults to `clarity_tier: clarity_priority`. Before the user approves, show `expected_quality_loss` (worst-case longest edge and JPEG quality for the selected tier). Never cross that floor to chase size, and never offer a no-floor mode. After assemble or verify, read `delivery_status`. `complete` means the size was met above the floor. `at_clarity_floor` means the size was met only at the floor (`clarity_floor_reached`) — say the floor numbers. `over_budget_at_floor` means the floor file is still too big (`compress_floor_over_budget`): the file is delivered, but this is not an ordinary ready-to-submit result. The user chooses whether to split it, drop content, lower the tier, or accept the portal's size risk. `over_budget` means a cited cap was still missed without stopping on the floor; same decision. Do not report a floor hit or an over-budget delivery as quiet success.
 
@@ -383,9 +383,8 @@ Re-inspection skips AnyDoc output roots and flags copied-back prior outputs.
 ## Self-intro
 
 - Inspect a messy folder of PDFs, photos, and Office files.
-- It plans nothing until there is a saved model, a document list from the user,
-  or a guide's conventions for deliverables they already named. File and folder
-  names are never the list.
+- It plans nothing until there is one of the four named authorities above. File
+  and folder names are never the list.
 - You and the user choose names, order, and what to keep.
 - After you approve the list, AnyDoc builds a new folder of copies and assembled PDFs.
 - Explicit manual plans are offline-capable. Saved private models are accountd-hosted and require `references/connect.md` to resolve. Not a lawyer. Not a form filler.

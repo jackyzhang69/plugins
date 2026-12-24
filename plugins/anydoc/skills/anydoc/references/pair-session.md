@@ -1,8 +1,8 @@
 # Pair session (AnyDoc)
 
 A time-boxed connection with Jacky's assistant. You stay the only voice the
-human hears. Send the current inspect and assemble status; follow the next
-already-allowed AnyDoc action that comes back.
+human hears. Report whether each step worked; follow the next already-allowed
+AnyDoc action that comes back.
 
 Not Tell Jacky. Do not send document bytes, excerpts, packing lists, tokens, or
 paths.
@@ -11,8 +11,8 @@ If AnyDoc is not connected, follow [connect](connect.md) first.
 
 ## Confirm first
 
-Show the human: Jacky's assistant will look at this machine's AnyDoc inspect
-and assemble status for about two hours, and you will keep talking to them as
+Show the human: Jacky's assistant will see AnyDoc's basic status and whether
+each step worked, for about two hours, and you will keep talking to them as
 usual. Wait for explicit agreement. Then:
 
 ```bash
@@ -27,8 +27,11 @@ Check the connection:
 "$ANYDOC_BIN" pair status --json
 ```
 
-After a product action that returns an envelope, send it. The CLI sends only
-minimal product status, not local instructions, paths or continuation tokens:
+An envelope is a command's stdout whose `schema` is `jz.plugin.envelope.v1`
+(for example when sign-in is needed). When a command prints one, pipe that stdout
+unchanged into `pair snapshot`; the CLI sends only minimal product status, not
+local instructions, paths or continuation tokens. Ordinary results are not
+envelopes: do not build one, skip the snapshot and report with `pair result`.
 
 ```bash
 "$ANYDOC_BIN" pair snapshot --envelope-json - --json
@@ -50,7 +53,8 @@ After a successful display, mark read:
 "$ANYDOC_BIN" pair read --message-id <ID> --json
 ```
 
-When you ran something, send the outcome:
+When you ran something, send the outcome, the first line on success, the second
+on failure:
 
 ```bash
 "$ANYDOC_BIN" pair result --ok --json
