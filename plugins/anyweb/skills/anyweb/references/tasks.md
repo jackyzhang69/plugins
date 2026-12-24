@@ -36,7 +36,12 @@ security questions, clicks, and filling are executor work.
    answer for that exact question and person. Leave it out if absent,
    ambiguous, or conditional on an answer you don't know; don't guess, ask
    the user about it, or send `null` for it. Use only values the files support.
-   Dates may be `YYYY-MM-DD` or `{year,month,day}`. A field whose `value_shape`
+   Dates follow each field's label format in `compile_schema` (for example,
+   `YYYY/MM` for month-only boxes such as IMM 5669/5562 `From`/`To`, and
+   `YYYY/MM/DD` or `YYYY-MM-DD` for full-date boxes). ISO dates (`YYYY-MM-DD`,
+   `YYYY-MM`, `{year,month,day}`, `{year,month}`) are normalized to the field's
+   declared format before filling; missing days on a full-date box are rejected
+   before Chrome opens. A field whose `value_shape`
    is `row_collection` takes an array of row objects. Use only the member
    `fact_ref` keys listed under its `row_collection` in `compile_schema`, one
    key per member and no other keys. A member with its own `row_collection`
@@ -69,9 +74,14 @@ security questions, clicks, and filling are executor work.
      exports.
    - **Pre-run self-check:** (1) clean compile against the live schema,
      (2) matching `profile.dependants` and `dependants` counts plus each
-     dependant's `current_residence`, (3) absent fax/phone/marital-date
-     optionals left `null`/omitted, (4) `case_id` omitted for create or set for
-     update.
+     dependant's `current_residence`, and `Dependant Type` set on `Child` rows
+     (omitted for spouse/common-law partner), (3) `IMM 5669` (`backgrounds`) has
+     one row per person aged 18+ required by the portal (principal applicant,
+     plus spouse/partner and dependants aged 18+), (4) IMM 5562 `Destination`
+     includes both city and country (`Destination (city, country)`), (5) absent
+     fax/phone/marital-date optionals left `null`/omitted, (6) `case_id` omitted
+     for create or set for update, and (7) `page_pdf` passed as an object
+     `{"path": "/absolute/file.pdf"}` (never a bare string).
 4. If the result lists `needs` with `obtain=host_self_correct`, the JSON
    does not match the schema. Fix those items yourself from the files and
    resume. Do not stop silent, and do not ask the human to retype a value
@@ -202,6 +212,12 @@ exact same row count — send `[]` for both when there are no dependants.
 Verified with these family shapes: a principal applicant with one accompanying common-law partner; and a
 principal applicant whose spouse does not accompany, with an adult and a minor
 child who do.
+On IMM 5669 Section H, Address 1 (`To`, street, city, province, country, postal
+code) is auto-filled and locked by the portal from the principal applicant's
+profile / IMM 0008 current address, so any unit prefix or province there reflects
+that profile address. Segmented runs that touch only single-URL multi-step forms
+(IMM 5406, 5669, 5562) still check each box on fill and HTTP 200 save, while
+URL-based automatic readback covers multi-page routes such as IMM 0008.
 
 When a PR Portal General fill (`fill-to-pre-submit`) fails after saving earlier
 forms, starting a new `task start` after fixing the JSON (`"resume": "auto"`,
@@ -295,8 +311,10 @@ fill ends (at the review hold or at the task's end). The notice that reports it,
 and every later one, carries `page_pdf: {"path", "pages"}`; without it nothing
 was written. Tell the user where the file is. `local_inputs` holds at
 most 512 entries; each value is a string, number, boolean, date
-(`YYYY-MM-DD` or `{year,month,day}`), or an array/object of those up to six
-levels deep.
+(following the field's `compile_schema` format: `YYYY/MM` for month-only boxes,
+`YYYY/MM/DD` or `YYYY-MM-DD` for full-date boxes; ISO strings and
+`{year,month}` / `{year,month,day}` objects are normalized to the declared format),
+or an array/object of those up to six levels deep.
 
 When the input does not match this shape, the start fails before Chrome
 opens. The CLI itself rejects, with a plain message: an unknown top-level
