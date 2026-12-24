@@ -1,3 +1,7 @@
+# What's new in AnyDoc 0.3.31
+
+Updated the assistant's PDF page-reading guidance and marketplace platform listing to accurately reflect macOS, Windows, and Linux x64 support.
+
 # What's new in AnyDoc 0.3.30
 
 Nothing changes in how AnyDoc works for you today. AnyDoc is now ready for subscriptions, which are not switched on. If they are switched on later, document commands will need an AnyForm or AnyCase subscription, and AnyDoc will tell you and point you to https://jackyzhang.app/account/subscriptions. Signing in, health checks and sending feedback will keep working without one.

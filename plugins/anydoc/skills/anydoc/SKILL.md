@@ -92,7 +92,7 @@ always JSON. For every argument of every command, ask the live CLI with
 - `doctor` — local health report, no login. `doctor --repair-install` installs this package as the one current copy (see Updates).
 - `inspect --input <folder>` — mechanical facts for every file under a client folder; `--detail-level summary` is the only level this version supports.
 - `render-page --input <pdf> --page <n> --output <new.png>` — higher-resolution PNG preview of one PDF page; `--max-dimension` sets the longest edge.
-- `extract-existing-text --input <pdf>` — the text layer a PDF already has, never OCR; `--page` picks one page, `--max-chars` caps the output.
+- `extract-existing-text --input <pdf> --page <n>` — the text layer one PDF page already has, never OCR; `--max-chars` caps the output.
 - `plan validate --plan <file> --input <folder>` — check a Plan v4 and name any bad field path.
 - `plan show --plan <file> --input <folder>` — reviewable preview of the plan and its approval hash.
 - `plan approve --plan <file> --receipt <new file> --input <folder>` — record the user's yes as a receipt bound to that exact plan.

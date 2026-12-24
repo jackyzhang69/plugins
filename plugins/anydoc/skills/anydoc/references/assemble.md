@@ -219,7 +219,7 @@ not proof the source is absent. These errors do not authorize dropping a file.
 
 Read the inspection JSON first. For a page with usable native text, use that
 evidence directly. Open/render only unresolved pages (`render-page`, or
-`extract-existing-text` for a full text layer). For every per-person
+`extract-existing-text` for one page's full text layer). For every per-person
 source, record the stable local `person_id` actually supported by the content
 and `subject_evidence=native_text|host_vision_ocr|user_confirmed`. A filename is
 not proof of ownership. Office text produced through the sandboxed converter is

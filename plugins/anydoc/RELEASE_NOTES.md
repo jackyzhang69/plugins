@@ -1,3 +1,7 @@
+# AnyDoc 0.3.31
+
+- Clarified PDF text-extraction page guidance in the skill docs and updated marketplace metadata to reflect full macOS, Windows, and Linux x64 support.
+
 # AnyDoc 0.3.30
 
 - Nothing changes in how AnyDoc works for you today. AnyDoc is now ready for subscriptions, which are not switched on. If they are switched on later, document commands will need an AnyForm or AnyCase subscription, and AnyDoc will tell you and point you to https://jackyzhang.app/account/subscriptions. Help, version, signing in, health checks, updates and sending feedback will keep working without one.
