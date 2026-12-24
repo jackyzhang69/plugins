@@ -6,10 +6,9 @@
 |---|---|---|---|---|---|
 | Express Entry profile (enter or update the pool profile) | IRCC secure account, opened from `canada.ca` | GCKey; save once with `hosted-account set --site ircc-ee-profile --role default` | `ircc-ee-profile` | `fill-to-pre-submit` | Creates or continues the profile; stops before the final Continue |
 | Express Entry application for permanent residence, after an invitation (e-APR) | IRCC secure account, same GCKey sign-in | GCKey | `ircc-apr` | `first-reversible-page` | Opens the application and fills its first page only |
-| PR application outside Express Entry: IMM 0008, 5406, 5669, 5562 | Permanent Residence Portal, `prson-srpel.apps.cic.gc.ca` (representative portal) | The portal's own username and password, not GCKey; `hosted-account set --site ircc-pr-portal --role default` | `ircc-pr-portal` | `fill-to-pre-submit` | Continues an existing application; never creates one |
-| New PR application on the representative's dashboard (General programs and spouse or common-law sponsorship) | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `create-application` | Creates the application and the principal applicant's profile with dependants; stops on the new application's page |
-| PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
-| Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates after explicit confirmation, or continues an existing application |
+| PR application outside Express Entry: IMM 0008, 5406, 5669, 5562 | Permanent Residence Portal, `prson-srpel.apps.cic.gc.ca` (representative portal) | The portal's own username and password, not GCKey; `hosted-account set --site ircc-pr-portal --role default` | `ircc-pr-portal` | `fill-to-pre-submit` | Creates a new application (default when no case number is given) and fills all forms in one Chrome session, or updates the existing application when the case number is given; returns `portal_case_number` on creation |
+| PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
+| Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
 | BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | BC PNP Online username and password (`hosted-account set --site bcpnp-invited-application --role default`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` | Signs in, opens the bound Active Express Entry BC – Skilled Worker application, fills the form tab by tab, saves the Attachments tab, reads back all 7 tabs, and holds for review; never declines the invitation or presses Submit |
 
@@ -152,21 +151,26 @@ presses Submit.
 The application may already hold answers. This task runs in **overwrite mode** on the tabs it saves (never touching locked profile copies, uploaded documents, or the Submit tab): before Chrome opens, preflight reports which optional fields will be emptied and any optional fields the site cannot clear (which keep their existing value). For top-level optional fields, answering `""` or JSON `null` empties the box, resets a clearable select to its empty placeholder, or unticks a checkbox; leaving a top-level optional field out of `local_inputs` leaves it alone. In a list (jobs, studies, family members, work locations), existing rows are reused in place (any omitted optional cell on a row is cleared), missing rows are added, and surplus rows are removed — via the section's Yes/No driver question where the form has one, or via the observed in-form row remove control (client-side only, sending no request until the tab's Save); a rerun on its own saved result removes zero rows. If a driverless list has no observed remove control and the draft still holds more rows than the answers do, the task stops on that tab with `step_failed` without saving that tab and says which list: tell the user to remove the extra rows on the site, or to give the missing rows, and start again.
 
 For a PR application on the IRCC Permanent Residence Portal, use
-`site="ircc-pr-portal"` and `task="fill-to-pre-submit"`. This task continues an
-application that already exists on the representative's PR Portal account; it
-never creates a new application. The portal case number is a required fact in
-`local_inputs`, like any other fact the product's compile schema returns. The
-portal username and password are not facts: store them once with
+`site="ircc-pr-portal"` and `task="fill-to-pre-submit"`. The portal username
+and password are not facts: store them once with
 `hosted-account set --site ircc-pr-portal --role default` and never put them in
-the fact pack. The executor signs in, fills IMM 0008, IMM 5406, IMM 5669 and
-IMM 5562 with Save and continue, and stops before submission. The dependants
-list holds only family members other than the principal applicant. Verified
-with these family shapes: a principal applicant with one accompanying
-common-law partner; and a principal applicant whose spouse does not accompany,
-with an adult and a minor child who do. Before it opens the application, the product checks on
-the dashboard that the row for that case number shows the applicant's family
-and given name; on any mismatch, a missing row, or missing names it stops
-without writing. The applicant's names are therefore required facts.
+the fact pack. When the portal case number (`pr.case_id`) is omitted or empty,
+the executor **creates a new application by default** (program, category,
+sub-category for Family, applicant profile, and dependants), captures the new
+`portal_case_number` as soon as the portal opens the new case address, and
+continues straight through filling IMM 0008, IMM 5406, IMM 5669 and IMM 5562 in
+the **same** Chrome session without closing or re-logging in. The new
+`portal_case_number` is carried on the notice whether the run completes, holds
+for review, fails, or is cancelled so later runs can pass it and update the
+same application instead of creating a duplicate. When `pr.case_id` is explicitly
+provided, the executor opens and updates that existing application (never
+creates a new one) and checks on the dashboard that the row for that case
+number shows the applicant's family and given name; on any mismatch, a missing
+row, or missing names it stops without writing. The dependants list holds only
+family members other than the principal applicant. Verified with these family
+shapes: a principal applicant with one accompanying common-law partner; and a
+principal applicant whose spouse does not accompany, with an adult and a minor
+child who do.
 
 When a PR Portal General fill (`fill-to-pre-submit`) fails after saving earlier
 forms, starting a new `task start` after fixing the JSON (`"resume": "auto"`,
@@ -180,53 +184,36 @@ overwriting with `failure_code: "manual_edit_conflict"`
 `"resume": "fresh"` in `request` (or `resume="fresh"` on MCP `task_start`) only
 when the user explicitly confirms overwriting the portal with the new JSON.
 
-To create that application first, use `task="create-application"` on the same
-site and login. It starts from the dashboard, creates a new application with the
-title, program, category and (for Family) the sub-category, fills the principal
-applicant's profile (language, names, date of birth, mailing address) and saves
-each spouse, partner or dependant entry, then stops on the new application's
-page. A new application cannot be undone by the product, so start it only after
-the user explicitly confirms, and never twice for one client. When the task
-completes, its notice carries `portal_case_number`: the new application's
-number (digits), read from the application just created. Keep it with the
-client's case and give it to `fill-to-pre-submit` as the case number. If a
-create task fails or stops partway (no `portal_case_number`), do not start it
-again: first ask the user to look at the dashboard, because the application
-may already exist. Not supported: the Refugee and
-Other programs, and a residential address different from the mailing address
-(the product stops before opening Chrome).
-
 For a PR card renewal (`task="prc-fill-to-pre-submit"`) or Permanent Resident
 Travel Document (`task="prtd-fill-to-pre-submit"`) on `site="ircc-pr-portal"`,
 the stored portal login is the same one used for PR General
-(`hosted-account set --site ircc-pr-portal --role default`). Set
-`dashboard.action` to `"new_prc"` to create a new application — a PR card or
-travel document application can never be deleted, so use `"new_prc"` only after
-the user explicitly confirms, and never twice for one client; the portal also
-refuses, without any message, a new application for a client email that already
-has one, and the run then fails before anything is saved — or `"view"` to
-continue an existing application, with `prc.case_id` set to the number at the
-end of that application's address in the portal. The client's given and family
-name are required, and the product checks them against the dashboard row before
-it opens an existing application. With `prc.urgent` true the product sets the
-application's Urgent answer to Yes; the date of travel, the reason and the proof
-are saved by the portal only with the urgent document upload, so tell the user
-to enter them with the upload in the application's Urgency Request. A lost,
-stolen or damaged card is not filled: after page 5 the portal requires section 6
-of IMM 5444, which only the client's own solemn declaration can save, so answer
+(`hosted-account set --site ircc-pr-portal --role default`). Do not send
+`dashboard.action`: when `prc.case_id` is omitted or empty, the executor
+**creates a new application by default** and fills it in the same Chrome
+session — note that a PR card or travel document application cannot be deleted
+in the portal, and the portal refuses (without any message) a new application
+for a client email that already has one, failing before anything is saved. As
+soon as the portal opens the new application URL, `portal_case_number` is
+captured and returned on completion, review, failure, or cancellation. Provide
+`prc.case_id` only to update an existing application; the product then checks
+the client's given and family name against the dashboard row before opening it.
+With `prc.urgent` true the product sets the application's Urgent answer to Yes;
+the date of travel, the reason and the proof are saved by the portal only with
+the urgent document upload, so tell the user to enter them with the upload in
+the application's Urgency Request. A lost, stolen or damaged card is not filled:
+after page 5 the portal requires section 6 of IMM 5444, which only the client's
+own solemn declaration can save, so answer
 `prc.prtd_card_issue.needs_details` true only for that situation and the product
 then stops before opening Chrome; tell the user plainly that AnyWeb does not fill
 this case and that section 6 and the declaration are theirs to complete in the
 portal. The details box of IMM 5444 "3. Immigration History" is shown only when
 one of 3.1–3.4 is Yes or a travel document was issued: only then is
 `prc.history.additional_details` needed; otherwise answer it `null`. People the
-client accompanied abroad (5.6) are
-filled. On a travel document, "2.6 Current residential address in Canada" is
-optional on the portal and takes only a Canadian address: when the files hold
-none, answer its facts `null` and the product leaves that block untouched;
-"2.8 Address outside Canada" is required (street number, street name, city and
-country; its postal code is optional). The product does not report the new
-application's number.
+client accompanied abroad (5.6) are filled. On a travel document, "2.6 Current
+residential address in Canada" is optional on the portal and takes only a
+Canadian address: when the files hold none, answer its facts `null` and the
+product leaves that block untouched; "2.8 Address outside Canada" is required
+(street number, street name, city and country; its postal code is optional).
 
 Put every bound fact in `local_inputs` before start. Keys must be the
 schema `fact_ref` values. Do not copy an empty object. If files are missing
@@ -244,7 +231,7 @@ without opening Chrome:
   "request": {
     "request_ref": "a caller-generated stable id",
     "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-pr-portal",
-    "task": "first-reversible-page | fill-to-pre-submit | create-application | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit",
+    "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit",
     "register_submit": false,
     "after_fill": "complete",
     "role": "default",
@@ -358,7 +345,8 @@ to get past it.
 
 Every `failed` result (that one as `program_gap`) says why in `failure_code`, and where in
 `failure_form` when known (`login`, `dashboard`, `case`, or a form such as
-`imm5406`). Tell the human by the code: `case_not_found` (the portal account
+`imm5406`); when a step names the failing or blocking field(s), it may also carry
+`failure_field_ref` and `blocking_field_refs` (opaque `input:` refs matching `compile_schema`). Tell the human by the code: `case_not_found` (the portal account
 has no application with that case number: check the number), `case_mismatch`
 (that case belongs to another applicant: check the number and the name),
 `case_list_unreadable`, `portal_error` (the portal showed its own error: try
