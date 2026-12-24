@@ -196,14 +196,10 @@ result lists `removed`, `leftover` and `pending_cleanup`; a non-empty
 `leftover` means some old path could not be deleted and the command
 exits with an error so a later repair can retry.
 
-## Platform limits
+## Platform support
 
-The account journal location is implemented only on macOS and Windows. On the
-Linux client, commands that need local account or draft state stop with
-"local account authority is unavailable" (for example the account list and
-status commands) or "state directory unavailable" (mail commands such as draft
-read), and `account open` stops with "account state storage is unavailable".
-Say in everyday words that mail features are not available on Linux in this
-release. Only the saved rules and preferences (`mail handling-*`,
-`mail memory-*`) still work there: they are kept with the Portal account and
-need the Portal sign-in on every system.
+Local account, draft, and credential storage work on macOS Apple Silicon,
+Windows x64, and Linux x64. Browser OAuth uses the system browser on all three
+platforms (`open` on macOS, PowerShell/`rundll32` on Windows, `xdg-open` on
+Linux desktop sessions). Saved rules and preferences (`mail handling-*`,
+`mail memory-*`) sync with the Portal account on every system.

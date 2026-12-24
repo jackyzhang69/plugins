@@ -50,9 +50,7 @@ request.
 Use this as a runtime answer harness. The answer is valid only after live
 discovery.
 
-1. Run the commands below. On Linux, `account list` and every command that reads or sends mail fail in
-   this release ([Platform limits](references/open-account.md#platform-limits)):
-   leave out `account list` and tell the user.
+1. Run the commands below.
 
 ```bash
 $ANYMAIL doctor

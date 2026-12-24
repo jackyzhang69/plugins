@@ -81,10 +81,10 @@
         "name": "Jacky Zhang"
       },
       "category": "productivity",
-      "description": "Agent-native email for Gmail and Microsoft mailboxes via the bundled AnyMail CLI. Official OAuth, search/read/attachments, local drafts with exact preview and one-time confirm-send. Free Portal token; content stays on your machine. macOS Apple Silicon and Windows x64.",
+      "description": "Agent-native Gmail and Microsoft mail client. Load the anymail router; ask the live CLI, never invent providers or secrets.",
       "name": "anymail",
       "source": "./plugins/anymail",
-      "version": "0.1.22"
+      "version": "0.1.23"
     },
     {
       "author": {

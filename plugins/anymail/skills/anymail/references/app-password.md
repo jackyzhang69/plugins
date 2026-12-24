@@ -15,9 +15,7 @@ the user this plainly and offer Gmail or Outlook instead
   from the user: not argv, stdin, environment, a prompt or an OS keychain.
   After discovery it looks for the password in a developer-only secret
   source that is compiled out of every shipped build, so it always stops with
-  an error. A published build stops with "credential storage is unavailable"
-  on macOS and Windows; on Linux it stops earlier with "account state storage
-  is unavailable" (see "Platform limits" in [open-account](open-account.md)).
+  an error ("credential storage is unavailable").
   Do not look for another channel and do not invent one. Never ask the human
   for the password or app password, and never write it into a file.
 - `anymail account reauthorize-imap --account ACCOUNT_ID` reads two fresh

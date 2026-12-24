@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anymail",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "capabilities": [
     {
       "goal": "See which AnyMail version is installed.",
@@ -1069,7 +1069,6 @@
     "`from` in a draft must be the account's email address. It is not said whether `account list` or `account status` returns that address for an existing account opened with a custom `--account-id`.",
     "The location of the packaged `bin/<platform>/anymail` bootstrap stub relative to the skill folder is not stated.",
     "For hosts other than Claude Code and Codex, the update steps say to attach the new `plugins/anymail/` tree but not where to get it or where the new binary will be.",
-    "The allowed `--type` values are given for `feedback create`, but there are no length limits for the title or description.",
-    "The router table says to run `account list` for \"what can AnyMail do\" without repeating the Linux exception given in the section above it."
+    "The allowed `--type` values are given for `feedback create`, but there are no length limits for the title or description."
   ]
 }

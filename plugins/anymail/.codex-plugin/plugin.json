@@ -1,6 +1,6 @@
 {
   "name": "anymail",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "min_supported_version": "0.1.0",
   "description": "Agent-native Gmail and Microsoft mail through official OAuth, search, drafts, and one-time confirm-send.",
   "author": {
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "AnyMail",
     "shortDescription": "Read and send Gmail/Outlook mail through the AnyMail CLI.",
-    "longDescription": "Use the bundled AnyMail CLI (anymail router skill) to open Gmail or Microsoft accounts through official browser OAuth, search and read mail, manage local drafts, and confirm send once. Answer from the live CLI. macOS Apple Silicon and Windows x64.",
+    "longDescription": "Use the bundled AnyMail CLI (anymail router skill) to open Gmail or Microsoft accounts through official browser OAuth, search and read mail, manage local drafts, and confirm send once. Answer from the live CLI. macOS Apple Silicon, Windows x64, and Linux x64.",
     "developerName": "Jacky Zhang",
     "category": "Productivity",
     "capabilities": [
