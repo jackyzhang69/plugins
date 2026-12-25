@@ -1,30 +1,30 @@
 {
   "schema_version": 1,
-  "version": "0.2.61",
-  "source_sha": "71c0cb8bf430f454398caf7112fd1778211917dd",
+  "version": "0.2.62",
+  "source_sha": "4b08fabdf8abcaec7753bb82a57203327725b83f",
   "product": "anyweb",
   "binary": {
     "name": "anyweb",
-    "version": "0.2.61",
+    "version": "0.2.62",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anyweb",
         "asset": "anyweb",
-        "sha256": "5daaa5bbc4cc33ce19fa9a22016d8a7a6df04af048860d3b9ec518b59e180de9",
+        "sha256": "6d4a38a7234dc327d77622ce4af124c7c1e8807b3c3b727e00e75367c0a3aec7",
         "size": 4866560,
         "signing": "signed_same_team_hardened_runtime"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anyweb.exe",
         "asset": "anyweb.exe",
-        "sha256": "f96c13c9efbe9486be7360e6e8391c73b2ee4669a4364f9d41fb48d5859ea145",
-        "size": 6729392,
+        "sha256": "c67fd0d583535d1812f44b86fdadc00ac3c07da428cf33188b9fca35d19be941",
+        "size": 6729384,
         "signing": "signed_azure_trusted_signing"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anyweb",
         "asset": "anyweb-linux-x64",
-        "sha256": "3eb7bf27116d30c62b9c1dc8601a171f562a38efb4b0b3e2aa87176d6fc27934",
+        "sha256": "3613cafdf5e935427e05b0fe216379ec7d15b637137f97f1bb6f9492b0cff4c5",
         "size": 6056120,
         "signing": "unsigned"
       }
@@ -39,33 +39,33 @@
       "marketplace": "claimed",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anyweb-v0.2.61",
-      "source_commit": "71c0cb8bf430f454398caf7112fd1778211917dd",
+      "tag": "anyweb-v0.2.62",
+      "source_commit": "4b08fabdf8abcaec7753bb82a57203327725b83f",
       "notarization": "accepted"
     }
   },
   "runtime": {
     "name": "anyweb-runtime",
-    "version": "0.2.61",
+    "version": "0.2.62",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "runtime/darwin-arm64/anyweb-runtime",
         "asset": "anyweb-runtime",
-        "sha256": "4f1a69c9e20e4c5e047ac649d711e073f9cea39d2e708595e533519ac39914ba",
+        "sha256": "9580a4ca594785222ad6e407b0f98af1683246930dc7a2fa9ad04a4cd2b76a91",
         "size": 94503920,
         "signing": "signed_same_team_hardened_runtime"
       },
       "win32-x64": {
         "entrypoint": "runtime/win32-x64/anyweb-runtime.exe",
         "asset": "anyweb-runtime.exe",
-        "sha256": "b8a6476a5c51846b538b470beaf28a3759a4708143b0cce9172cddef6d29c032",
-        "size": 121131184,
+        "sha256": "ba372e2642ff7b7baab86a17c55b7341d82663c29459c1bd7511dcbdad026cc2",
+        "size": 121131176,
         "signing": "signed_azure_trusted_signing"
       },
       "linux-x64": {
         "entrypoint": "runtime/linux-x64/anyweb-runtime",
         "asset": "anyweb-runtime-linux-x64",
-        "sha256": "3fdf498d45245aedda72bf81479ce4808dc7b595247e8d621f6bad156d29f8cc",
+        "sha256": "5b3bbcf86afa53f9976a05b63694c006139328c2ee756b45b630822924991c7b",
         "size": 114968752,
         "signing": "unsigned"
       }
@@ -81,19 +81,19 @@
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anyweb",
       "asset": "anyweb",
-      "sha256": "5daaa5bbc4cc33ce19fa9a22016d8a7a6df04af048860d3b9ec518b59e180de9",
+      "sha256": "6d4a38a7234dc327d77622ce4af124c7c1e8807b3c3b727e00e75367c0a3aec7",
       "size": 4866560
     },
     "win32-x64": {
       "path": "bin/win32-x64/anyweb.exe",
       "asset": "anyweb.exe",
-      "sha256": "f96c13c9efbe9486be7360e6e8391c73b2ee4669a4364f9d41fb48d5859ea145",
-      "size": 6729392
+      "sha256": "c67fd0d583535d1812f44b86fdadc00ac3c07da428cf33188b9fca35d19be941",
+      "size": 6729384
     },
     "linux-x64": {
       "path": "bin/linux-x64/anyweb",
       "asset": "anyweb-linux-x64",
-      "sha256": "3eb7bf27116d30c62b9c1dc8601a171f562a38efb4b0b3e2aa87176d6fc27934",
+      "sha256": "3613cafdf5e935427e05b0fe216379ec7d15b637137f97f1bb6f9492b0cff4c5",
       "size": 6056120
     }
   },

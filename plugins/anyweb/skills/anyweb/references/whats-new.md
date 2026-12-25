@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.62
+
+Creating a new Permanent Residence Portal application no longer asks for a dependant type for non-accompanying children, matching the live IRCC portal.
+
 # AnyWeb — what changed in 0.2.61
 
 Nothing changes in how AnyWeb works for you today, and nothing is charged. AnyWeb is now ready for charging, which is not switched on. If it is switched on later, filling a website will need an AnyForm or AnyCase subscription. With one you will see no change; without one, AnyWeb will say so plainly and give you the link to subscribe.

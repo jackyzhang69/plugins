@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anyweb",
-  "version": "0.2.61",
+  "version": "0.2.62",
   "capabilities": [
     {
       "goal": "Check that AnyWeb is set up correctly on this computer, or repair the install so this package is the only copy.",
