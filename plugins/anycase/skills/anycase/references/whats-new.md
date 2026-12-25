@@ -1,6 +1,10 @@
+# What's new in 1.4.4
+
+Nothing changes in how AnyCase works for you today, and subscriptions are still not switched on. If they are switched on later, an account without an AnyCase subscription will have 20 free lookups each month instead of none. When those are used up, AnyCase will tell you when they renew and point you to https://jackyzhang.app/account/subscriptions. Calculations, document lists, local case files and sending feedback will keep working without a subscription.
+
 # What's new in 1.4.3
 
-Nothing changes in how AnyCase works for you today. AnyCase is now ready for subscriptions, which are not switched on. If they are switched on later, research, calculations and document lists will need an AnyCase subscription, and AnyCase will tell you and point you to https://jackyzhang.app/account/subscriptions. Local case files, signing in, health checks, updates and sending feedback will keep working without one.
+Nothing changes in how AnyCase works for you today. AnyCase is now ready for subscriptions, which are not switched on. If they are switched on later, research, calculations and document lists will need an AnyCase subscription, and AnyCase will tell you and point you to https://jackyzhang.app/account/subscriptions. Local case files, signing in, health checks, updates and sending feedback will keep working without one. (Superseded: since 1.4.4 calculations and document lists would not need a subscription, and research has 20 free lookups each month.)
 
 # What's new in 1.4.2
 

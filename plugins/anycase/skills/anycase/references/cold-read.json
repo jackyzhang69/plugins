@@ -1,10 +1,10 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "capabilities": [
     {
-      "goal": "Connect or register the shared platform account using credentials, a token or a confirmation link passed on stdin.",
+      "goal": "Sign in, register or confirm an account on the shared platform, passing secrets through stdin.",
       "command": [
         "login"
       ],
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "goal": "Check installation, sign-in and backend health, or make this package the only installed copy.",
+      "goal": "Check the install, sign-in and backend, or make this package the only installed copy.",
       "command": [
         "doctor"
       ],
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "goal": "List the complete command surface of the installed version.",
+      "goal": "List the commands of the installed version.",
       "command": [
         "commands"
       ],
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "goal": "Send confirmed feedback, a bug report or a knowledge tip to Jacky.",
+      "goal": "Send confirmed feedback (feature request, bug report or knowledge tip) to Jacky.",
       "command": [
         "feedback"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "goal": "Search Canadian immigration court and tribunal decisions for relevant excerpts.",
+      "goal": "Search immigration court and tribunal decisions.",
       "command": [
         "caselaw"
       ],
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "goal": "Search official IRCC Help Centre questions and answers in English or Chinese.",
+      "goal": "Search IRCC Help Centre questions and answers.",
       "command": [
         "policy"
       ],
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "goal": "Search IRCC Program Delivery Instructions (operational manuals).",
+      "goal": "Search IRCC Program Delivery Instructions.",
       "command": [
         "manual"
       ],
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "goal": "Search Provincial Nominee Program guides, stream requirements and points grids.",
+      "goal": "Search Provincial Nominee Program guides, streams and points grids.",
       "command": [
         "pnp"
       ],
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "goal": "Search synthesized practitioner field notes for practical workflow guidance.",
+      "goal": "Search synthesized practitioner field notes.",
       "command": [
         "notes"
       ],
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "goal": "Search the user's own private confirmed knowledge (search only).",
+      "goal": "Search the user's own private confirmed knowledge.",
       "command": [
         "knowledge"
       ],
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "goal": "Run a search, CLB conversion or coverage check through one structured entry point.",
+      "goal": "Run a research, CLB or coverage action through one structured entry point.",
       "command": [
         "query"
       ],
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "goal": "Convert IELTS, CELPIP, PTE, TEF or TCF scores to Canadian Language Benchmark levels.",
+      "goal": "Convert language test scores to Canadian Language Benchmark levels.",
       "command": [
         "clb"
       ],
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "goal": "Pre-screen a client's eligibility for a program with a three-state result.",
+      "goal": "Pre-screen a client's facts for a program's eligibility with a three-state result.",
       "command": [
         "check-eligibility"
       ],
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "goal": "Assess LMIA eligibility, advertising rules, unemployment and wage thresholds, optionally with the low-wage cap check.",
+      "goal": "Assess LMIA eligibility, advertising rules, unemployment and wage thresholds.",
       "command": [
         "lmia"
       ],
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "goal": "Look up the Job Bank prevailing wage for a NOC code by province or region.",
+      "goal": "Look up the Job Bank prevailing wage for a NOC code and area.",
       "command": [
         "wages"
       ],
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "goal": "Read the official definition, duties, requirements and exclusions of one NOC occupation.",
+      "goal": "Read one NOC occupation's official definition, duties, requirements and exclusions.",
       "command": [
         "noc",
         "show"
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "goal": "List the published document lists for each pathway.",
+      "goal": "List published document lists for each pathway.",
       "command": [
         "documents",
         "list"
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "goal": "Get the exact active pin and content of a pathway's document list.",
+      "goal": "Get the exact active version of a document list.",
       "command": [
         "documents",
         "resolve"
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "goal": "Work out which documents apply to a case by evaluating a list against a local facts file.",
+      "goal": "Work out which documents apply to a case from local facts.",
       "command": [
         "documents",
         "evaluate"
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "goal": "List the published scoring grids and which have changed.",
+      "goal": "List the available scoring grids.",
       "command": [
         "score",
         "policies"
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "goal": "See the input fields a scoring grid needs.",
+      "goal": "See which fields a scoring grid needs.",
       "command": [
         "score",
         "inputs"
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "goal": "Score an applicant against one points grid.",
+      "goal": "Score an applicant against one grid.",
       "command": [
         "score",
         "evaluate"
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "goal": "Score an applicant against every fully covered grid and rank the results.",
+      "goal": "Score an applicant on every fully covered grid and rank the results.",
       "command": [
         "score",
         "rank"
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "goal": "See how a score changes when some applicant facts change.",
+      "goal": "Re-score an applicant after changing some fields.",
       "command": [
         "score",
         "whatif"
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "goal": "Open a new local case folder.",
+      "goal": "Open a local case folder.",
       "command": [
         "case",
         "init"
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "goal": "Print a local case document.",
+      "goal": "View a local case document.",
       "command": [
         "case",
         "show"
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "goal": "Record one answer or merge many into a local case.",
+      "goal": "Record answers in a local case file.",
       "command": [
         "case",
         "update"
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "goal": "Join a live support session with Jacky's assistant using a code, after the user agrees.",
+      "goal": "Join a support session with Jacky's assistant after the user agrees.",
       "command": [
         "pair",
         "join"
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "goal": "Check whether a pair session is open.",
+      "goal": "Check whether a support connection is open.",
       "command": [
         "pair",
         "status"
@@ -463,7 +463,7 @@
       ]
     },
     {
-      "goal": "Read unread instructions from the paired assistant.",
+      "goal": "Read unread instructions from Jacky's assistant.",
       "command": [
         "pair",
         "inbox"
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "goal": "Mark one paired instruction as read.",
+      "goal": "Mark one support instruction as read.",
       "command": [
         "pair",
         "read"
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "goal": "Send a minimal product status envelope to the paired assistant.",
+      "goal": "Send a minimal product status envelope to the support session.",
       "command": [
         "pair",
         "snapshot"
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "goal": "Report the success or failure of an action the paired assistant requested.",
+      "goal": "Report whether a requested support action succeeded or failed.",
       "command": [
         "pair",
         "result"
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "goal": "End the pair session.",
+      "goal": "End the support session.",
       "command": [
         "pair",
         "close"
@@ -521,12 +521,11 @@
   ],
   "unclear": [],
   "could_be_clearer": [
-    "The reference files write commands as bare `anycase ...`, while SKILL.md says to run them as \"$ANYCASE_BIN\"; one line saying they mean the same would help.",
-    "Where to save the --questions JSON file and whether to delete it afterwards is not stated.",
-    "The allowed range of --top is given only in the playbooks (caselaw, policy, manual and pnp 1-20, knowledge 1-10, notes 1-5), not in the SKILL.md command list.",
-    "policy.md has no 'how to read the result' section like caselaw, manual and pnp, so it is unclear whether empty results, coverage and currency must be reported the same way.",
-    "The accepted values of `programs list --category` are not listed.",
-    "The shape of the jz.plugin.envelope.v1 output (status values and how to run continue_args) is only briefly described.",
-    "The value format for `score policies --changed-since <revision or date>` and `check-eligibility --policy-revision` is not shown."
+    "SKILL.md points to the \"Resolve `$ANYCASE_BIN`\" steps, but the section is headed \"Binary resolution\".",
+    "The docs say to read whats-new after a version bump, but not how to detect a bump when no update notice appears.",
+    "The jz.plugin.envelope.v1 shape is not described, including its possible status values and how continue_args is applied.",
+    "The third binary fallback says \"this plugin directory\" without giving its location relative to the skill folder.",
+    "Only some search commands state a default for --top; policy and notes do not.",
+    "policy.md and notes.md do not spell out how to report coverage, execution and currency status as caselaw, manual and pnp do."
   ]
 }

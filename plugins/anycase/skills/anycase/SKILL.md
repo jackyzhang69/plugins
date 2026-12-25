@@ -110,7 +110,7 @@ This list is the complete command surface of this version; `"$ANYCASE_BIN" comma
 A lookup is one case law, Help Centre, manual, provincial or practitioner-note search (also through `query`), including one that finds nothing.
 
 - **Subscriptions not switched on (today):** an account has 5 lookups in total, not per day; an account with an AnyForm subscription has 20 a day (UTC) instead. No other command is counted.
-- **Once switched on:** every command that needs sign-in for AnyCase research, calculations, lists or `knowledge` needs a subscription; AnyCase subscribers get 20 of these lookups a day (UTC). `case`, `documents evaluate --local-payload`, sign-in, `doctor`, updates, `feedback` and `pair` keep working without one. An AnyForm subscription does not cover AnyCase then.
+- **Once switched on:** an account without an AnyCase subscription has 20 of these lookups free each calendar month (UTC); AnyCase subscribers get 20 a day (UTC). No other command is counted or needs a subscription. When the free lookups are used up, AnyCase says when they renew and links to the subscription page. An AnyForm subscription does not cover AnyCase then.
 
 Account and install:
 - `login [--token-stdin] [--credentials-stdin] [--register] [--confirm-stdin]`: connect the shared platform account from stdin (token, email and password credentials, new-account registration, or email confirmation link/code — never pass secrets as arguments); see [connect](references/connect.md).
@@ -118,9 +118,9 @@ Account and install:
 - `whoami`: show masked sign-in status.
 - `doctor [--repair-install]`: check install, sign-in and backend; with `--repair-install` it instead makes the package this binary runs from the only installed copy (see Updates).
 - `commands`: print this command list as JSON.
-- `feedback [--type <feature-request|bug-report|knowledge-tip>] --title "<text>" --description "<text>" --user-confirmed`: send Tell Jacky feedback; `--user-confirmed` is refused unless the user confirmed the draft, so always pass it only after they did; `--type` defaults to `feature-request`; see [tell-jacky](references/tell-jacky.md).
+- `feedback [--type <feature-request|bug-report|knowledge-tip>] --title "<text>" --description "<text>" --user-confirmed`: send Tell Jacky feedback; the command is refused without `--user-confirmed`, and you pass that flag only after the user confirmed the draft; `--type` defaults to `feature-request`; see [tell-jacky](references/tell-jacky.md).
 
-Research, one search per question ([questions](references/questions.md) first). On every `caselaw`, `policy`, `manual`, `pnp`, `notes` and `knowledge` search pass `--questions <file>`, and omit it only if you cannot write the file; `query` and `coverage` take no `--questions`, so prefer the named commands and use `query` only when the host needs a single entry point (its hits are not checked against the question). `[--top <n>]` is optional everywhere, and `[--mode <keyword|semantic|hybrid>]` defaults to `hybrid`:
+Research, one search per question ([questions](references/questions.md) first). On every `caselaw`, `policy`, `manual`, `pnp`, `notes` and `knowledge` search pass `--questions <file>`, and omit it only if you cannot write the file; `query` and `coverage` take no `--questions`, so prefer the named commands and use `query` only when the host needs a single entry point (its hits are not checked against the question). Where a command lists them, `[--top <n>]` is optional and `[--mode <keyword|semantic|hybrid>]` defaults to `hybrid`:
 - `caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <date>] [--until <date>] [--mode <mode>] [--top <n>] [--questions <file>]`: court decisions with legal ratio excerpts.
 - `policy "<query>" [--lang <en|zh>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Help Centre Q&As; `--lang` defaults to `en`.
 - `manual "<query>" [--policy-code <code>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Program Delivery Instructions; add `--policy-code` only when the user gave one.
@@ -182,7 +182,7 @@ Local case files ([case](references/case.md)):
 - `case update --case-dir <dir> [--set <key> <value>] [--intent <file>]`: record one answer with `--set`, or merge many from a file with `--intent`; give one of the two, not both.
 
 Pair session ([pair-session](references/pair-session.md)):
-- `pair join --code <code> --user-confirmed`: join Jacky's assistant; refused unless the user agreed, so pass `--user-confirmed` only after they did.
+- `pair join --code <code> --user-confirmed`: join Jacky's assistant; the command is refused without `--user-confirmed`, and you pass that flag only after the user agreed.
 - `pair status`: whether a connection is open.
 - `pair inbox`: unread instructions from the assistant.
 - `pair read --message-id <id>`: mark one instruction read.

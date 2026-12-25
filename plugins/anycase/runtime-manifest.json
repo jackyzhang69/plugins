@@ -1,6 +1,6 @@
 {
   "product": "anycase",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anycase",
     "linux": "${HOME}/.jackyzhang.app/anycase",
@@ -9,25 +9,25 @@
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "anycase-v1.4.3"
+    "tag": "anycase-v1.4.4"
   },
   "platforms": {
     "darwin-arm64": {
       "entrypoint": "bin/darwin-arm64/anycase",
       "asset": "anycase-darwin-arm64",
-      "sha256": "8347f4ac2e196eb5326f45cd71c3892d824769eacdefe4f62e8545c53cb00b1c",
+      "sha256": "171320f263e5077c1739d5f681429a12d9b7b500e0b463d9bc8b535f415df30d",
       "size": 4685680
     },
     "win32-x64": {
       "entrypoint": "bin/win32-x64/anycase.exe",
       "asset": "anycase-win32-x64.exe",
-      "sha256": "28fe227d0026a7a00ae3216d2fff7609c932f65f1747fc1bb9751872484080e0",
-      "size": 5902512
+      "sha256": "234c07bb66e2021bd412d6888d5c50fc6b85731f3159accb2e1e6e6f65e3e0dd",
+      "size": 5902504
     },
     "linux-x64": {
       "entrypoint": "bin/linux-x64/anycase",
       "asset": "anycase-linux-x64",
-      "sha256": "4423cb7d8e20a76ba2b8b139906e736d438e4b9b0851b8b441959acb67a9c483",
+      "sha256": "fdd7a6d9ed3dfee6bb9ca5199aa9bc1830eb76d16a1dbab07f947c182a115579",
       "size": 6154264
     }
   },
@@ -35,6 +35,6 @@
     "schema": "jz.plugin.bootstrap.v1",
     "stubs": {}
   },
-  "release_tag": "anycase-v1.4.3",
-  "source_sha": "7a61b8403bfff4101ec3bbdf86e93778cb52b216"
+  "release_tag": "anycase-v1.4.4",
+  "source_sha": "fb50ed8729aae764617d42694cb90778f701afd1"
 }
