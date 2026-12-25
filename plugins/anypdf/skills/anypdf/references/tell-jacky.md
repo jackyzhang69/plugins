@@ -31,6 +31,11 @@ $ANYPDF feedback submit --report /absolute/report.json --idempotency-key <stable
 $ANYPDF feedback status --report-id <id>
 ```
 
+`report.json` is one JSON object with `title`, `description` (both required) and
+`type`: `feature-request` for a missing form or an idea, `bug-report` for a fault
+or to have a wrongly sent PDF deleted, `knowledge-tip` for a tip. When known, add
+`form_id`, `error_code`, `phase` and `reproduction_steps`.
+
 Never put tokens, PDF bytes, filled field values, or customer identity in the report.
 
 ## New-form ask (text only)

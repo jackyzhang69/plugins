@@ -2,10 +2,8 @@
 
 Use the packaged native `anypdf` client. First use `references/connect.md`, which
 repairs from the just-installed package binary into
-`~/.jackyzhang.app/plugins/anypdf/current`. Then every command below is
-`$ANYPDF`, which is
-`~/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf`
-(Windows: `anypdf.exe` under `win32-x64`). Do not call whichever `anypdf`
+`~/.jackyzhang.app/plugins/anypdf/current` and resolves `$ANYPDF`. Every command
+below uses that `$ANYPDF`. Do not call whichever `anypdf`
 is first on PATH. Never ask the user to place a credential in an argument or echo it.
 Product requests use only the in-memory short-lived exact-audience JWT; the
 native client has no environment credential override.
@@ -30,8 +28,9 @@ tools unless the user asks for technical detail. Never show credentials.
    $ANYPDF forms catalog
    ```
 
-   Do not guess a form or version. `forms resolve` is the only supported discovery
-   path; never invent a ranking or silently choose among candidates.
+   Do not guess a form or version. `forms resolve` is the only way to match a
+   request to a form; `forms catalog` only lists what is available. Never invent a
+   ranking or silently choose among candidates.
 
 2. When the user's source materials are Office (docx/xlsx/pptx) or PDF, run
    `$ANYPDF read --input <absolute-path>` first (default `--mode content`) and
@@ -46,6 +45,9 @@ tools unless the user asks for technical detail. Never show credentials.
    $ANYPDF forms schema --form-id IMM5257 --version <version>
    $ANYPDF validate --form-id IMM5257 --version <version> --input /absolute/data.json
    ```
+
+   `--version` may be left out here and in every `complete` and `fill` command
+   that takes it; the current published version is then used.
 
    Context and extraction rules:
 
@@ -128,13 +130,18 @@ tools unless the user asks for technical detail. Never show credentials.
    - Surface every validate `infos[]` item to the user (path and message); never
      invent data to clear one.
 
-4. Submit exactly one idempotent job. Keep the same key when retrying a request:
+4. Run `$ANYPDF fill readiness` with the same input first and act on its answer
+   (see [Recovery before escalation](#recovery-before-escalation)). Then submit
+   exactly one idempotent job. Keep the same key when retrying a request:
 
    ```bash
    $ANYPDF fill submit --form-id IMM5257 --version <version> \
      --schema-version <schema_version> --input /absolute/data.json \
      --idempotency-key <stable-key>
    ```
+
+   Accounts that pay per form add `--accept-charge-cents <price_cents>` after
+   the person agreed; see [Paying per form](#paying-per-form).
 
    The result is the interactive filled PDF. AnyPDF makes no static or
    flattened viewing copy; open the PDF in Adobe Acrobat or Adobe Reader.
@@ -192,12 +199,38 @@ tools unless the user asks for technical detail. Never show credentials.
    AnyPDF does not offer one. A signed IMM5476 download is already the
    static copy AnyPDF made; do not rasterize it.
 
+## Paying per form
+
+Some accounts pay for each form. For them, and only for them, `forms catalog`,
+`forms resolve`, `forms schema` and `fill readiness` carry a `price` (cents,
+before tax). When there is no `price`, say nothing about money.
+
+- Before filling, run `fill readiness` with the real answers for each form. It
+  creates no job and costs nothing. `free: true` means this fill is free until
+  `free_until`; otherwise the fill costs `price_cents`.
+- Tell the person each form's price, the total, that tax is extra, and that a
+  form is charged only when its PDF is produced. Wait for them to agree. One
+  agreement may cover a list of forms named with their total.
+- Only after they agree, add `--accept-charge-cents <price_cents>` to
+  `fill submit` for each agreed form. Never add it on your own, and never for a
+  form or price they did not agree to. If the price differs, ask again.
+- Free without charge: a failed fill, identical data, and the same form for the
+  same client within 30 days (a form that names no client: within 7 days).
+- A refusal (`payment_required`, `insufficient_balance`,
+  `subscription_required`, `province_required`, `wallet_frozen`,
+  `wallet_unavailable`) fills and charges nothing. Tell the person what the
+  message says in plain words and give them the link it returned. Do not call
+  it an account permission problem and do not retry until they have acted.
+- The result's `charge` says what happened: `held` (charged when the PDF is
+  produced), `charged`, `released` (no PDF, no charge) or `free`.
+
 ## Complete missing answers
 
 Run `$ANYPDF complete start --form-id <id> --version <version> --input /absolute/data.json`
 when answers are missing:
 
-- `status: complete` → go straight to `fill submit` with `data_file`.
+- `status: complete` → nothing is left to ask: use `data_file` as the input for
+  `fill readiness`, then `fill submit`.
 - `status: blocked` → correct the listed input issues; show only `issues[].message`.
 - `status: needs_input` → tell the human which fields are missing
   (`fields[].label` and `fields[].group` for the part of the form), then use
@@ -211,12 +244,12 @@ when answers are missing:
   `$ANYPDF complete apply --session-id <id> --values /absolute/values.json`.
   Link shape: run `$ANYPDF complete result --session-id <id> --wait 540` and
   repeat while `status` is `pending`; `expired` → run `complete start` again.
-- On `complete`, submit `data_file` with `fill submit` unchanged. Never edit
+- On `complete`, use `data_file` unchanged for `fill readiness`, then `fill submit`. Never edit
   `data_file`, never type values for the human, never put values in command
   arguments.
 - `skipped_required_fields` in a complete result are required answers the human
-  chose to leave for the PDF. Do not ask for them again; proceed to `fill submit`
-  and keep its existing blank-field confirmation step unchanged.
+  chose to leave for the PDF. Do not ask for them again; proceed to `fill readiness`,
+  then `fill submit`, and keep its existing blank-field confirmation step unchanged.
 - `manual_fields` stay for the human to complete on the PDF.
 - Any blanks left in `manual_fields`, `skipped_required_fields` or optional fields
   still go through the
@@ -276,9 +309,9 @@ registered fill. Keep stdout JSON intact and report typed stderr errors.
 ## Continuing after a needs-agent response
 
 When an ordinary command returns `jz.plugin.envelope.v1` with
-`status=needs_agent`, complete its requested agent step and pipe that exact JSON
-object to `anypdf resume --envelope-stdin`. Never reconstruct the original
-arguments: the client resumes its sealed private request, including after a
+`status=needs_agent`, complete its requested agent step, then run its
+`continue_args`: `$ANYPDF resume --envelope-stdin`, with that exact JSON object
+piped in. Never reconstruct the original arguments: the client resumes its sealed private request, including after a
 login and from a different working directory.
 
 ## Recovery before escalation

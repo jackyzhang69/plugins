@@ -64,9 +64,10 @@ $ANYPDF forms catalog --json
      recognition or support-request input only. It is not immediately
      fillable, and the answer must not promise that it will become fillable
      right away.
-   - **Sign a completed form** (`signatures`): sign a succeeded fill for
-     supported signature-enabled forms with supplied signature images and export
-     a signed scanned PDF after the user approves the preview.
+   - **Sign a completed form** (`signatures`): only the form named in the
+     signing row of the table below can be signed. Add supplied signature images
+     to its succeeded fill and export a signed scanned PDF after the user
+     approves the preview.
    - **Tell Jacky** (`feedback`): send confirmed product feedback, a feature
      request, a bug report, or a text-only request to add a missing form (no
      PDF bytes).
@@ -98,7 +99,7 @@ $ANYPDF forms catalog --json
 | Fill a registered PDF | [fill](references/fill.md): resolve form, gather facts, submit fill job | Facts for fields; confirm before irreversible steps |
 | Sign a filled IMM5476 / export a signed scanned PDF | [fill](references/fill.md#sign-a-completed-imm5476): use the user's succeeded fill and supplied signature images | Explicit signer/image/date review and approval before signing |
 | Ask to add a missing form (text only / Tell Jacky) | [tell-jacky](references/tell-jacky.md): confirmed product feedback; no PDF bytes | Confirm the exact draft before send |
-| Direct form request (official blank PDF present) | [intake](references/intake.md): one PDF upload | Confirm the exact blank PDF is the issuing-authority official form |
+| Direct form request (official blank PDF present) | [intake](references/intake.md): one PDF upload | The official blank PDF itself, if they have not given it yet; no further confirmation |
 | Feature / bug / tip for Jacky | [tell-jacky](references/tell-jacky.md) | Confirm the exact draft before send |
 
 ### New-form ask routing (two valid user paths)
@@ -137,7 +138,7 @@ Ask the live client for every argument of every command: `"$ANYPDF" commands --j
 - `forms schema --form-id <id>` shows what a form asks for, with its schema version and guidance.
 - `validate --form-id <id> --input <answers.json>` checks answers before anything is filled; add `--resolve-choice <field>` for choice fields.
 - `complete start --form-id <id> --input <answers.json>` returns a short form for the missing answers.
-- `complete apply --session-id <id> --values <values.json>` hands back what was typed in chat.
+- `complete apply --session-id <id> --values <values.json>` hands back the answers the form shown in the conversation sent.
 - `complete result --session-id <id> --wait <seconds>` collects what was sent from the browser page.
 - `fill readiness --form-id <id> --input <answers.json>` checks whether answers can be filled now without creating a job.
 - `fill submit --form-id <id> --input <answers.json> --idempotency-key <key>` asks for the interactive filled PDF; `--allow-incomplete` fills with confirmed blanks.
@@ -158,6 +159,13 @@ Ask the live client for every argument of every command: `"$ANYPDF" commands --j
 - `feedback status --report-id <id>` checks on a note that was sent.
 - `resume --envelope-stdin` continues the saved request behind a `needs_agent` response piped on stdin.
 - `commands` prints this command surface as JSON.
+
+## Money
+
+When results carry a `price`, tell the person the price of each form and the
+total before filling, and submit with `--accept-charge-cents` only after they
+agree. Follow [fill](references/fill.md#paying-per-form). When there is no
+`price`, do not mention money.
 
 ## Live CLI discovery (fail-closed)
 
@@ -183,4 +191,4 @@ suggesting [tell-jacky](references/tell-jacky.md). Never send feedback automatic
 
 ## Updates
 
-`anypdf` may print one stderr line with schema `jz.plugin.update_notice.v1`. It never blocks a command. Finish what the user asked first, then tell them once, in plain words, that a newer version is available and ask whether to update now. On yes: refresh this plugin through the host (Claude Code: `claude plugin marketplace update jacky-plugins`, then `claude plugin update anypdf@jacky-plugins`; Codex: `codex plugin marketplace upgrade jacky-plugins`, then `codex plugin add anypdf@jacky-plugins`; other hosts: attach the new `plugins/anypdf/` tree). Then run `doctor --repair-install` with the binary from the **new** package, not the folder this session started from (Claude Code: `~/.claude/plugins/cache/jacky-plugins/anypdf/<latest>/bin/<platform>/anypdf`; Codex: `~/.codex/plugins/cache/jacky-plugins/anypdf/<latest>/bin/<platform>/anypdf`; `<latest>` is the notice's `latest` value or the highest version folder present; `<platform>` is `darwin-arm64`, `linux-x64` or `win32-x64`). Read `references/whats-new.md` from that folder and tell the user in one or two sentences what changed and that the host loads it fully after a restart. For the rest of this session use that folder for every command and reference; the old version folder is gone. On no: do not ask again in this session.
+`anypdf` may print one stderr line with schema `jz.plugin.update_notice.v1`. It never blocks a command. Finish what the user asked first, then tell them once, in plain words, that a newer version is available and ask whether to update now. On yes: refresh this plugin through the host (Claude Code: `claude plugin marketplace update jacky-plugins`, then `claude plugin update anypdf@jacky-plugins`; Codex: `codex plugin marketplace upgrade jacky-plugins`, then `codex plugin add anypdf@jacky-plugins`; other hosts: attach the new `plugins/anypdf/` tree). Then run `doctor --repair-install` with the binary from the **new** package, not the folder this session started from (Claude Code: `~/.claude/plugins/cache/jacky-plugins/anypdf/<latest>/bin/<platform>/anypdf`; Codex: `~/.codex/plugins/cache/jacky-plugins/anypdf/<latest>/bin/<platform>/anypdf`; `<latest>` is the notice's `latest` value or the highest version folder present; `<platform>` is `darwin-arm64`, `linux-x64` or `win32-x64`). Read `references/whats-new.md` from that folder and tell the user in one or two sentences what changed and that the host loads it fully after a restart. For the rest of this session read references from that folder; commands keep using `$ANYPDF`, which the repair has pointed at the new version. The old version folder is gone. On no: do not ask again in this session.

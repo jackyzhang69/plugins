@@ -1,10 +1,14 @@
+# AnyPDF — what changed in 0.7.46
+
+Nothing changes in how AnyPDF works for you today, and nothing is charged. AnyPDF is now ready for charging, which is not switched on. If it is switched on later, an account with an AnyForm or AnyCase subscription will keep filling forms without paying for each one. An account without a subscription will be able to pay for one form at a time from its wallet. Your assistant will then show the price and ask you first, and a form will be charged only when its PDF is produced.
+
 # AnyPDF — what changed in 0.7.45
 
 On Meta Muse, your sign-in now stays after Muse restarts, and a restart no longer uses up another device.
 
 # AnyPDF — what changed in 0.7.44
 
-Checking fill readiness with a wrong input shape now tells you both supported formats (`{ "answers": { ... } }` or direct fields) and names where `schema_version` belongs.
+Checking whether a form is ready to fill, without saying which schema version the answers were written for, now explains how to add it.
 
 # AnyPDF — what changed in 0.7.43
 

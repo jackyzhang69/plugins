@@ -22,7 +22,7 @@ full `plugins/anypdf/` tree (Cherry Studio, Cursor, and other Agent Skills
 hosts included). Marketplace install commands are optional convenience.
 
 **Preferred:** the package root is the directory that contains
-`runtime-manifest.json` two parents above this file
+`runtime-manifest.json`, three folders above `references/`
 (`…/plugins/anypdf/skills/anypdf/references/connect.md` → package root
 `…/plugins/anypdf`).
 

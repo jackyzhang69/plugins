@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anypdf command reference
 
-Generated from `anypdf commands --json` (version `0.7.45`). Every public command is listed.
+Generated from `anypdf commands --json` (version `0.7.46`). Every public command is listed.
 
 ## Global options
 
@@ -146,6 +146,7 @@ The job produces the interactive filled PDF. To fill with some answers intention
 | `--data-hash` | option | no |  | Data hash from `validate`; used with `--allow-incomplete`. |
 | `--intentionally-missing` | option | no |  | Field path the user chose to leave blank; may be repeated. |
 | `--confirmation-handle` | option | no |  | Confirmation handle returned for the blank fields; used with `--allow-incomplete`. |
+| `--accept-charge-cents` | option | no |  | The price before tax in cents that the person agreed to; only for accounts that pay per form. |
 
 ## `anypdf fill readiness`
 
