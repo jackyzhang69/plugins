@@ -46,10 +46,12 @@ session after install, read [references/get-started.md](references/get-started.m
 before your first user-visible reply. After a version update, read
 [references/whats-new.md](references/whats-new.md) and resume the prior intent
 without asking the human to repeat it. Never ask the human to run doctor as
-homework. Run the intended ordinary command first; when stdout is
-`jz.plugin.envelope.v1`, follow its exact `status` and `continue_args` until
-the product reports `ready`, then resume the sealed request. If `status` is
-`blocked`, say the `say_to_user` sentence. Do not paste JSON into chat.
+homework. Run the intended ordinary command first. When stdout is
+`jz.plugin.envelope.v1`, act on its `status`: `needs_agent` → do the step its
+`instruction` names; `needs_human` → say the `say_to_user` sentence and wait;
+then run the command in `continue_args` again with the same stdin. `blocked` →
+say the `say_to_user` sentence and stop, unless [local tasks](references/tasks.md)
+gives a next step for its `support_code`. Do not paste JSON into chat.
 
 Ask for the applicant's information files first. Start the task to receive
 its `needs`, then compile `local_inputs` using their `fact_ref` values and
@@ -113,7 +115,7 @@ connected, run [connect](references/connect.md) first.
 | apply for or renew a PR card on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prc-fill-to-pre-submit"`; uses the same saved portal login; creates a new application and fills it in one Chrome session by default (no `prc.case_id`), returning `portal_case_number` (also on review/failure/cancel); updates an existing application only when `prc.case_id` is provided; urgent sets Yes only (date, reason and proof go with the user's upload); a lost, stolen or damaged card is not filled | Client's given and family name; `prc.case_id` only when updating an existing application |
 | apply for a Permanent Resident Travel Document on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prtd-fill-to-pre-submit"`; uses the same saved portal login; creates a new application and fills it in one Chrome session by default (no `prc.case_id`), returning `portal_case_number` (also on review/failure/cancel); updates an existing application only when `prc.case_id` is provided; urgent sets Yes only (date, reason and proof go with the user's upload); a lost, stolen or damaged card is not filled | Client's given and family name; `prc.case_id` only when updating an existing application |
 | save my website login / forget my website login / answer this saved security question | [saved login](references/hosted-continuity.md) | Confirm before storing or replacing a saved login; security answers only when the product requests them |
-| check my AnyWeb repair / is the website repair ready | [repair](references/repair.md): `repair claims --json`; translate queue status | Facts to reproduce a blocked repair when the product asks |
+| check my AnyWeb repair / is the website repair ready | [repair](references/repair.md): `repair claims --json`; translate queue status | Whether to send Tell Jacky a description when a repair could not be reproduced |
 | connect or log in to AnyWeb / save my Portal token | [connect](references/connect.md): pipe Portal token (`--token-stdin`), email+password (`--credentials-stdin` / `--register`), or confirmation (`--confirm-stdin`) via stdin | Token file path, email+password, or one-time paste (never argv) |
 | Tell Jacky about AnyWeb / report an AnyWeb bug / request an AnyWeb feature | [Tell Jacky](references/tell-jacky.md) | Confirm the exact draft before send |
 | connect with Jacky / pair session / join code from Jacky | [pair-session](references/pair-session.md) | Confirm once that Jacky's assistant may look at this machine's AnyWeb fill, repair, or saved-login status |
@@ -155,10 +157,10 @@ Ask the live client for every argument of every command: `"$ANYWEB_BIN" commands
 - `feedback read --update-id <id>` marks one reply or update as read.
 - `pair join --code <code> --user-confirmed` joins a pair session with Jacky's assistant.
 - `pair status` shows whether a connection is open.
-- `pair snapshot --envelope-json <path>` sends the current product status.
+- `pair snapshot --envelope-json <path>` sends the current product status (`-` reads stdin).
 - `pair inbox` shows unread instructions from Jacky's assistant.
 - `pair read --message-id <id>` marks one instruction read after it was shown.
-- `pair result --ok` sends the outcome of a requested action; add `--error <reason>` when it failed.
+- `pair result --ok` reports that a requested action succeeded; `pair result --error <reason>`, without `--ok`, reports that it failed.
 - `pair close` ends the connection.
 - `mcp serve` runs the MCP stdio server for the host's step-status, resume and saved-login cache loop.
 - `commands` prints this command surface as JSON.
@@ -171,11 +173,20 @@ Ask the live CLI, never from memory of an older release:
 "$ANYWEB_BIN" commands --json
 ```
 
-The host loop for step status, resume, and saved-login cache is MCP:
-`codex mcp add anyweb -- anyweb mcp serve`. Use `step_status`,
-`task_resume`, and `credential_cache_*`. Do not shell `task status` /
-`task resume` as a Codex hang-restart or CLI-as-fallback path. Tool
-results never include passwords, passcodes, or security answers.
+AnyWeb does not register its MCP server by itself. Register a stdio server
+whose command is the resolved `$ANYWEB_BIN` and whose arguments are `mcp serve`
+(Codex: `codex mcp add anyweb -- "$ANYWEB_BIN" mcp serve`; Claude Code:
+`claude mcp add anyweb -- "$ANYWEB_BIN" mcp serve`), then reload the host; if you
+cannot, ask the human to restart it and go on with the same `task_ref`. Its
+tools are `task_start`, `task_status` (the full task notice), `step_status` (the
+current wait only), `task_resume`, `credential_cache_status`,
+`credential_cache_set`, and `credential_cache_forget`. Use them to start, check
+and resume a task; if they are only missing, register the server. CLI `task
+result` and `task cancel` are always right, and so is CLI `task start` for an
+option `task_start` does not take. CLI `task status` / `task resume` are only
+for a host that cannot run an MCP server at all. Never work around a hanging or
+failing MCP call by shelling the CLI. Tool results never include passwords,
+passcodes, or security answers.
 
 Resolve `$ANYWEB_BIN` in this order (never trusting ambient `PATH` first):
 
@@ -192,9 +203,12 @@ SHA-bound signed runtime declared by the current package; never substitute a
 URL, path, or binary from chat.
 
 Runtime data stays in `~/.jackyzhang.app/anyweb/`; the shared Portal identity
-stays in `~/.jackyzhang.app/token/user.json`. Website work stays in visible
-Chrome on this computer. A saved login is only for reuse on this computer and
-never exposes the stored password or answer in chat. Never expose repair refs
+stays in `~/.jackyzhang.app/token/user.json`. Website work stays in Chrome on
+this computer, visible unless the user asks for a hidden run. A login saved
+with `hosted-account set` is stored encrypted on this computer and as a sealed
+copy with the AnyWeb account service; one given to a running fill stays on this
+computer only ([saved login](references/hosted-continuity.md)). Passwords and
+answers are never shown in chat. Never expose repair refs
 as website content, and never treat `repair_available` as permission to submit,
 sign, pay, upload, send, withdraw, delete, or make a final declaration.
 

@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.61
+
+Nothing changes in how AnyWeb works for you today, and nothing is charged. AnyWeb is now ready for charging, which is not switched on. If it is switched on later, filling a website will need an AnyForm or AnyCase subscription. With one you will see no change; without one, AnyWeb will say so plainly and give you the link to subscribe.
+
 # AnyWeb — what changed in 0.2.60
 
 Permanent Residence Portal date boxes now carry their captured year-month and full-date formats directly in the published schema, and standard ISO dates or date objects are normalized automatically before filling (while missing days on full-date boxes are caught before opening Chrome). Clicking buttons in narrow or tiled headed Chrome windows now centers the target first and recovers safely when a non-modal layout layer intercepts pointer events, while still refusing to click through real dialogs or CAPTCHA challenges. Creating a new Permanent Residence Portal application now catches a missing Child dependant type before opening Chrome, and field labels and task guidance clearly note city and country destinations, adult Schedule A entries, PDF export paths, and read-back boundaries for single-page multi-step forms.

@@ -9,7 +9,7 @@ When a task result lists places the website program does not cover, use
 that result message as the description draft; it already leaves the
 applicant's answers out.
 
-Only after approval run `anyweb feedback create --type <type> --title <title>
+Only after approval run `"$ANYWEB_BIN" feedback create --type <type> --title <title>
 --description <description> --user-confirmed --json`. Never infer confirmation.
 Use `feedback list`, `feedback status --id <id>`, `feedback inbox`, and
 `feedback read --update-id <id>` for the same AnyWeb inbox. Explain results in

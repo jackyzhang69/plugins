@@ -5,7 +5,7 @@
 | Application | Portal and address | Sign-in | `site` | `task` | What it does |
 |---|---|---|---|---|---|
 | Express Entry profile (enter or update the pool profile) | IRCC secure account, opened from `canada.ca` | GCKey; save once with `hosted-account set --site ircc-ee-profile --role default` | `ircc-ee-profile` | `fill-to-pre-submit` | Creates or continues the profile; stops before the final Continue |
-| Express Entry application for permanent residence, after an invitation (e-APR) | IRCC secure account, same GCKey sign-in | GCKey | `ircc-apr` | `first-reversible-page` | Opens the application and fills its first page only |
+| Express Entry application for permanent residence, after an invitation (e-APR) | IRCC secure account, same GCKey sign-in | GCKey; saved logins are per site, so save it under `--site ircc-apr` too | `ircc-apr` | `first-reversible-page` | Opens the application and fills its first page only |
 | PR application outside Express Entry: IMM 0008, 5406, 5669, 5562 | Permanent Residence Portal, `prson-srpel.apps.cic.gc.ca` (representative portal) | The portal's own username and password, not GCKey; `hosted-account set --site ircc-pr-portal --role default` | `ircc-pr-portal` | `fill-to-pre-submit` | Creates a new application (default when no case number is given) and fills all forms in one Chrome session, or updates the existing application when the case number is given; returns `portal_case_number` on creation |
 | PR card, new or renewal | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prc-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
@@ -16,9 +16,33 @@ A request for a “PR application” is ambiguous: ask whether it is an Express 
 
 Use this playbook only for a task listed by the live `commands --json` surface
 and supported by the product service. Website browsing, login, and filling
-stay on this computer in a visible, separate Chrome profile. AnyWeb never
+stay on this computer in a separate Chrome profile, visible unless
+`show_browser` is `false`. AnyWeb never
 takes over the user's normal Chrome. Chrome opens only after the product has
 the facts it can check without a page.
+
+## Paying per application
+
+Charging is not switched on today: nothing is charged. If it is switched on, an
+account with an AnyForm or AnyCase subscription sees no change; an account
+without one is told a subscription is needed (`subscription_required`). Paying
+singly for one application on the Permanent Residence Portal (PR application, PR
+card, travel document) is built but not on sale: it applies only when a reply
+carries `payment_required` with a price.
+
+In that case `task start` is `blocked` with `support_code` `payment_required`
+and nothing was filled or charged. Tell the person the price from `say_to_user` and the
+links in `extra`. Only after they agree, start again with the same request plus
+`"accept_charge_cents": <extra.price_cents>` in `request` (MCP `task_start`:
+`accept_charge_cents`). Never add it before they agree. The money is held, and
+charged only when the fill reaches the review page with its saved values checked;
+a failure or cancellation costs nothing, and the same application again within
+30 days is free. Keep sending the agreed value on reruns of that application.
+Task replies carry `charge` (`held`, `charged`, `released` or `free`).
+
+For `insufficient_balance`, `province_required`, `wallet_frozen`,
+`wallet_unavailable` or `subscription_required`, say `say_to_user` and give the
+link in `extra` when there is one.
 
 ## Compile first, then run
 
@@ -51,9 +75,14 @@ security questions, clicks, and filling are executor work.
    rows to report. Do not invent answers or copy placeholder keys.
    A label marked `(spouse form)` asks about the spouse or partner; an unmarked
    label asks about the principal applicant.
-3. Start again with the cumulative `local_inputs` object and a new
-   `request_ref` whenever that pack changes. Reuse a `request_ref` only when
-   retrying the exact same request. The product preflights without opening Chrome.
+3. If that first task is still waiting, cancel it (`task cancel --task-ref
+   <ref>`): it was only for getting `needs`, and Chrome never opened. Then start
+   once more with the whole compiled `local_inputs` object and a new
+   `request_ref`. This second task is the real run: while it waits
+   (`human_required`), send corrections and missing facts to it by resuming it;
+   start another task only after it ended. Reuse a `request_ref` only when retrying the exact same
+   request; MCP `task_start` makes its own. The product preflights without
+   opening Chrome.
    Treat preflight outcomes in product language: wrong/incomplete pack → fix pack
    or ask once for missing facts; business end state → explain and stop (not a
    successful fill); graph insufficient → stop this fill (repair is a separate
@@ -106,9 +135,9 @@ security questions, clicks, and filling are executor work.
      file needed for `null`).
 6. For a task that needs website sign-in, the executor uses the Portal identity in
    `~/.jackyzhang.app/token/user.json` to look up the saved website login
-   and security answers for this user. If a login is missing, ask for a
-   local file and save it; if the human already pasted the secret in chat,
-   warn once and continue. Email or authenticator codes pause in this
+   and security answers for this user. If no login is saved, follow
+   [login missing during a fill](hosted-continuity.md#login-missing-during-a-fill).
+   Email codes pause in this
    conversation; the executor types them. If that code does not take, stay on
    the same Chrome page: the executor clicks Resend once and asks for the new
    email code. Never start a second login, never kill Chrome, and never begin
@@ -117,17 +146,16 @@ security questions, clicks, and filling are executor work.
    stored only after the website accepts them. The human does not touch the
    browser except for Authenticator or CAPTCHA. After start, poll and resume
    through MCP (`step_status` / `task_resume`). If `runtime_active` is true,
-   Chrome stays with the local runtime until resume, timeout, or cancel. Do
-   not shell `task status` / `task resume` as a hang-restart host loop.
+   Chrome stays with the local runtime until resume, timeout, or cancel.
    Login, passcode, and security questions are a fixed module the
    product attaches in front of the fill; do not invent a second login
    flow.
 
-Start the fill with `task start --request-stdin --json`. If stdout is a
-`jz.plugin.envelope.v1` `needs_agent` for runtime or connect, follow
-`continue_args` until `ready`, then resume the same start. If it is
+Start the fill with MCP `task_start` or `task start --request-stdin --json`. If the reply is a
+`jz.plugin.envelope.v1` `needs_agent` for runtime or connect, do that step
+yourself, then send the same start again. If it is
 `needs_human` asking to install Google Chrome, tell the human that one
-sentence, then resume the same start after they confirm Chrome is installed.
+sentence, then send the same start again after they confirm Chrome is installed.
 If Chrome cannot start because no graphical display is available
 (`display_unavailable`), tell the user to run inside an active desktop session
 (with `DISPLAY` or `WAYLAND_DISPLAY` set) and retry.
@@ -176,10 +204,9 @@ the task reports that cleanup failed.
 For a BC PNP Express Entry BC – Skilled Worker application after an invitation
 to apply, use `site="bcpnp-invited-application"` and
 `task="eebc-sw-fill-to-pre-submit"`. Store the BC PNP Online username and
-password once with `hosted-account set --site bcpnp-invited-application --role default`
-(or let the host supply them via `credential_custody="host_supplied_only"`). The
-executor signs in at `/user/sign-in`, verifies the bound Active case on the
-dashboard (by optional `case_number` when the account lists more than one),
+password once with `hosted-account set --site bcpnp-invited-application --role default`.
+The executor signs in at `/user/sign-in`, verifies
+the bound Active case on the dashboard (see [case numbers](#case-numbers)),
 asserts the `EXPRESS ENTRY BC - SKILLED WORKER` stream heading and Tab 1 locked
 applicant identity before writing anything, fills and saves Tabs 1–7, reloads
 and reads back all 7 tabs, and holds Tab 7 (`Attachments`) open for the user to
@@ -190,9 +217,10 @@ The application may already hold answers. This task runs in **overwrite mode** o
 
 For a PR application on the IRCC Permanent Residence Portal, use
 `site="ircc-pr-portal"` and `task="fill-to-pre-submit"`. The portal username
-and password are not facts: store them once with
-`hosted-account set --site ircc-pr-portal --role default` and never put them in
-the fact pack. When the portal case number (`pr.case_id`) is omitted or empty,
+and password never go into `local_inputs`: save them once, before the fill, with
+`hosted-account set --site ircc-pr-portal --role default`. If none is saved, the
+running fill asks for them
+([login missing during a fill](hosted-continuity.md#login-missing-during-a-fill)). When the portal case number (`pr.case_id`) is omitted or empty,
 the executor **creates a new application by default** (program, category,
 sub-category for Family, applicant profile, and dependants), captures the new
 `portal_case_number` as soon as the portal opens the new case address, and
@@ -234,8 +262,8 @@ when the user explicitly confirms overwriting the portal with the new JSON.
 For a PR card renewal (`task="prc-fill-to-pre-submit"`) or Permanent Resident
 Travel Document (`task="prtd-fill-to-pre-submit"`) on `site="ircc-pr-portal"`,
 the stored portal login is the same one used for PR General
-(`hosted-account set --site ircc-pr-portal --role default`). Do not send
-`dashboard.action`: when `prc.case_id` is omitted or empty, the executor
+(`hosted-account set --site ircc-pr-portal --role default`). When
+`prc.case_id` is omitted or empty, the executor
 **creates a new application by default** and fills it in the same Chrome
 session — note that a PR card or travel document application cannot be deleted
 in the portal, and the portal refuses (without any message) a new application
@@ -244,6 +272,10 @@ soon as the portal opens the new application URL, `portal_case_number` is
 captured and returned on completion, review, failure, or cancellation. Provide
 `prc.case_id` only to update an existing application; the product then checks
 the client's given and family name against the dashboard row before opening it.
+The field names from here on stand for these `compile_schema` labels:
+`prc.urgent` is `Application Prc Urgent`, `prc.prtd_card_issue.needs_details` is
+`Application Prc Prtd Card Issue Needs Details`, and
+`prc.history.additional_details` is `Application Prc History Additional Details`.
 With `prc.urgent` true the product sets the application's Urgent answer to Yes;
 the date of travel, the reason and the proof are saved by the portal only with
 the urgent document upload, so tell the user to enter them with the upload in
@@ -263,15 +295,31 @@ product leaves that block untouched; "2.8 Address outside Canada" is required
 (street number, street name, city and country; its postal code is optional).
 
 Put every bound fact in `local_inputs` before start. Keys must be the
-schema `fact_ref` values. Do not copy an empty object. If files are missing
-or the first compile still has gaps, start anyway only after collecting the
-files you have; the product reports the remaining `needs` without opening Chrome. Empty
-`local_inputs` is only for a file-less probe.
+schema `fact_ref` values. If the first compile still has gaps, start anyway only
+after collecting the files you have; the product reports the remaining `needs`
+without opening Chrome. The first start, made to get `needs` and
+`compile_schema`, may carry an empty `local_inputs`.
+
+## Case numbers
+
+A case number is a fact in `local_inputs`, not a `request` field. Its key is the
+`fact_ref` of the `compile_schema` field with this `label`:
+
+- `pr.case_id` (PR application): `Jump to application`
+- `prc.case_id` (PR card, travel document): `Application Prc Case Id`
+- BC PNP invited application, only when the account lists more than one Active
+  application: `Optional BC PNP Online case number ...`. If neither
+  `compile_schema` nor `needs` lists it and the task stops with `case_mismatch`
+  for that reason, offer [Tell Jacky](tell-jacky.md).
+
+For an existing PR Portal application, add the number before the pack is
+otherwise complete: without it a new application is created.
 
 ## Expected `task start` input shape and rejection details
 
-The stdin JSON accepts exactly these fields; anything else is rejected
-without opening Chrome:
+The CLI stdin JSON accepts exactly these `request` fields, plus
+`accept_charge_cents` ([paying](#paying-per-application)); anything else is
+rejected without opening Chrome:
 
 ```json
 {
@@ -279,8 +327,7 @@ without opening Chrome:
     "request_ref": "a caller-generated stable id",
     "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-pr-portal",
     "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit",
-    "register_submit": false,
-    "after_fill": "complete",
+    "after_fill": "review",
     "role": "default",
     "resume": "auto",
     "show_browser": true,
@@ -293,8 +340,10 @@ without opening Chrome:
 ```
 
 `site` and `task` are accepted only in the pairs of the table at the top.
-`register_submit` (boolean, default false) and `after_fill`
-(`complete`, `review`, or `submit`) are optional. `role` (optional, default
+`after_fill` (optional) is `complete` or `review`; omitted, a `pre-submit` or
+`pre-register` fill is held for review and `first-reversible-page` completes. AnyWeb cannot submit: never send
+`after_fill: "submit"` or `register_submit: true`, which can only make the task
+fail (BC PNP registration before Chrome opens, others after filling). `role` (optional, default
 `default`) names which saved login to sign in with: the same `--role` the login
 was saved under with `hosted-account set`. `resume` (optional, `"auto"` or
 `"fresh"`, default `"auto"`) controls checkpoint resume on PR Portal General
@@ -315,6 +364,11 @@ most 512 entries; each value is a string, number, boolean, date
 `YYYY/MM/DD` or `YYYY-MM-DD` for full-date boxes; ISO strings and
 `{year,month}` / `{year,month,day}` objects are normalized to the declared format),
 or an array/object of those up to six levels deep.
+
+MCP `task_start` takes only `site`, `task`, `role`, `resume`,
+`accept_charge_cents`, and `local_inputs_ref`, the path of a JSON file you write
+holding the `local_inputs` object (`{}` when none yet). It holds pre-submit fills
+for review. For `show_browser`, `page_pdf`, or `after_fill`, use the CLI.
 
 When the input does not match this shape, the start fails before Chrome
 opens. The CLI itself rejects, with a plain message: an unknown top-level
@@ -371,8 +425,8 @@ When `status` is `human_required` and `needs` has one or more items with
    list: check that index in every parent row's copy of the list. If
    `member_ref` names the nested list instead, `row_index` identifies the
    parent row.
-4. Send every collected `fact_ref` through MCP `task_resume` as
-   `fact_ref → secret_ref` file paths. Do not paste secrets into the tool
+4. Send every collected `fact_ref` through MCP `task_resume`
+   ([resume values](#resume-values)). Do not paste secrets into the tool
    call or chat. When a `need` carries both `row_index` and `member_ref`,
    do **not** send `member_ref` as a top-level key and do **not** send a
    partial single-field array: resend the owning collection's `fact_ref` as
@@ -407,6 +461,19 @@ task with `"resume": "fresh"` to overwrite the portal), `answers_refused`, `prog
 `wait_expired` (start again), `executor_error`. For `case_not_found`,
 `case_mismatch` and `login_*` nothing was filled in that task. Never retry a `login_rejected` or
 `login_locked` task with the same login.
+
+## Resume values
+
+In MCP `task_resume`, `inputs` maps each `fact_ref` to `null` (decline an
+optional fact) or to a `secret_ref`: the path of a file holding that one value,
+never the value itself. The file holds the plain text, or JSON: put a value made
+only of digits (such as a code) in quotes, and write a list as an array of row
+objects. For facts you compiled from the applicant files, and for a value the
+human typed in chat, write your own temporary file and delete it after the call.
+A secret the human keeps in their own file (holding just that value, in quotes if
+it is only digits) is passed by its path, unread.
+
+## Data handling and the rest of the loop
 
 Do not put field values, passwords, answers, tokens, cookies, or page text in
 argv, environment variables, logs, feedback, or chat summaries. Use redirected
@@ -443,16 +510,13 @@ restart the wait.
 `{year,month,day}`, and repeating data as arrays of row objects. Do not flatten
 nested lists or interview one field at a time.
 
-The supported host loop is MCP (`task_status` / `step_status` /
-`task_resume` / `credential_cache_*`). The one-liner is
-`codex mcp add anyweb -- anyweb mcp serve`. Tool results never include
+MCP setup, its tools, and when the CLI is right are in
+[SKILL.md](../SKILL.md#live-cli-discovery-fail-closed). Tool results never include
 passwords, passcodes, or security answers. If a security-question `need`
 shows `hints.last_answer_incorrect`, ask for a different answer; if
 `cache_outcome=invalidated`, do not reuse the previous saved answer. A
 passcode need may include `hints.resent` but the spoken prompt stays the
-same first-time sentence. Skill→CLI `task status` / `task resume`
-hang-restart is not a supported host path. Do not document or use CLI as
-a fallback when MCP is missing — install MCP instead.
+same first-time sentence.
 
 For an explicit same-page email-code resend, call MCP `task_resume` with the current `task_ref`, `action="request_passcode_resend"`, and `expected_passcode_epoch` set to the notice's `hints.passcode_epoch`, without `inputs`; duplicate or stale epochs are rejected before any click.
 
