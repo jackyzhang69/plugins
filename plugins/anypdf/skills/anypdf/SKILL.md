@@ -6,7 +6,7 @@ description: >-
   PDF), sign IMM5476 with supplied signature images and export a scanned PDF,
   connect / login --token-stdin. Answer from the live CLI, never from
   memory of an older release or a frozen form list. One discovery file;
-  playbooks in references/. Ask `anypdf commands --json`.
+  playbooks in references/. Ask `~/.jackyzhang.app/bin/anypdf commands --json` (never bare `anypdf` on PATH).
 when_to_use: |-
   Load on plugin start. "what can AnyPDF do", "which forms", "fill a registered form",
   "fill a registered PDF", "submit a PDF template", "form request", "add this form",
@@ -14,6 +14,11 @@ when_to_use: |-
 ---
 
 # AnyPDF — what this plugin can do
+
+Resolve the CLI first (never invoke bare `anypdf` on PATH): use
+`${ANYPDF_BIN:-$HOME/.jackyzhang.app/bin/anypdf}`, falling back to
+`$HOME/.jackyzhang.app/plugins/anypdf/current/bin/<platform>/anypdf`
+(repair/setup steps in [references/connect.md](references/connect.md)).
 
 Load this on plugin start, and again when the user asks what AnyPDF can do,
 which forms it fills, or how to use it.

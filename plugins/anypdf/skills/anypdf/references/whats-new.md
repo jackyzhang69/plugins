@@ -1,3 +1,7 @@
+# AnyPDF — what changed in 0.7.47
+
+Filling temporary and permanent residence forms now resolves coded choices and incomplete-form confirmations more cleanly, IMM 1344 has been updated, and when promotional credit pays part or all of a paid form your assistant reports both the promotional credit and your own balance separately.
+
 # AnyPDF — what changed in 0.7.46
 
 Nothing changes in how AnyPDF works for you today, and nothing is charged. AnyPDF is now ready for charging, which is not switched on. If it is switched on later, an account with an AnyForm or AnyCase subscription will keep filling forms without paying for each one. An account without a subscription will be able to pay for one form at a time from its wallet. Your assistant will then show the price and ask you first, and a form will be charged only when its PDF is produced.

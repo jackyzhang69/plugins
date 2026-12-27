@@ -46,6 +46,10 @@ tools unless the user asks for technical detail. Never show credentials.
    $ANYPDF validate --form-id IMM5257 --version <version> --input /absolute/data.json
    ```
 
+   When wrapping the input JSON file, include **only** `schema_version` and
+   `data` (no extra top-level keys like `form_id`, which fails with
+   `input_envelope_invalid`), or pass raw answers with `--schema-version`.
+
    `--version` may be left out here and in every `complete` and `fill` command
    that takes it; the current published version is then used.
 
@@ -90,19 +94,25 @@ tools unless the user asks for technical detail. Never show credentials.
      because it appeared in the response.
    - Extract only facts supported by the user's materials. Align keys exactly
      to the schema. Preserve enum labels and boolean values exactly.
-   - A string choice is never guessed. When a field has `enum`, use one of
-     those exact strings. When it has `x-anypdf-choice.resolve: true`, first
-     supply every declared `depends_on` fact, then request the field through
-     the existing validation command:
+   - A string choice is never guessed. Before drafting answers or running your
+     first full `validate`, scan the returned schema for **every** field that
+     carries `enum` or `x-anypdf-choice.resolve: true` (for example country of
+     issue, province/state, city, or coded dropdown fields whose certified
+     labels may differ from plain names, such as `"CHN (China)"` vs `"China"`).
+     When a field has `enum`, use one of those exact strings. When any needed
+     fields have `x-anypdf-choice.resolve: true`, first supply every declared
+     `depends_on` fact in a partial JSON file, then resolve **all** of them in
+     one batched call before running the first full `validate`:
 
      ```bash
      $ANYPDF validate --form-id IMM5257 --version <version> \
        --input /absolute/partial-data.json \
-       --resolve-choice application.city
+       --resolve-choice field.one --resolve-choice field.two
      ```
 
      Use the returned certified choice values; never infer an internal code,
-     alias, or spelling. For a fill issue that offers allowed values, read only
+     alias, or spelling, and never guess a plain string and wait for `validate`
+     to reject it. For a fill issue that offers allowed values, read only
      `assessment.issues[].allowed_values`; never read raw validation `errors`.
    - Date format follows each field's own `format` and guidance. Never force a
      global date pattern when the field disagrees.
@@ -142,6 +152,11 @@ tools unless the user asks for technical detail. Never show credentials.
 
    Accounts that pay per form add `--accept-charge-cents <price_cents>` after
    the person agreed; see [Paying per form](#paying-per-form).
+
+   When `fill readiness` returns `needs_user_action` (blank-field or other
+   confirmation warnings) and the person explicitly confirms proceeding, add
+   `--allow-incomplete --confirmation-handle <handle>` using the handle returned
+   by `fill readiness` or `validate`.
 
    The result is the interactive filled PDF. AnyPDF makes no static or
    flattened viewing copy; open the PDF in Adobe Acrobat or Adobe Reader.
@@ -223,6 +238,10 @@ before tax). When there is no `price`, say nothing about money.
   it an account permission problem and do not retry until they have acted.
 - The result's `charge` says what happened: `held` (charged when the PDF is
   produced), `charged`, `released` (no PDF, no charge) or `free`.
+- When its `promo_cents` is above 0, report both amounts (before tax):
+  promotional credit pays `promo_cents`, the person's own money `charged_cents`.
+  The wallet page (https://jackyzhang.app/account/wallet) shows the credit and
+  its last day.
 
 ## Complete missing answers
 

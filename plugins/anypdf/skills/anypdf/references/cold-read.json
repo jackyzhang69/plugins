@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anypdf",
-  "version": "0.7.46",
+  "version": "0.7.47",
   "capabilities": [
     {
       "goal": "Sign in, register, or confirm an account by piping a token, credentials or a confirmation code through stdin.",
