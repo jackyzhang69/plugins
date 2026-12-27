@@ -38,7 +38,9 @@ links in `extra`. Only after they agree, start again with the same request plus
 charged only when the fill reaches the review page with its saved values checked;
 a failure or cancellation costs nothing, and the same application again within
 30 days is free. Keep sending the agreed value on reruns of that application.
-Task replies carry `charge` (`held`, `charged`, `released` or `free`).
+Task replies carry `charge` (`held`, `charged`, `released` or `free`). When
+`charge.promo_cents` is above 0, promotional credit paid: report it together with
+`charge.charged_cents`, what the person's own money paid.
 
 For `insufficient_balance`, `province_required`, `wallet_frozen`,
 `wallet_unavailable` or `subscription_required`, say `say_to_user` and give the
@@ -96,6 +98,22 @@ security questions, clicks, and filling are executor work.
      structured fields (`immigration_status`, `canada_entry`), never by guessing
      from a free-text address line. When structured fields and free text
      contradict, ask the user instead of opening a branch.
+   - **Copy `fact_ref` programmatically:** always read `fact_ref` and
+     `member_ref` keys directly from the JSON response (`needs` and
+     `compile_schema.fields`); never retype 64-character `input:...` hashes by
+     hand.
+   - **Read `compile_schema.fields` on every response:** check
+     `compile_schema.fields` whenever it appears (not only on the first call).
+     When a `needs` entry is a `row_collection` / repeated-records field, read
+     all of its column specs under `row_collection.members` (not `fields`),
+     including dates and checkboxes, and fill every applicable member from the
+     files instead of probing with `[{}]`. If a `task resume` unlocks a
+     `row_collection` without returning `compile_schema` inline, fetch
+     `compile_schema` via `task status` / `step_status`.
+   - **Iterative offline compile:** answer absent `optional: true` fields with
+     JSON `null` right away so they do not repeat, and continue the active
+     waiting `task_ref` with `task resume` (or MCP `task_resume`) while
+     gathering subsequent batches.
    - **Optional branches & disabled-button triage:** leave absent optional
      groups `null` or omitted (for example, no fax → `fax.na: null`, not
      `false`). When a portal button stays disabled or validation fails, check
@@ -274,7 +292,7 @@ captured and returned on completion, review, failure, or cancellation. Provide
 the client's given and family name against the dashboard row before opening it.
 The field names from here on stand for these `compile_schema` labels:
 `prc.urgent` is `Application Prc Urgent`, `prc.prtd_card_issue.needs_details` is
-`Application Prc Prtd Card Issue Needs Details`, and
+`Lost, stolen, or damaged PR card (IMM 5444 Section 6 — not supported by AnyWeb); complete Section 6 and the solemn declaration manually in the portal`, and
 `prc.history.additional_details` is `Application Prc History Additional Details`.
 With `prc.urgent` true the product sets the application's Urgent answer to Yes;
 the date of travel, the reason and the proof are saved by the portal only with
@@ -287,8 +305,10 @@ then stops before opening Chrome; tell the user plainly that AnyWeb does not fil
 this case and that section 6 and the declaration are theirs to complete in the
 portal. The details box of IMM 5444 "3. Immigration History" is shown only when
 one of 3.1–3.4 is Yes or a travel document was issued: only then is
-`prc.history.additional_details` needed; otherwise answer it `null`. People the
-client accompanied abroad (5.6) are filled. On a travel document, "2.6 Current
+`prc.history.additional_details` needed; otherwise answer it `null`. In
+`4.1 Address History` and `4.2 Work and Educational History`, `To` is required
+even for ongoing addresses or employment — supply today's date rather than
+`null`. People the client accompanied abroad (5.6) are filled. On a travel document, "2.6 Current
 residential address in Canada" is optional on the portal and takes only a
 Canadian address: when the files hold none, answer its facts `null` and the
 product leaves that block untouched; "2.8 Address outside Canada" is required

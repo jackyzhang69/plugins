@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.63
+
+When billing is active, single-use receipts now report how much promotional credit covered. After a fill finishes, the review window stays open when you navigate to same-origin sub-pages. Express Entry enforces row date constraints and restores the FSW ECA label, while Permanent Residence Portal adds IMM 5406 Section A marital enum options, clarifies phone/email/CSQ/dependant labels, surfaces `max_length` during schema compilation, and fixes several preflight frictions.
+
 # AnyWeb — what changed in 0.2.62
 
 Creating a new Permanent Residence Portal application no longer asks for a dependant type for non-accompanying children, matching the live IRCC portal.
