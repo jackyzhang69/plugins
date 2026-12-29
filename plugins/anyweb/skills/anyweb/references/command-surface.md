@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anyweb command reference
 
-Generated from `anyweb commands --json` (version `0.2.63`). Every public command is listed.
+Generated from `anyweb commands --json` (version `0.2.64`). Every public command is listed.
 
 ## `anyweb doctor`
 
@@ -159,6 +159,14 @@ Mark one reply or update as read after showing it
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `--update-id` | option | no |  | Update id from `feedback inbox`; the command refuses to run without it |
+| `--json` | flag | no |  | Accepted for scripts; output is always JSON |
+
+## `anyweb task catalog`
+
+List the supported website tasks published on the live catalog; changes nothing
+
+| Argument | Kind | Required | Values | Meaning |
+|---|---|---|---|---|
 | `--json` | flag | no |  | Accepted for scripts; output is always JSON |
 
 ## `anyweb task start`

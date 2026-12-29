@@ -3,7 +3,8 @@ name: anyweb
 description: >-
   READ THIS FIRST for AnyWeb. Fill Express Entry profiles or applications in
   the IRCC secure account; PR applications, PR cards, or travel documents on
-  the Permanent Residence Portal; or BC PNP online registration. Use visible
+  the Permanent Residence Portal; in-Canada refugee claims (Part 1) on the IRCC
+  Portal; or BC PNP online registration. Use visible
   Chrome on this computer and stop before submission. Take the user's
   information files first, compile one complete fact pack, then run. Do not
   quiz field by field. Save or forget a website
@@ -18,6 +19,8 @@ when_to_use: |-
   "fill my EE profile up to the final review step",
   "continue my PR application on the PR Portal", "create a new PR application on the portal", "renew my PR card",
   "apply for a PR travel document", "register on BC PNP",
+  "fill my in-Canada refugee claim (Part 1)",
+  "start an in-Canada refugee claim on the IRCC Portal",
   "fill from these applicant files", "here are the information files",
   "continue this supported website draft on my computer",
   "check or resume my AnyWeb task", "check my AnyWeb repair",
@@ -81,6 +84,7 @@ questions, and fills.
 | PR application outside Express Entry (create or continue), PR card, or travel document | Permanent Residence Portal (separate login) | `ircc-pr-portal` | `fill-to-pre-submit`, `prc-fill-to-pre-submit`, or `prtd-fill-to-pre-submit` |
 | BC PNP online registration | BC PNP Online (no sign-in) | `bcpnp-register` | `fill-to-pre-register` |
 | BC PNP application after an invitation (Express Entry BC – Skilled Worker) | BC PNP Online (`hosted-account set --site bcpnp-invited-application`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` |
+| In-Canada refugee claim (Part 1) | IRCC Portal (`hosted-account set --site ircc-portal-refugee`) | `ircc-portal-refugee` | `in-canada-refugee-part1` |
 
 If the user only says “PR application,” ask which of the two IRCC portals
 holds it before starting. See [the full task table](references/tasks.md#which-portal-handles-which-application)
@@ -93,12 +97,13 @@ answered before starting a task.
 
 ## When the user asks "what can you do?"
 
-Do not answer from memory of an older release. The command list below only says
-how to run each command; run the live client and translate `commands --json`
-into product language:
+Do not answer from memory of an older release. `commands --json` shows the
+client commands, and `task catalog --json` lists the website tasks currently
+published on the live service. Run both and translate into product language:
 
 ```bash
 "$ANYWEB_BIN" commands --json
+"$ANYWEB_BIN" task catalog --json
 ```
 
 Lead with the relevant task from the table and that it fills from the user's
@@ -114,6 +119,7 @@ connected, run [connect](references/connect.md) first.
 | start or continue my PR application on the PR Portal / fill IMM 0008, 5406, 5669, 5562 on the portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="fill-to-pre-submit"`; creates a new application and continues through all forms in one Chrome session when no case number is given, returning `portal_case_number` (also on review/failure/cancel); updates an existing application only when the portal case number is provided; portal login saved with `hosted-account set --site ircc-pr-portal`; restarting after a partial save auto-resumes and preserves portal-only edits | Program, category, applicant profile, and dependants when creating (no case number); portal case number when updating an existing application; confirmation before `"resume": "fresh"` if `manual_edit_conflict` reports both JSON and portal edits on the same form |
 | apply for or renew a PR card on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prc-fill-to-pre-submit"`; uses the same saved portal login; creates a new application and fills it in one Chrome session by default (no `prc.case_id`), returning `portal_case_number` (also on review/failure/cancel); updates an existing application only when `prc.case_id` is provided; urgent sets Yes only (date, reason and proof go with the user's upload); a lost, stolen or damaged card is not filled | Client's given and family name; `prc.case_id` only when updating an existing application |
 | apply for a Permanent Resident Travel Document on the PR Portal | [local tasks](references/tasks.md): `site="ircc-pr-portal"`, `task="prtd-fill-to-pre-submit"`; uses the same saved portal login; creates a new application and fills it in one Chrome session by default (no `prc.case_id`), returning `portal_case_number` (also on review/failure/cancel); updates an existing application only when `prc.case_id` is provided; urgent sets Yes only (date, reason and proof go with the user's upload); a lost, stolen or damaged card is not filled | Client's given and family name; `prc.case_id` only when updating an existing application |
+| fill an in-Canada refugee claim (Part 1) on the IRCC Portal | [local tasks](references/tasks.md): `site="ircc-portal-refugee"`, `task="in-canada-refugee-part1"`; uses saved representative portal login (`hosted-account set --site ircc-portal-refugee`); fills single-claimant Part 1 pages (including spouse/family, guardian, additional family and entry assistance, military/police/government history, criminality, and admissibility) through summary, reads back saved values, and stops before upload, attestation, declaration, or submit; existing CBSA refugee claims and group claims are not supported | Claimant's files for Part 1 |
 | save my website login / forget my website login / answer this saved security question | [saved login](references/hosted-continuity.md) | Confirm before storing or replacing a saved login; security answers only when the product requests them |
 | check my AnyWeb repair / is the website repair ready | [repair](references/repair.md): `repair claims --json`; translate queue status | Whether to send Tell Jacky a description when a repair could not be reproduced |
 | connect or log in to AnyWeb / save my Portal token | [connect](references/connect.md): pipe Portal token (`--token-stdin`), email+password (`--credentials-stdin` / `--register`), or confirmation (`--confirm-stdin`) via stdin | Token file path, email+password, or one-time paste (never argv) |
@@ -142,6 +148,7 @@ Ask the live client for every argument of every command: `"$ANYWEB_BIN" commands
 - `hosted-security-answer set --challenge-ref <ref> --answer-stdin` saves a security answer the website just accepted.
 - `hosted-security-answer status --site <site> --role <role>` shows masked counts of saved security answers.
 - `hosted-security-answer forget --site <site> --role <role> --user-confirmed` deletes saved security answers.
+- `task catalog` lists the supported website tasks published on the live catalog; changes nothing.
 - `task start --request-stdin` starts a fill from the request on stdin and returns what is still needed, then runs the preflight and the fill.
 - `task status --task-ref <ref>` shows the state of one task (hosts normally use the MCP step-status tool).
 - `task resume --task-ref <ref> --input-stdin` gives a waiting task the facts it asked for; `--action request_passcode_resend --expected-passcode-epoch <n>` asks for the email code to be resent instead.

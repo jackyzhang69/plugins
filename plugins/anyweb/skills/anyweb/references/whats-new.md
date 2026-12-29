@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.64
+
+Adds support for the IRCC Portal in-Canada Refugee Claim (Part 1) application (`ircc-portal-refugee` / `in-canada-refugee-part1`), including multi-step navigation, modal editors, read-back verification, and stopping at the summary page before submission. Adds dynamic task-catalog discovery from the account service without hardcoding site allowlists in the CLI, and raises the local request and account-service response size limits to 32 MiB so larger task graphs transfer cleanly.
+
 # AnyWeb — what changed in 0.2.63
 
 When billing is active, single-use receipts now report how much promotional credit covered. After a fill finishes, the review window stays open when you navigate to same-origin sub-pages. Express Entry enforces row date constraints and restores the FSW ECA label, while Permanent Residence Portal adds IMM 5406 Section A marital enum options, clarifies phone/email/CSQ/dependant labels, surfaces `max_length` during schema compilation, and fixes several preflight frictions.

@@ -11,6 +11,7 @@
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
 | BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | BC PNP Online username and password (`hosted-account set --site bcpnp-invited-application --role default`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` | Signs in, opens the bound Active Express Entry BC – Skilled Worker application, fills the form tab by tab, saves the Attachments tab, reads back all 7 tabs, and holds for review; never declines the invitation or presses Submit |
+| In-Canada refugee claim (Part 1) | IRCC Portal, `portal-portail.apps.cic.gc.ca` | IRCC Portal representative account username and password (`hosted-account set --site ircc-portal-refugee --role default`) | `ircc-portal-refugee` | `in-canada-refugee-part1` | Signs in, opens the refugee claim flow, fills single-claimant Part 1 pages (including aliases, past addresses, separate mailing address, national ID, other PR status, travel docs, marital/spouse addresses across Canada/US/Mexico, previous relationships, deceased family rows, guardian, additional family and entry assistance, sea/land/air routing, visa refusals, military/police/government history, criminality, admissibility, Canada/US visas, and Canadian visa assistance) through the summary page, reads back saved values, and holds for review; never uploads documents, completes attestations or declarations, or submits; existing CBSA refugee claims and group claims are not supported |
 
 A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
 
@@ -219,6 +220,15 @@ or close the page after checking it. Do not click Register.
 Leaving the page does not mean it was submitted. If the browser cannot close,
 the task reports that cleanup failed.
 
+For an in-Canada refugee claim (Part 1 backbone) on the IRCC Portal, use
+`site="ircc-portal-refugee"` and `task="in-canada-refugee-part1"`. Save the
+representative portal username and password once with
+`hosted-account set --site ircc-portal-refugee --role default`. The executor
+signs in through the IRCC Portal hub, opens the refugee claim flow, fills the
+observed single-adult Part 1 pages through the summary page, and holds for
+review. It stops before document upload, attestation, declaration, or
+submission.
+
 For a BC PNP Express Entry BC – Skilled Worker application after an invitation
 to apply, use `site="bcpnp-invited-application"` and
 `task="eebc-sw-fill-to-pre-submit"`. Store the BC PNP Online username and
@@ -345,8 +355,8 @@ rejected without opening Chrome:
 {
   "request": {
     "request_ref": "a caller-generated stable id",
-    "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-pr-portal",
-    "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit",
+    "site": "ircc-apr | ircc-ee-profile | bcpnp-register | bcpnp-invited-application | ircc-portal-refugee | ircc-pr-portal",
+    "task": "first-reversible-page | fill-to-pre-submit | prc-fill-to-pre-submit | prtd-fill-to-pre-submit | fill-to-pre-register | eebc-sw-fill-to-pre-submit | in-canada-refugee-part1",
     "after_fill": "review",
     "role": "default",
     "resume": "auto",
