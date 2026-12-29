@@ -211,6 +211,21 @@ boundary:
 }
 ```
 
+For an In-Canada refugee claim (Part 1) on the IRCC Portal:
+
+```json
+{
+  "request": {
+    "request_ref": "a caller-generated stable id",
+    "site": "ircc-portal-refugee",
+    "task": "in-canada-refugee-part1"
+  },
+  "local_inputs": {
+    "input:<64-hex from the live requirements response>": "value taken from the applicant files"
+  }
+}
+```
+
 For BC PNP public registration, use `site="bcpnp-register"` and
 `task="fill-to-pre-register"`. No website sign-in is needed. The runtime fills
 and checks the supported form fields but does not enter a user ID, password,

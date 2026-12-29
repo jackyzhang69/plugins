@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.65
+
+Keeps `compile_schema` intact on follow-up `row_collection` rounds by sanitizing internal field labels before projecting public schemas, enables saved website logins for `ircc-portal-refugee`, and adds a `task start` request example for the In-Canada Refugee Claim (Part 1) task.
+
 # AnyWeb — what changed in 0.2.64
 
 Adds support for the IRCC Portal in-Canada Refugee Claim (Part 1) application (`ircc-portal-refugee` / `in-canada-refugee-part1`), including multi-step navigation, modal editors, read-back verification, and stopping at the summary page before submission. Adds dynamic task-catalog discovery from the account service without hardcoding site allowlists in the CLI, and raises the local request and account-service response size limits to 32 MiB so larger task graphs transfer cleanly.
