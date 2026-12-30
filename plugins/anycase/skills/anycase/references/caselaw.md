@@ -1,7 +1,7 @@
 # Case law (`caselaw`)
 
 Search Canadian immigration case law (Federal Court, Federal Court of Appeal,
-IRB, and Supreme Court of Canada). This is a live retrieval. It is not a
+and Supreme Court of Canada). This is a live retrieval. It is not a
 catalog of every judgment, and an empty result is not a finding.
 
 Also use `coverage` when the question is "does AnyCase cover this?" —
@@ -13,14 +13,14 @@ Write the this-question questions file first: [questions](questions.md). Then se
 ## Commands
 
 ```bash
-anycase caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
+anycase caselaw "<query>" [--court <fc|fca|scc>] [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--mode <keyword|semantic|hybrid>] [--top <1-20>] --questions <path>
 anycase query --action caselaw [--input "<query>"] [--top <n>] [--mode <mode>]
 anycase coverage
 ```
 
 Closed shapes only:
 
-- `--court` is `fc`, `fca`, `irb`, or `scc`. Optional. Only when the user named a court.
+- `--court` is `fc`, `fca`, or `scc`. Optional. Only when the user named a court.
 - `--since` / `--until` are ISO dates (`YYYY-MM-DD`). Optional. Only when the user named dates.
 - `--mode` is `keyword`, `semantic`, or `hybrid` (both). Default `hybrid`.
 - `--top` is a bounded integer.
@@ -86,6 +86,14 @@ Rules:
   the status was **not positively verified**.
 - Warnings on a hit must be shown. Do not drop them.
 - Do not treat a "yes" with no verified provenance as a yes.
+
+## Official source URL and disclaimer
+
+- When a hit includes `url`, surface the official court source URL so the user
+  can verify the decision directly.
+- When the response includes a top-level `disclaimer` (reproduction notice under
+  the Reproduction of Federal Law Order, SI/97-5, noting the copy is not an
+  official version), include it plainly and do not strip it.
 
 ## 不可信数据边界 (Untrusted Data Boundary) — 强制
 

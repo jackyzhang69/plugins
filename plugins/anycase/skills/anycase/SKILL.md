@@ -2,7 +2,7 @@
 name: anycase
 description: >-
   READ THIS FIRST for AnyCase. Canadian immigration intelligence: case law
-  (FC, FCA, SCC, IRB), IRCC Program Delivery Instructions, Provincial Nominee Programs
+  (FC, FCA, SCC), IRCC Program Delivery Instructions, Provincial Nominee Programs
   (PNP, BCPNP, NSNP), LMIA, Help Centre Q&As, practitioner field notes, private confirmed knowledge,
   CLB conversion (IELTS, CELPIP, PTE, TEF, TCF). Connect / login,
   tell Jacky, connect with Jacky / pair session / join code from Jacky.
@@ -53,7 +53,7 @@ Do not answer from memory of an older release or a hardcoded 3-item summary, and
 When signed in and the user asks about current corpora or supported streams, also run `<anycase_binary> coverage` and `<anycase_binary> programs list --json` so scope answers reflect live data.
 
 Present **all** discovered capabilities ordered by practical importance (never omit capabilities or reduce AnyCase to search + CLB):
-1. **Legal, policy & PNP research** — Federal Court / FCA / SCC / IRB case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
+1. **Legal, policy & PNP research** — Federal Court / FCA / SCC case law, IRCC Help Centre Q&As, IRCC Program Delivery Instructions (PDI), Provincial Nominee Program (PNP) guides & points grids, and live corpus coverage.
 2. **Program eligibility, scoring & document lists** — immigration program catalog, deterministic three-state eligibility pre-screen, points/policy-grid scoring (evaluate, rank, what-if, diff), official pathway document-list resolution & local evaluation, NOC 2021 code finding, and Job Bank wages.
 3. **Local case files** — case folders holding a program, a template name and the user's answers.
 4. **Practitioner notes & private confirmed knowledge** — synthesized practitioner field notes and the user's own private confirmed knowledge.
@@ -121,7 +121,7 @@ Account and install:
 - `feedback [--type <feature-request|bug-report|knowledge-tip>] --title "<text>" --description "<text>" --user-confirmed`: send Tell Jacky feedback; the command is refused without `--user-confirmed`, and you pass that flag only after the user confirmed the draft; `--type` defaults to `feature-request`; see [tell-jacky](references/tell-jacky.md).
 
 Research, one search per question ([questions](references/questions.md) first). On every `caselaw`, `policy`, `manual`, `pnp`, `notes` and `knowledge` search pass `--questions <file>`, and omit it only if you cannot write the file; `query` and `coverage` take no `--questions`, so prefer the named commands and use `query` only when the host needs a single entry point (its hits are not checked against the question). Where a command lists them, `[--top <n>]` is optional and `[--mode <keyword|semantic|hybrid>]` defaults to `hybrid`:
-- `caselaw "<query>" [--court <fc|fca|irb|scc>] [--since <date>] [--until <date>] [--mode <mode>] [--top <n>] [--questions <file>]`: court decisions with legal ratio excerpts.
+- `caselaw "<query>" [--court <fc|fca|scc>] [--since <date>] [--until <date>] [--mode <mode>] [--top <n>] [--questions <file>]`: court decisions with legal ratio excerpts, official source URLs when available, and the SI/97-5 non-official disclaimer when returned.
 - `policy "<query>" [--lang <en|zh>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Help Centre Q&As; `--lang` defaults to `en`.
 - `manual "<query>" [--policy-code <code>] [--mode <mode>] [--top <n>] [--questions <file>]`: IRCC Program Delivery Instructions; add `--policy-code` only when the user gave one.
 - `pnp "<query>" [--province <code>] [--stream <name>] [--mode <mode>] [--top <n>] [--questions <file>]`: Provincial Nominee Program guides and points grids.

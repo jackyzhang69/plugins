@@ -1,4 +1,6 @@
-# What's new in 1.4.4
+# What's new in 1.4.5
+
+Official case-law results now include a direct court-source link when available, along with any reproduction notice. The court filter accepts Federal Court, Federal Court of Appeal and Supreme Court of Canada.
 
 Nothing changes in how AnyCase works for you today, and subscriptions are still not switched on. If they are switched on later, an account without an AnyCase subscription will have 20 free lookups each month instead of none. When those are used up, AnyCase will tell you when they renew and point you to https://jackyzhang.app/account/subscriptions. Calculations, document lists, local case files and sending feedback will keep working without a subscription.
 

@@ -1,7 +1,7 @@
 <!-- generated-by: assert-skill-surface.py ; do not edit -->
 # anycase command reference
 
-Generated from `anycase commands --json` (version `1.4.4`). Every public command is listed.
+Generated from `anycase commands --json` (version `1.4.5`). Every public command is listed.
 
 ## Global options
 
@@ -61,7 +61,7 @@ Search Canadian Federal Court precedent legal ratios and citations
 | Argument | Kind | Required | Values | Meaning |
 |---|---|---|---|---|
 | `<QUERY>` | positional | yes |  | Search query or legal issue |
-| `--court` | option | no | `fc`, `fca`, `irb`, `scc` | Court: fc, fca, irb, or scc |
+| `--court` | option | no | `fc`, `fca`, `scc` | Court: fc, fca, or scc |
 | `--since` | option | no |  | Earliest judgment date (YYYY-MM-DD) |
 | `--until` | option | no |  | Latest judgment date (YYYY-MM-DD) |
 | `--mode` | option | no | `keyword`, `semantic`, `hybrid` | Search mode: keyword, semantic, or hybrid (both) |

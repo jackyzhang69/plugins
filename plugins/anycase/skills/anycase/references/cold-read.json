@@ -1,7 +1,7 @@
 {
   "schema": "jz.plugin.cold_read.v1",
   "plugin_id": "anycase",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "capabilities": [
     {
       "goal": "Sign in, register or confirm an account on the shared platform, passing secrets through stdin.",
