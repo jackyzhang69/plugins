@@ -11,7 +11,7 @@
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
 | BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | BC PNP Online username and password (`hosted-account set --site bcpnp-invited-application --role default`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` | Signs in, opens the bound Active Express Entry BC – Skilled Worker application, fills the form tab by tab, saves the Attachments tab, reads back all 7 tabs, and holds for review; never declines the invitation or presses Submit |
-| In-Canada refugee claim (Part 1) | IRCC Portal, `portal-portail.apps.cic.gc.ca` | IRCC Portal representative account username and password (`hosted-account set --site ircc-portal-refugee --role default`) | `ircc-portal-refugee` | `in-canada-refugee-part1` | Signs in, opens the refugee claim flow, fills single-claimant Part 1 pages (including aliases, past addresses, separate mailing address, national ID, other PR status, travel docs, marital/spouse addresses across Canada/US/Mexico, previous relationships, deceased family rows, guardian, additional family and entry assistance, sea/land/air routing, visa refusals, military/police/government history, criminality, admissibility, Canada/US visas, and Canadian visa assistance) through the summary page, reads back saved values, and holds for review; never uploads documents, completes attestations or declarations, or submits; existing CBSA refugee claims and group claims are not supported |
+| In-Canada refugee claim (Part 1) | IRCC Portal, `portal-portail.apps.cic.gc.ca` | IRCC Portal representative account username and password (`hosted-account set --site ircc-portal-refugee --role default`) | `ircc-portal-refugee` | `in-canada-refugee-part1` | Fills supported Part 1 pages for a single claimant through `/refugee/summary`, reads back saved state, and stops before document upload, attestation, declaration, or submission. Group claims, existing CBSA refugee claims, and Part 2 are not supported. |
 
 A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
 
@@ -211,6 +211,17 @@ boundary:
 }
 ```
 
+When continuing an existing Express Entry draft, each supplied list (identity
+documents, additional citizenships, education history, work history — for the
+applicant or accompanying spouse) must be the complete desired list for that
+table: matching saved rows are kept, and when the supplied list has at least as
+many rows as the draft already holds, changed rows are replaced automatically
+by saving the new rows first, confirming them, and then deleting the old rows.
+If the supplied list is shorter than what is already saved on the draft, the
+run stops before typing into that table without deleting any rows (earlier tabs
+remain saved). Leave a list out of
+`local_inputs` to leave its saved rows untouched.
+
 For an In-Canada refugee claim (Part 1) on the IRCC Portal:
 
 ```json
@@ -239,10 +250,13 @@ For an in-Canada refugee claim (Part 1 backbone) on the IRCC Portal, use
 `site="ircc-portal-refugee"` and `task="in-canada-refugee-part1"`. Save the
 representative portal username and password once with
 `hosted-account set --site ircc-portal-refugee --role default`. The executor
-signs in through the IRCC Portal hub, opens the refugee claim flow, fills the
-observed single-adult Part 1 pages through the summary page, and holds for
-review. It stops before document upload, attestation, declaration, or
-submission.
+signs in through the IRCC Portal hub and opens the refugee claim flow.
+For a single claimant (`hasGroup = "02"`), it fills supported Part 1 pages
+through `/refugee/summary`, reads back saved values, and stops before document
+upload, attestation, declaration, or submission. If the applicant is making
+a group claim, stop before starting the task. Do not present a group claim
+as separate single-claimant applications. Existing CBSA refugee claims and
+Part 2 are also unsupported.
 
 For a BC PNP Express Entry BC – Skilled Worker application after an invitation
 to apply, use `site="bcpnp-invited-application"` and
@@ -352,6 +366,8 @@ A case number is a fact in `local_inputs`, not a `request` field. Its key is the
 
 - `pr.case_id` (PR application): `Jump to application`
 - `prc.case_id` (PR card, travel document): `Application Prc Case Id`
+- In-Canada refugee claim: `IRCC Portal application ID`
+- Express Entry profile: `Express Entry draft number, to continue an existing draft`
 - BC PNP invited application, only when the account lists more than one Active
   application: `Optional BC PNP Online case number ...`. If neither
   `compile_schema` nor `needs` lists it and the task stops with `case_mismatch`
@@ -359,6 +375,28 @@ A case number is a fact in `local_inputs`, not a `request` field. Its key is the
 
 For an existing PR Portal application, add the number before the pack is
 otherwise complete: without it a new application is created.
+
+An Express Entry run returns the draft's `portal_case_number`, for a new draft
+and for one it continued: send it on every later run, also after a failure.
+AnyWeb then opens that draft or stops; it never creates another. Without it,
+AnyWeb continues the one open draft with exactly this name, creates one when
+there is none, and stops with `case_mismatch` when there are two or more. It
+also stops, before writing, when the draft's name, date of birth, marital
+status or accompanying-spouse answer differs from the facts.
+
+The same holds for a refugee claim. When a run that started a new claim ends
+without finishing, its notice carries `portal_case_number`: send that number
+as `IRCC Portal application ID` on every retry, or a second draft is created.
+AnyWeb opens that draft only if its dashboard row shows the applicant's whole
+name (or no name yet); otherwise it stops with `case_mismatch`.
+
+Every list you supply for a refugee claim must be complete, on a retry too:
+AnyWeb never edits or deletes a row that is already saved. On a retry a list
+continues where every saved row equals a supplied row: the saved rows are left
+alone and only the missing rows are added; rows the page hides are replaced by
+the rows supplied. If a saved row was changed or is extra, AnyWeb stops before
+touching that list. The user then corrects or deletes that row in the portal
+and runs again with the same number. Do not retry without the case number.
 
 ## Expected `task start` input shape and rejection details
 
@@ -503,7 +541,12 @@ lock out), `login_failed`, `readback_mismatch` (check the listed fields in the
 portal), `manual_edit_conflict` (both the JSON and the portal changed for the
 forms in `resume_summary.conflict_forms`: ask the user before starting a new
 task with `"resume": "fresh"` to overwrite the portal), `answers_refused`, `program_gap` (offer [Tell Jacky](tell-jacky.md)),
-`wait_expired` (start again), `executor_error`. For `case_not_found`,
+`wait_expired` (start again), `executor_error`. On a refugee claim,
+`draft_has_more_rows_than_bound_data` means a list already holds more saved
+rows than were supplied, `draft_rows_differ_from_bound_data` that a saved row
+was changed or is extra, and `rows_not_saved` that the server refused a save
+or a list's saved-row count could not be read; no row was changed or deleted
+([refugee retries](#case-numbers)). For `case_not_found`,
 `case_mismatch` and `login_*` nothing was filled in that task. Never retry a `login_rejected` or
 `login_locked` task with the same login.
 

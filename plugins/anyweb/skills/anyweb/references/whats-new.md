@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.67
+
+When you continue an Express Entry draft or a single in-Canada refugee claim, AnyWeb checks that the draft matches the applicant before writing. Refugee claims accept 2027 dates and leave matching saved lists alone. Fill family or group refugee claims directly in the IRCC Portal.
+
 # AnyWeb — what changed in 0.2.65
 
 Keeps `compile_schema` intact on follow-up `row_collection` rounds by sanitizing internal field labels before projecting public schemas, enables saved website logins for `ircc-portal-refugee`, and adds a `task start` request example for the In-Canada Refugee Claim (Part 1) task.
