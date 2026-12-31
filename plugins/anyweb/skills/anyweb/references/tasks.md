@@ -11,7 +11,7 @@
 | Permanent Resident Travel Document | Permanent Residence Portal | Same portal login | `ircc-pr-portal` | `prtd-fill-to-pre-submit` | Creates a new application (default when no `prc.case_id` is given) and fills it in one Chrome session, or updates the existing application when `prc.case_id` is given; returns `portal_case_number` on creation |
 | BC PNP online account registration | BC PNP Online, `www.pnpapplication.gov.bc.ca` | None | `bcpnp-register` | `fill-to-pre-register` | Fills the registration form; stops before Register |
 | BC PNP application after an invitation to apply (Express Entry BC – Skilled Worker) | BC PNP Online, `www.pnpapplication.gov.bc.ca` | BC PNP Online username and password (`hosted-account set --site bcpnp-invited-application --role default`) | `bcpnp-invited-application` | `eebc-sw-fill-to-pre-submit` | Signs in, opens the bound Active Express Entry BC – Skilled Worker application, fills the form tab by tab, saves the Attachments tab, reads back all 7 tabs, and holds for review; never declines the invitation or presses Submit |
-| In-Canada refugee claim (Part 1) | IRCC Portal, `portal-portail.apps.cic.gc.ca` | IRCC Portal representative account username and password (`hosted-account set --site ircc-portal-refugee --role default`) | `ircc-portal-refugee` | `in-canada-refugee-part1` | Fills supported Part 1 pages for a single claimant through `/refugee/summary`, reads back saved state, and stops before document upload, attestation, declaration, or submission. Group claims, existing CBSA refugee claims, and Part 2 are not supported. |
+| In-Canada refugee claim (Part 1) | IRCC Portal, `portal-portail.apps.cic.gc.ca` | IRCC Portal representative account username and password (`hosted-account set --site ircc-portal-refugee --role default`) | `ircc-portal-refugee` | `in-canada-refugee-part1` | Fills supported Part 1 pages for a single claimant through `/refugee/summary`, or for a family of up to four in one claim, uploading each person's signed IMM 5476 and passport or travel document, until every person shows Complete on `/refugee/group`; reads back saved state, and stops before attestation, declaration, or submission. Other group claims, existing CBSA refugee claims, and Part 2 are not supported. |
 
 A request for a “PR application” is ambiguous: ask whether it is an Express Entry application in the IRCC secure account or an application on the Permanent Residence Portal before starting. `ircc-apr` never opens the Permanent Residence Portal, and `ircc-pr-portal` never opens GCKey. No other application is supported, including work permits, study permits, and citizenship.
 
@@ -253,10 +253,34 @@ representative portal username and password once with
 signs in through the IRCC Portal hub and opens the refugee claim flow.
 For a single claimant (`hasGroup = "02"`), it fills supported Part 1 pages
 through `/refugee/summary`, reads back saved values, and stops before document
-upload, attestation, declaration, or submission. If the applicant is making
-a group claim, stop before starting the task. Do not present a group claim
-as separate single-claimant applications. Existing CBSA refugee claims and
-Part 2 are also unsupported.
+upload, attestation, declaration, or submission.
+
+A family claiming together (`hasGroup = "01"`) is one task for up to four
+people: the head of family, the spouse, and children. Never present it as
+separate single-claimant applications. `compile_schema` shows four lists:
+
+- `Head of family setup modal ...`: one row, the head's names.
+- `Additional family member setup modal ...`: one row for each other person,
+  with their names and relationship (`Spouse` or `Child`).
+- `Confirmation modal locking the group member roster ...`: one row, `true`,
+  once the family agrees that everyone is listed; the site then locks the list.
+- `Ordered family members ...`: one row for each person in the same order, the
+  head first, with all of that person's own answers and lists, and the paths on
+  this computer of the PDF files of that person's signed IMM 5476 and passport
+  or other travel document.
+
+AnyWeb fills each person's application, uploads each file to its owner only, and
+stops when everyone shows Complete on `/refugee/group`, before attestation,
+declaration, or submission. The spouse's names, date of birth, move-in date,
+country of birth and marital status must equal what the head's row says of them,
+because the site copies them from there. Any other relationship, and a head or
+spouse under 18, stops with `program_gap` before Chrome opens.
+
+AnyWeb works out two answers itself, whatever is supplied: whether a person's
+previous addresses are due (from their date of birth, the full move-in date and
+today's date) and which pages a family member gets. Previous addresses that are
+due and missing come back as a need. Existing CBSA refugee claims and Part 2 are
+unsupported.
 
 For a BC PNP Express Entry BC – Skilled Worker application after an invitation
 to apply, use `site="bcpnp-invited-application"` and
@@ -388,7 +412,10 @@ The same holds for a refugee claim. When a run that started a new claim ends
 without finishing, its notice carries `portal_case_number`: send that number
 as `IRCC Portal application ID` on every retry, or a second draft is created.
 AnyWeb opens that draft only if its dashboard row shows the applicant's whole
-name (or no name yet); otherwise it stops with `case_mismatch`.
+name (or no name yet); otherwise it stops with `case_mismatch`. For a family it
+also checks the names in the group table and, before writing or uploading
+anything for a person, that the application opened is that person's own (name
+and date of birth); one mismatch stops the whole task.
 
 Every list you supply for a refugee claim must be complete, on a retry too:
 AnyWeb never edits or deletes a row that is already saved. On a retry a list
@@ -632,5 +659,6 @@ Do not claim that forgetting answers deletes a browser profile, task record,
 website draft, credentials, or security-question answers.
 
 Any final Continue/submit, payment, upload, signature, send, delete, removal,
-or withdrawal remains outside this release. Stop before those actions even if
-the website appears ready.
+or withdrawal remains outside this release, except the files of a family refugee
+claim described above. Stop before those actions even if the website appears
+ready.

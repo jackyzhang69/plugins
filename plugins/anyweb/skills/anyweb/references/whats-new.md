@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.68
+
+AnyWeb now fills an in-Canada refugee claim for a family of up to four in one claim: the head of family, a spouse and children. It uploads each person's signed IMM 5476 and passport or travel document, checks that the page on screen belongs to that person before it writes or uploads, and stops when everyone shows Complete, before submission. Required lists left blank, dates the portal would refuse, and gaps between jobs or addresses are asked about before Chrome opens. A saved draft that names someone who helped with a Canadian visa can now be continued. Cancelling a task while it is filling, on any site, now closes its browser and sends no further pages. Two limits: a page already on its way when you cancel may still be saved, and a fill that runs inside `task start` itself cannot be cancelled midway, because its reference only comes with that command's answer.
+
 # AnyWeb — what changed in 0.2.67
 
 When you continue an Express Entry draft or a single in-Canada refugee claim, AnyWeb checks that the draft matches the applicant before writing. Refugee claims accept 2027 dates and leave matching saved lists alone. Fill family or group refugee claims directly in the IRCC Portal.
