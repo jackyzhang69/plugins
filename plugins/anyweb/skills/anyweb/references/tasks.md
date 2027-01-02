@@ -279,7 +279,10 @@ spouse under 18, stops with `program_gap` before Chrome opens.
 AnyWeb works out two answers itself, whatever is supplied: whether a person's
 previous addresses are due (from their date of birth, the full move-in date and
 today's date) and which pages a family member gets. Previous addresses that are
-due and missing come back as a need. Existing CBSA refugee claims and Part 2 are
+due and missing come back as a need. On the contact information page, manual
+residential address entry (`manual_entry_residential`) is fixed to `true`: always
+pass `true` (never `false`), because manual entry is the only supported
+residential address mode. Existing CBSA refugee claims and Part 2 are
 unsupported.
 
 For a BC PNP Express Entry BC – Skilled Worker application after an invitation

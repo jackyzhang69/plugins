@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "version": "0.2.68",
-  "source_sha": "6da86a1044d44d428f245588c7dc2f1454f668e8",
+  "version": "0.2.70",
+  "source_sha": "c52d372afe08a48b1728f09a6f0d82cf6d5ac44b",
   "product": "anyweb",
   "binary": {
     "name": "anyweb",
-    "version": "0.2.68",
+    "version": "0.2.70",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "bin/darwin-arm64/anyweb",
         "asset": "anyweb",
-        "sha256": "467fbde50abe717290271d9ab3e651091ceb2a36e7dc376f0bd6a5e4c23ece29",
+        "sha256": "89249755d86afd84d0a0e24b1ec3a2975eb8d9b222b8c249a1984e8b10ddd64c",
         "size": 4882976,
         "signing": "signed_same_team_hardened_runtime"
       },
       "win32-x64": {
         "entrypoint": "bin/win32-x64/anyweb.exe",
         "asset": "anyweb.exe",
-        "sha256": "82d292a5fa68b7ab431a812f45d84e0fb04460582276913323b05d7774e67418",
-        "size": 6748840,
+        "sha256": "05a49fea60acc2db19c284e023e32e1674f203a4b00194e395a34909f13729d1",
+        "size": 6753968,
         "signing": "signed_azure_trusted_signing"
       },
       "linux-x64": {
         "entrypoint": "bin/linux-x64/anyweb",
         "asset": "anyweb-linux-x64",
-        "sha256": "6cf402da74d7470aa3e5f81117f2486e229e4f00486a56440b08d59258ac4ef1",
-        "size": 6070280,
+        "sha256": "ed84a0c83d8de0ef945e246ed460198cdc378f3336e44021c07ba5c3506b185a",
+        "size": 6070984,
         "signing": "unsigned"
       }
     },
@@ -39,33 +39,33 @@
       "marketplace": "claimed",
       "host": "github-releases",
       "repo": "jackyzhang69/plugins",
-      "tag": "anyweb-v0.2.68",
-      "source_commit": "6da86a1044d44d428f245588c7dc2f1454f668e8",
+      "tag": "anyweb-v0.2.70",
+      "source_commit": "c52d372afe08a48b1728f09a6f0d82cf6d5ac44b",
       "notarization": "accepted"
     }
   },
   "runtime": {
     "name": "anyweb-runtime",
-    "version": "0.2.68",
+    "version": "0.2.70",
     "platforms": {
       "darwin-arm64": {
         "entrypoint": "runtime/darwin-arm64/anyweb-runtime",
         "asset": "anyweb-runtime",
-        "sha256": "4487921bd935bbf0417cc28e3fe57f79d1cb3dfe848a3163714901155b9de8d2",
+        "sha256": "9797c34ef7cccfab6bd098c7361abe7ccecc8b8632f20f7d20d1e530667b4d7c",
         "size": 94897904,
         "signing": "signed_same_team_hardened_runtime"
       },
       "win32-x64": {
         "entrypoint": "runtime/win32-x64/anyweb-runtime.exe",
         "asset": "anyweb-runtime.exe",
-        "sha256": "47b470f2dbb764778387c039cc6795001607d7d9704e538aa6cd1649ce5ff01e",
+        "sha256": "e437b49c7ca8a7f3abd9e902de24198fedcf123dc0e7affdf4eaae33919c3956",
         "size": 121513648,
         "signing": "signed_azure_trusted_signing"
       },
       "linux-x64": {
         "entrypoint": "runtime/linux-x64/anyweb-runtime",
         "asset": "anyweb-runtime-linux-x64",
-        "sha256": "950dd106240168b334bca0cfd82f268cd116bedd43199de282ef4db58640bbcf",
+        "sha256": "7e3a2d96f705b2b95939669c7ac68e343cde67b9d2df36676eede87d026ffdc1",
         "size": 115349680,
         "signing": "unsigned"
       }
@@ -81,20 +81,20 @@
     "darwin-arm64": {
       "path": "bin/darwin-arm64/anyweb",
       "asset": "anyweb",
-      "sha256": "467fbde50abe717290271d9ab3e651091ceb2a36e7dc376f0bd6a5e4c23ece29",
+      "sha256": "89249755d86afd84d0a0e24b1ec3a2975eb8d9b222b8c249a1984e8b10ddd64c",
       "size": 4882976
     },
     "win32-x64": {
       "path": "bin/win32-x64/anyweb.exe",
       "asset": "anyweb.exe",
-      "sha256": "82d292a5fa68b7ab431a812f45d84e0fb04460582276913323b05d7774e67418",
-      "size": 6748840
+      "sha256": "05a49fea60acc2db19c284e023e32e1674f203a4b00194e395a34909f13729d1",
+      "size": 6753968
     },
     "linux-x64": {
       "path": "bin/linux-x64/anyweb",
       "asset": "anyweb-linux-x64",
-      "sha256": "6cf402da74d7470aa3e5f81117f2486e229e4f00486a56440b08d59258ac4ef1",
-      "size": 6070280
+      "sha256": "ed84a0c83d8de0ef945e246ed460198cdc378f3336e44021c07ba5c3506b185a",
+      "size": 6070984
     }
   },
   "allowedPlatforms": [
