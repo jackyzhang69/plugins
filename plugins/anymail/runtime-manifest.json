@@ -1,8 +1,8 @@
 {
   "schema_version": "3",
   "product": "anymail",
-  "version": "0.1.23",
-  "source_sha": "90bda05c133c1d99c5efcfccf83dc32189d80fc8",
+  "version": "0.1.24",
+  "source_sha": "5df0e8ad4145fb0d77e3071093dcc415e1254e28",
   "configHome": {
     "darwin": "${HOME}/.jackyzhang.app/anymail",
     "linux": "${HOME}/.jackyzhang.app/anymail",
@@ -11,7 +11,7 @@
   "release": {
     "host": "github-releases",
     "repo": "jackyzhang69/plugins",
-    "tag": "anymail-v0.1.23"
+    "tag": "anymail-v0.1.24"
   },
   "platforms": {
     "darwin-arm64": {
@@ -19,7 +19,7 @@
       "entrypoint": "bin/darwin-arm64/anymail",
       "asset": "anymail-darwin-arm64",
       "checksum": "bin/darwin-arm64/anymail.sha256",
-      "sha256": "4040a0ff175f37049e5b76ce6a266db8b4bc6f9b3429b06b4c3b7014bcb3b366",
+      "sha256": "d2d4eccd39a1036006f69da1eb171c3fcf5190bf8212e5bf79798c7131431fe2",
       "size": 10124784,
       "size_bytes": 10124784,
       "signing": "signed_same_team_hardened_runtime"
@@ -29,9 +29,9 @@
       "entrypoint": "bin/win32-x64/anymail.exe",
       "asset": "anymail-win32-x64.exe",
       "checksum": "bin/win32-x64/anymail.exe.sha256",
-      "sha256": "0748e8ec5d9691cc96dede7a5897b9cb04c0ad85687a4cc95e24d066cca73484",
-      "size": 13907120,
-      "size_bytes": 13907120,
+      "sha256": "167cd5bf2470e72e70382a4c9f0f006ed71083c561a4c1940aee456978b36c38",
+      "size": 13909168,
+      "size_bytes": 13909168,
       "signing": "signed_azure_trusted_signing"
     },
     "linux-x64": {
@@ -39,9 +39,9 @@
       "entrypoint": "bin/linux-x64/anymail",
       "asset": "anymail-linux-x64",
       "checksum": "bin/linux-x64/anymail.sha256",
-      "sha256": "b1ccb4b0ad52c0346a434b6b847234c1cd60e96a83fc5acd8c9a740d0c5d28cd",
-      "size": 12076512,
-      "size_bytes": 12076512,
+      "sha256": "8f5a4c63b1c6f8d1a04395d0d858d9857ea16f8d12cd91801e21e2c210afcfb0",
+      "size": 12078176,
+      "size_bytes": 12078176,
       "signing": "unsigned"
     }
   },
