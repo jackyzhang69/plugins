@@ -1,3 +1,7 @@
+# AnyWeb — what changed in 0.2.69
+
+In-Canada refugee claims (`r7`) now cover additional contact information and travel-to-Canada answer combinations without unnecessary stops, and clearly note that manual residential address entry must stay enabled. Failure reports now preserve the exact failure reason instead of a generic workflow error, and outdated-client upgrade prompts (HTTP 426) are no longer reported as failures.
+
 # AnyWeb — what changed in 0.2.68
 
 AnyWeb now fills an in-Canada refugee claim for a family of up to four in one claim: the head of family, a spouse and children. It uploads each person's signed IMM 5476 and passport or travel document, checks that the page on screen belongs to that person before it writes or uploads, and stops when everyone shows Complete, before submission. Required lists left blank, dates the portal would refuse, and gaps between jobs or addresses are asked about before Chrome opens. A saved draft that names someone who helped with a Canadian visa can now be continued. Cancelling a task while it is filling, on any site, now closes its browser and sends no further pages. Two limits: a page already on its way when you cancel may still be saved, and a fill that runs inside `task start` itself cannot be cancelled midway, because its reference only comes with that command's answer.
