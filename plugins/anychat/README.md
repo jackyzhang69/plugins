@@ -1,7 +1,7 @@
 <!-- generated-by: render_public_plugin_docs.py ; do not edit -->
 # anychat
 
-Version `0.1.116`.
+Version `0.1.117`.
 
 Search and export your own local chat archive via the AnyChat CLI (macOS Apple Silicon and Windows x64; Linux not supported for local archives). Answers 'what can AnyChat do' from the anychat router; Tell Jacky feedback goes to Portal after user confirm.
 

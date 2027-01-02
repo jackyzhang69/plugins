@@ -1,3 +1,7 @@
+# AnyChat — what changed in 0.1.117
+
+- Hardened local archive opening against Windows SQLite WAL/cache lock races and improved busy/cause diagnostics.
+
 # AnyChat — what changed in 0.1.116
 
 - Clarified in the plugin documentation and marketplace listing that local chat archives are supported on macOS (Apple Silicon) and Windows x64, and not on Linux.
